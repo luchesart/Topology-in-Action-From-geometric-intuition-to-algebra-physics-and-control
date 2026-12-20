@@ -1,0 +1,1828 @@
+<!doctype html><html lang="bg"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Топологията в действие / Topology in Action</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f4f3ed;color:#15394a;font:16px/1.48 "Noto Sans",Arial,sans-serif}main,header{width:min(1190px,96%);margin:auto}header,.row,.pair{display:flex;align-items:center;justify-content:space-between;gap:12px}header{padding:19px 0;border-bottom:1px solid #c7d5d4}b{font-weight:680}.brand{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:-.4px;font-size:19px}.sub{color:#54717c;font-size:13px;font-weight:500;letter-spacing:0}.tag{color:#116e70;font-size:12px;letter-spacing:1.55px;font-weight:700;text-transform:uppercase}button,select,input{font:inherit;accent-color:#147d79}button,select{padding:8px 12px;border:1px solid #b6c8c6;background:white;border-radius:8px;cursor:pointer;color:inherit}button:enabled:hover,select:hover{border-color:#116e70}button:focus-visible,select:focus-visible{outline:3px solid #e6a358}button.sel{background:#154355;color:white;border-color:#154355}nav{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:17px 0 25px}nav button{text-align:left;display:flex;align-items:center;gap:10px;font-size:14px;padding:10px 12px;line-height:1.25}nav small{font-weight:700;opacity:.7}.row{flex-wrap:wrap}h1{font:600 clamp(25px,3vw,37px)/1.2 Georgia,serif;letter-spacing:-.5px;margin:7px 0 12px}.lead{margin:0 0 17px;color:#345a6a;max-width:55rem}.work{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(270px,1fr);gap:14px}.view,aside{background:white;border:1px solid #cbd9d5;border-radius:15px;overflow:hidden}.view{display:flex;flex-direction:column;justify-content:center}#pic{flex:1;display:grid;align-items:center;position:relative}svg{display:block;width:100%;user-select:none}svg text{font:16px "Noto Sans",Arial,sans-serif}#pic svg{max-height:62vh}#pic.tap svg{touch-action:manipulation;cursor:pointer}#cap{border-top:1px solid #cbdad7;background:#f9fbfa;padding:14px 19px;font-size:14px;min-height:70px}aside{padding:18px 19px;display:flex;flex-direction:column;gap:13px}#controls{display:grid;gap:13px;font-size:14px}input[type=range],select{width:100%;display:block;min-width:0;margin:6px 0 0}output{color:#126964;font-size:16px;font-variant-numeric:tabular-nums;font-weight:650}label{min-width:0}#meters{border-radius:10px;background:#e6f4f0;padding:14px;font-size:14px;line-height:1.65}#meters strong{font:600 19px/1.4 Georgia,serif;display:block;margin-bottom:4px}#reset{font-size:13px;background:transparent;padding:5px 10px}.btns{display:flex;gap:6px;flex-wrap:wrap}.btns button{flex:auto;font-size:14px}.question{margin:15px 0 25px;border-left:4px solid #d17239;padding:4px 14px;max-width:60rem}details{margin-top:7px}summary{cursor:pointer;color:#166f72;font-weight:600}footer{margin:23px 0 27px;font-size:13px;color:#55747e}.brand svg{width:43px}.soft{font-size:13px;color:#577683}
+@media(max-width:820px){.work{grid-template-columns:1fr}nav{grid-template-columns:repeat(2,1fr);margin:10px 0 17px}main,header{width:94%}nav button{padding:9px 7px;font-size:13px}header{padding:12px 0}.brand{font-size:16px;line-height:1.25}.brand svg{width:36px}.sub{font-size:11px}.lead{font-size:15px}aside{padding:14px}#pic svg{max-height:none}#cap{font-size:13px;min-height:0}#pic svg text{font-size:19px}}
+
+:root{color-scheme:light}body{background:#f3f6f5}main,header{max-width:1170px}header{padding:14px 0}
+#compact{display:none}nav{margin:14px 0 21px;gap:6px}nav button{padding:8px 11px;font-size:14px;min-height:40px}
+nav small{background:#e8f4f0;border-radius:4px;padding:.18em .35em;color:#196d67;opacity:1;font-size:12px}
+nav button.sel small{color:white;background:#237575}
+button{transition:background .12s,border-color .12s}button:disabled{opacity:.62;cursor:default}
+button:not(:disabled):hover:not(.sel){background:#eaf4f1}button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #d48751;outline-offset:2px}
+#controls .example{border-color:#227471;color:#145960;font-weight:600}#controls .example.sel{color:white}#controls button[data-k=chain]:disabled{background:#edf1f0;border-style:dashed;cursor:not-allowed}
+#letters{display:block;width:100%;margin-top:5px;border:1px solid #a9bfba;padding:8px 10px;font-size:17px;border-radius:6px;color:#15394a;letter-spacing:2px}
+#pairs{display:grid;gap:10px}#meters{overflow-wrap:anywhere}
+h1{font:650 clamp(25px,2.6vw,34px)/1.2 "Noto Serif",Georgia,serif}.lead{max-width:64rem}
+#pic svg{max-height:53vh}#meters strong{font:640 18px/1.35 "Noto Sans",Arial,sans-serif}
+.work{align-items:stretch}.view,aside{box-shadow:0 2px 6px #0f485404}#cap{font-size:14px}
+#task{font-weight:550}#solve{padding-top:6px}.question{margin:20px 0 24px}#act{font-weight:700}
+@media(max-width:820px){
+nav{display:none}#compact{display:grid;grid-template-columns:42px minmax(0,1fr) 42px;gap:5px;margin:12px 0 16px}
+#compact button,#compact select{padding:7px;margin:0;min-height:42px}#compact select{color:#145960;font-weight:600}
+#pic svg{max-height:none}#pic svg text{font-size:18px}.tag{letter-spacing:1px;font-size:11px}
+#cap{padding:10px 13px;font-size:13px}.work{gap:10px}.brand{gap:7px}.brand svg{width:29px;flex-shrink:0}#lang{padding:7px 10px;font-size:14px}
+h1{font-size:23px;margin:5px 0 8px}.lead{font-size:14px;margin-bottom:12px}#controls{gap:10px}
+input[type=range]{height:22px;margin-top:3px}.btns button{min-height:40px}.sub{padding-top:3px}
+}
+@media(min-width:821px){#pic svg{max-height:max(56vh,480px)}#pic svg[viewBox*="640 6"],#pic svg[viewBox*="640 7"]{max-height:max(75vh,665px)}}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
+
+
+
+:root{--lab-ink:#163949;--lab-sea:#066d68;--lab-fog:#e5f3f0;--lab-warm:#fcfbf7;--lab-line:#cfddda;--lab-coral:#c86046}
+body{background:var(--lab-warm);color:var(--lab-ink)}
+header{border:0;gap:16px;flex-wrap:wrap}
+.brand{margin-right:auto}
+.brand,.row,.pair,header,.work,.work>*,#controls,#controls>*,#controls label,#controls .btns{min-width:0}
+#links,#links a{display:flex;align-items:center}
+#links{gap:7px;flex-wrap:wrap}
+#links a,#lang{padding:9px 13px;border-radius:8px;line-height:1.35;color:var(--lab-sea);background:white;border:1px solid var(--lab-line);text-decoration:none;font-size:14px;font-weight:650;gap:7px;min-height:42px}
+#links a svg{width:17px;height:17px;flex:none;stroke:currentColor;fill:none;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+#links a:hover,#lang:hover{border-color:var(--lab-sea);background:var(--lab-fog)}
+#links #readBook{background:var(--lab-sea);border-color:var(--lab-sea);color:white}
+#links #readBook:hover{background:#11555a}
+#links a:focus-visible,#lang:focus-visible{outline:3px solid var(--lab-coral);outline-offset:3px}
+#lang{margin:0;color:var(--lab-ink)}
+nav{margin-top:0;padding-top:15px;border-top:1px solid var(--lab-line)}
+#cap,#task,#solve,.lead,.btns button,.pair b,#controls,#meters,select{overflow-wrap:anywhere}
+#pic{min-width:0;grid-template-columns:minmax(0,1fr)}
+#controls{grid-template-columns:minmax(0,1fr)}
+#controls .row{column-gap:8px}
+#controls button{max-width:100%}
+#act{font-weight:650}
+.question{border-color:var(--lab-coral)}
+input[type=range]{accent-color:var(--lab-sea)}
+#meters{background:var(--lab-fog)}
+@media(max-width:1010px){
+  header{gap:11px}
+  #links{order:3;flex:1 0 100%}
+  #links a{justify-content:center;flex:auto}
+}
+@media(max-width:820px){
+  .work{grid-template-columns:minmax(0,1fr)}
+  #compact{margin-top:0}
+  .view,aside{border-radius:11px}
+  #links a,#lang{padding:7px 10px;font-size:13px}
+}
+@media(max-width:520px){
+  header{gap:10px 6px}
+  .brand{width:calc(100% - 104px)}
+  .brand svg{display:none}
+  #links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+  #links a{text-align:center;padding:7px 2px;font-size:12px}
+  #links a svg{display:none}
+  #links a:first-child:before{content:'←';margin-right:-3px}
+  #controls .pair{flex-wrap:wrap;gap:4px}
+}
+@media(max-width:360px){#links a:first-child:before{display:none}}
+html.labEmbed,html.labEmbed body{background:transparent}
+.labEmbed header,.labEmbed #nav,.labEmbed #compact,.labEmbed footer{display:none}
+.labEmbed main{width:100%;margin:0 auto;padding:10px 12px}
+.labEmbed h1{font-size:clamp(20px,3vw,26px);margin:6px 0 8px;line-height:1.25}
+.labEmbed .lead{font-size:15px;line-height:1.5;margin-bottom:13px}
+.labEmbed .tag{font-size:11px;letter-spacing:1px}
+.labEmbed .question{margin:16px 0 10px;padding:3px 12px;font-size:15px}
+.labEmbed #cap{padding:10px 13px;line-height:1.5;min-height:0}
+.labEmbed #pic svg{max-height:none}
+.labEmbed aside{gap:10px;padding:14px}
+.labEmbed #meters{padding:12px;font-size:14px}
+@media(min-width:520px) and (max-width:820px){
+  .labEmbed #controls,.labEmbed #cap{font-size:14px}
+  .labEmbed #pic svg text{font-size:17px}
+}
+@media(max-width:519px){.labEmbed main{padding:8px 4px}.labEmbed aside{padding:12px}.labEmbed .lead{font-size:14px}}
+</style>
+<header><div class="brand"><svg viewBox="0 0 50 50" fill="none" stroke-width="4"><ellipse cx="19" cy="24" rx="12" ry="20" transform="rotate(-35 19 24)" stroke="#187e7d"/><ellipse cx="31" cy="25" rx="12" ry="20" transform="rotate(35 31 25)" stroke="#dc753d"/><path d="M22 13 Q26 16 31 24" stroke="#187e7d"/></svg><div><div id="brand"></div><div class="sub" id="author"></div></div></div><div id="links" role="navigation">
+  <a id="toMap" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg><span id="mapLabel"></span></a>
+  <a id="readBook" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-3-2-7-2-10-1v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1v14"/></svg><span id="bookLabel"></span></a>
+  <a id="openGlossary" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 18V5c0-1 .9-2 2-2h12v14H7a2 2 0 0 0 0 4h12M9 7h6m-6 4h4"/></svg><span id="glossaryLabel"></span></a>
+</div><button id="lang"></button></header>
+<main><nav id="nav"></nav><div id="compact"><button id="prev">←</button><select id="pick"></select><button id="next">→</button></div><div class="tag" id="tag"></div><h1 id="title"></h1><p class="lead" id="lead"></p><div class="work"><div class="view"><div id="pic"></div><div id="cap"></div></div><aside><div class="pair"><b id="act"></b><button id="reset"></button></div><div id="controls"></div><div id="meters" aria-live="polite"></div></aside></div><div class="question"><div id="task"></div><details id="details"><summary id="hint"></summary><div id="solve"></div></details></div><footer id="foot"></footer></main>
+<script>"use strict";
+const $=s=>document.getElementById(s),pi=Math.PI,tau=2*pi,{sin,cos,sqrt,abs,hypot}=Math,
+ ink='#193f51',teal='#15847f',gold='#d57035',blue='#3b64ab',vio='#8054a0',soft='#aac4c7',pale='#e3f3ef';
+let en=location.hash.includes("en"),id=Math.max(0,Math.min(23,parseInt(location.hash.slice(1)) -1 ||0)),s={},draw='',click=null;
+const tr=(a,b)=>en?b:a, fmt=(x,n=2)=>Number(x.toFixed(n)).toString().replace('.',tr(',','.')).replace(/^-/, '−'),rng=n=>Array.from({length:n},(_,i)=>i),add=g=>draw+=g;
+function L(x,y,X,Y,c=ink,w=2,d=''){add(`<line x1="${x}" y1="${y}" x2="${X}" y2="${Y}" stroke="${c}" stroke-width="${w}" stroke-dasharray="${d}" stroke-linecap="round"/>`)}
+function A(x,y,X,Y,c=ink,w=2.6){L(x,y,X,Y,c,w);let a=Math.atan2(Y-y,X-x);for(let b of [-.42,.42])L(X,Y,X-10*cos(a+b),Y-10*sin(a+b),c,w)}
+function C(x,y,r,c=ink,f='white',w=2,d=''){add(`<circle cx="${x}" cy="${y}" r="${r}" stroke="${c}" fill="${f}" stroke-width="${w}" stroke-dasharray="${d}"/>`)}
+function P(points,c=ink,w=2,f="none",end=false){add(`<${end?'polygon':'polyline'} points="${points.map(a=>a.map(x=>+x.toFixed(2)).join(',')).join(' ')}" fill="${f}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`)}
+function T(x,y,t,c=ink,a='middle'){add(`<text x="${x}" y="${y}" fill="${c}" text-anchor="${a}">${t}</text>`)}
+function el(x,y,r,h,c=teal,f='none',w=2){add(`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${h}" stroke="${c}" fill="${f}" stroke-width="${w}"/>`)}
+function axes(x,y,r){L(x-r,y,x+r,y,soft,1.3);L(x,y-r,x,y+r,soft,1.3)}
+function samples(f,n=100){return rng(n+1).map(i=>f(i/n))}
+const range=(key,title,a,b,step=1)=>`<label><span class="pair"><span>${title}</span><output id="out${key}">${fmt(s[key])}</output></span><input aria-label="${title}" data-key="${key}" type="range" min="${a}" max="${b}" step="${step}" value="${s[key]}"></label>`;
+const btn=(key,t,val=1)=>`<button data-k="${key}" data-v="${val}" class="${s[key]===val?'sel':''}">${t}</button>`;
+const choose=(k,options)=>`<div class="btns">${options.map((t,i)=>btn(k,t,i)).join('')}</div>`;
+const opt=(k,t,os)=>`<label>${t}<select data-key="${k}">${os.map((v,i)=>`<option value="${i}" ${s[k]===i?'selected':''}>${v}</option>`).join("")}</select></label>`
+const scenes=[];
+let viewH=385;
+function report(head,txt,caption){$('meters').innerHTML='<strong>'+head+'</strong>'+txt;$('cap').innerHTML=caption}
+function scene(title,refs,heading,lead,init,controls,art,q,a){scenes.push({title,refs,heading,lead,init,controls,art,q,a})}
+const surfaces=()=>[tr('Лента на Мьобиус','Möbius band'),tr('Тор','Torus'),tr('Бутилка на Клайн','Klein bottle')];
+scene(['Разрези','Cuts'],'03–11', ['Какво остава след разреза?','What remains after a cut?'],['Съединете еднаквите стрелки, като спазвате посоките. Изберете разрез и проверете кои ръбове вече са свободни.','Match equal arrows in their indicated directions. Pick a cut and check which edges become free.'],{obj:0,cut:0,lap:0},
+()=>opt('obj',tr('Повърхност','Surface'),surfaces())+choose('cut',[tr('Слепи','Glue'),tr('Разрежи','Cut'),tr('Разгъни','Unfold')])+
+ '<div id="seamTrace">'+range('lap',tr('Път по новия ръб (cm)','Along the new edge (cm)'),0,48)+
+ '<div class="btns">'+[0,24,48].map(d=>btn('lap',d+' cm',d)).join('')+'</div></div>',()=>{
+let m=s.obj===0,k=s.obj===2,c=s.cut;
+function sq(x,y,w,h,top=soft,bottom=soft,left=soft,right=soft,rev=0){
+ P([[x,y],[x+w,y],[x+w,y+h],[x,y+h]],soft,1,pale,true);
+ for(let [a,b,z] of [[x,x+w,left],[x+w,x,right]]){L(a,y,a,y+h,z,4);if(z!==soft&&z!==gold){let d=rev&&a===x+w?-1:1;A(a,y+h/2-14*d,a,y+h/2+14*d,z,3)}}
+ for(let [a,z] of [[y,top],[y+h,bottom]]){L(x,a,x+w,a,z,4);if(z!==soft&&z!==gold)A(x+w/2-15,a,x+w/2+15,a,z,3)}
+}
+sq(46,111,205,158,m?soft:blue,m?soft:blue,teal,teal,m||k);
+if(m)L(46,190,251,190,gold,3,'7 6');
+else{
+ for(const x of [52,245])L(x,111,x,269,gold,3,'7 6');
+ T(29,196,'C',gold);T(267,196,'C',gold)
+}
+T(149,73,surfaces()[s.obj]);A(281,190,346,190,ink);T(315,167,['∼','✂','↗'][c]);
+if(!c){sq(391,111,205,158,m?soft:blue,m?soft:blue,teal,teal,m||k);T(493,73,tr('Отъждествяване','Identification'))}
+else if(m&&c===1){sq(386,85,220,82,soft,gold,teal,vio,1);sq(386,216,220,82,gold,soft,vio,teal,1);
+ T(496,154,'0⁺',ink);T(496,241,'0⁻',ink);
+ 
+ T(495,53,tr('Прехвърляне по шева','Across the seam'))}
+else if(m){sq(360,144,272,92,soft,gold,teal,teal);L(496,144,496,236,soft,2,'4 4');T(495,104,tr('Двойна дължина','Twice the length'))}
+else if(c===1){sq(393,111,204,158,blue,blue,gold,gold);T(495,73,tr('Без страничния шев','Side seam removed'))}
+else{sq(391,111,205,158,gold,gold,gold,gold);T(493,73,tr('И двата шева са отворени','Both seams open'))}
+if(m&&c){
+ const half=s.lap>=24&&s.lap<48, u=(s.lap%24)/24;
+ const point=(x,y)=>C(x,y,7,ink,'#fdde96',2.4);
+ point(46+205*u,190);
+ if(c===1)point(386+220*u,half?216:167);
+ else point(360+136*(u+Number(half)),236);
+ T(148,297,'0⁺ → 0⁻ → 0⁺',vio)
+}
+T(320,342,tr('Оранжево: линия на разреза или нов ръб','Orange: cut line or new boundary'),gold);
+let after=(!c?surfaces()[s.obj]:m?tr('Една дълга лента','One long band'):c===1?tr('Цилиндър','Cylinder'):tr('Правоъгълник','Rectangle'));
+const count=(!c?+m:m||c===1?2:1);
+const status=tr('Свързани части: 1. Гранични окръжности: ','Connected pieces: 1. Boundary circles: ')+count+'.';
+const trace=m&&c?'<br>'+s.lap+' cm → '+(s.lap>=24&&s.lap<48?'0⁻':'0⁺')+
+  '<br>'+tr('Нов ръб: една окръжност. Стар ръб: една окръжност.','One new boundary circle. One original boundary circle.'):'';
+report(after,status+trace,m?
+ tr('Разрежете лента с дължина 24 cm по средата. Над всяка точка на средната линия получаваме две точки. Преместете маркера от 0 до 24 cm: шевът ни прехвърля от 0⁺ на 0⁻. Едва при 48 cm се връщаме в 0⁺. Новият ръб покрива средната линия два пъти. При разгъването обърнете долната половина и я поставете след горната.',
+    'Cut a 24 cm strip along its centre line. Each point of that line has two points above it after cutting. Move the marker from 0 to 24 cm: the seam takes us from 0⁺ to 0⁻. Only at 48 cm do we return to 0⁺. The new boundary covers the core twice. To unfold, flip the lower half and place it after the upper one.'):
+ tr('Квадратът тук е завъртян на четвърт оборот спрямо модела на бутилката на Клайн в §11. Шевът C е вляво и вдясно. При бутилката на Клайн тези страни се слепват с обръщане, при тора — без обръщане. „Разрежи“ отваря C, а „Разгъни“ отваря и останалия шев.',
+    'This square is rotated a quarter turn relative to the Klein bottle in §11. The left and right sides form seam C. They are identified with reversal for the Klein bottle and directly for the torus. “Cut” opens C and “Unfold” opens the remaining seam as well.'))
+},['Кое слепване се различава при тора и бутилката на Клайн? Какво остава, ако отворим точно този шев?',
+   'Which gluing rule differs between the torus and the Klein bottle? What happens if we release just that seam?'],
+  ['След разрез по C остава само прякото слепване. И в двата случая получаваме цилиндър. В §11 кривата D е друга: разрезът по нея разделя бутилката на Клайн на две ленти на Мьобиус.',
+   'Cutting along C leaves only the direct identification, giving a cylinder in both cases. The curve D in §11 is different: cutting the Klein bottle along D gives two Möbius bands.']);
+
+scene(['Примки','Loops'],'26–29',['Може ли примката да се свие?','Can the loop shrink?'],['Премествайте центъра на примката спрямо забранената червена точка. Сравнете плавната деформация със свиването.','Move the centre relative to the forbidden red point. Compare a smooth deformation with shrinking.'],{n:1,x:0,r:100,d:0,t:25},
+()=>range('n',tr('Обороти k','Turns k'),-3,3)+range('x',tr('Център c','Centre c'),-1.6,1.6,.05)+range('r',tr('Радиус (%)','Radius (%)'),0,100,5)+range('d',tr('Деформация (%)','Deformation (%)'),0,100,5)+
+ range('t',tr('Изминало време s (%)','Elapsed time s (%)'),0,100)+
+ '<div class="btns">'+[1,-1,2].map(n=>'<button data-set="x:0,r:5,n:'+n+',d:0,t:25">'+(n>0?'+':'')+fmt(n)+' · 5%</button>').join('')+'</div>'+
+ '<div class="btns"><button data-set="x:0.5,r:100,n:2,d:0">+2</button><button data-set="x:0.5,r:100,n:-2,d:0">−2</button></div><div>'+tr('Сравнете при d = 1','Compare at d = 1')+'<div class="btns">'+[100,50,30].map(r=>'<button data-set="x:0.5,n:2,d:100,t:25,r:'+r+'">'+r+'%</button>').join('')+'</div></div>'+
+ '<div>'+tr('Четвърт от времето: +2 при c = 0,5','Quarter time: +2 at c = 0.5')+'<div class="btns">'+[45,50,55].map(r=>'<button data-set="x:0.5,r:'+r+',n:2,d:0,t:25">'+r+'%</button>').join('')+'</div></div>',()=>{
+ let {n,x,r,d,t=25}=s;r/=100;d/=100;
+ const small=r>0&&r<=.25, move=!!(n&&r), time=t/100;
+ const local=u=>{let a=tau*u*n;return [cos(a),sin(a)*(1+.58*d*cos(3*a))]};
+ const red='#ad3d35';
+ // Reserve a disjoint disk for each noncoincident marker and for the origin.
+ function markers(G,ox,oy,compact=false,origin=true){
+   const [px,py]=G(time),[sx,sy]=G(0);
+   const dp=hypot(px-ox,py-oy),ds=hypot(sx-ox,sy-oy);
+   const limit=d=>d<1e-8?Infinity:.36*d;
+   const safe=Math.min(limit(dp),limit(ds),7);
+   C(sx,sy,Math.min(5,ds<1e-8?safe:limit(ds)),blue,blue,0);
+   if(move){
+     if(!compact){
+       // When a tangent arrow would hide the origin, place it farther along the curve.
+       let b=time;
+       if(dp<24){
+         for(let j=1;j<=16;j++){
+           const [u,v]=G(time+j/(32*abs(n)));
+           if(hypot(u-ox,v-oy)>24&&hypot(u-px,v-py)>22){b=time+j/(32*abs(n));break}
+         }
+       }
+       const [u,v]=G(b),[ax,ay]=G(b-.0001),[bx,by]=G(b+.0001),angle=Math.atan2(by-ay,bx-ax);
+       if(hypot(u-ox,v-oy)>24)A(u-13*cos(angle),v-13*sin(angle),u+15*cos(angle),v+15*sin(angle),gold,2.7);
+     }
+     const size=Math.min(compact?1.75:5.25,limit(dp));
+     C(px,py,.87*size,'white',gold,.26*size);
+   }
+   if(!origin)return;
+   if(dp<1e-8||ds<1e-8){
+     // The pen, or the starting point, coincides with zero.
+     if(dp<1e-8||safe>=5) C(ox,oy,6.6,red,'none',1.8);
+     else C(ox,oy,.85*safe,red,'none',.3*safe)
+   }else C(ox,oy,Math.min(safe,6),red,red,0);
+ }
+ axes(320,190,154);let F=u=>{let a=tau*u*n;return [320+93*(x+r*cos(a)),190-93*r*sin(a)*(1+.58*d*cos(3*a))]};
+ let cross=n?abs(abs(x)-r)<1e-8:abs(x+r)<1e-8;
+ const gap=93*(n?abs(abs(x)-r):abs(x+r)),thin=gap<12&&!cross;
+ // One trace may be traversed several times. Count laps, not winding.
+ const hundredths=move?abs(n)*t:0, loops=Math.floor(hundredths/100);
+ const part=(hundredths%100)/100, atZero=hypot(F(time)[0]-320,F(time)[1]-190)<1e-8;
+ function stroke(G,w){
+   if(!move)return;
+   P(samples(v=>G(v/abs(n)),240),soft,Math.max(1.4,w*.63));
+   if(part)P(samples(v=>G(v*part/abs(n)),Math.ceil(240*part)),teal,w);
+ }
+ stroke(F,thin?2:3.8);
+ markers(F,320,190,small);
+ if(small){
+   viewH=626;
+   L(24,386,616,386,soft,1);
+   const G=u=>{const [a,b]=local(u);return [165+71*a,506-71*b]};
+   axes(165,506,102);stroke(G,3.8);
+   markers(G,165-71*x/r,506,false,abs(x/r)<1.36);
+   T(449,460,tr('Около центъра на примката','About the loop centre'));
+   T(449,506,'s = '+t+'%   ·   k = '+fmt(n));
+   T(449,552,tr('Радиусът е една единица','Radius as unit length'));
+ }else if(move&&abs(sin(tau*time*n))<1e-8&&hypot(F(time)[0]-320,F(time)[1]-190)<15){
+   // The slider grids make the abscissa on this diameter an exact multiple of 0.05.
+   const left=cos(tau*time*n)<0,row=left?x-r:x+r,dx=Math.round(20*row);
+   viewH=536;L(24,395,616,395,soft,1);
+   T(320,427,(left?'x = c − r = ':'x = c + r = ')+fmt(dx/20),ink);
+   L(44,467,596,467,ink,1.3);
+   for(let i=-3;i<=3;i++){
+     const px=320+80*i;
+     L(px,459,px,475,ink,1.3);T(px,507,fmt(i/20),i?ink:red)
+   }
+   C(320,467,11,red,'white',3);C(320+80*dx,467,6,gold,gold,0);
+ }
+ T(320,28,'0','#ad3d35');T(320,372,'c = '+fmt(x)+'    •    r = '+fmt(r),ink);
+ const pathStatus=cross?tr('За тази примка w не е определено: тя минава през нулата.','Winding is undefined for the whole loop: it passes through zero.'):
+ tr('Положителната посока е обратно на часовниковата стрелка.','Counterclockwise winding is positive.');
+ const now=tr('Сега: ','Now: ')+(atZero?'γ(s) = 0':'γ(s) ≠ 0');
+ const laps=tr('Завършени обиколки на контура: ','Completed laps of the curve: ')+loops;
+ report(cross?tr('Забранено пресичане','Forbidden crossing'):'w = '+(abs(x)<r?n:0),
+   [pathStatus,now,laps].join('<br>'),
+   tr('Синьо: начало. Оранжево: движение. Бледият контур е цялата следа. Плътната зелена дъга показва изминатото от текущата обиколка. След всяка обиколка дъгата започва отначало. При k = 2 сравнете 25%, 50% и 100% от времето. После преместете центъра извън кръга с радиус r около нулата: обиколките се запазват, но w = 0.',
+      'Blue: start. Orange: motion. The pale outline is the full trace; the solid green arc shows progress on this lap. The arc resets after each lap. With k = 2 compare 25%, 50% and 100% of the time. Then move the centre farther than r from zero: the lap count is unchanged but w = 0.'))
+},['Задайте k = 2 и c = 0,5. Свивайте примката. Кога навиването престава да е определено? Има ли значение къде е моливът?',
+   'Set k = 2 and c = 0.5. Shrink the loop. When does its winding become undefined? Does the pen position matter?'],
+  ['При r = 50% и k = 2 имаме γ(0) = (1, 0), но γ(1/4) = 0. При всяко положение на молива w е неопределено за тази примка. При r = 45% получаваме w = 0. Свиването преминава през нулата и затова не е хомотопия в пробитата равнина. Върнете r = 50%, но задайте k = 0: сега примката е постоянна в (1, 0) и w = 0.',
+   'At r = 50% with k = 2, γ(0) = (1, 0) but γ(1/4) = 0. Winding is undefined for this loop at every pen setting. At r = 45% we get w = 0. Passing through zero rules out a homotopy in the punctured plane. Return to r = 50% but set k = 0: now the loop is constant at (1, 0) and w = 0.']);
+// T039: both panes use the same fitted unit in common-scale mode.
+scene(['Ядро и образ','Kernel and image'],'14–22',['Къде отива равнината?','Where does the plane go?'],['Вляво е единичният квадрат с два базисни вектора. Вдясно е образът му. Вижте кога целият квадрат се сплесква.','The unit square and two basis vectors are on the left. Their images are on the right. Watch the entire square flatten.'],{a:1,b:1,c:0,d:0,common:0},
+()=>['a','b','c','d'].map((k,i)=>range(k,['a₁₁','a₁₂','a₂₁','a₂₂'][i],-2,2,.25)).join('')+`<div class="btns"><button data-p="1,0,0,1">I</button><button data-p="2,0,0,2">2I</button><button data-p="0,0,0,0">0</button><button data-p="1,2,0.5,1">${tr('Ранг 1','Rank 1')}</button></div>`+
+ '<div class="btns"><button data-set="a:2,b:1.75,c:1.75,d:1.5,common:1">'+tr('Тънък образ','Thin image')+'</button><button data-set="a:2,b:2,c:1.75,d:1.75,common:1">'+tr('Равни колони','Equal columns')+'</button><button data-set="a:1,b:1,c:0,d:0.25,common:1">t = ¼</button></div><div>'+tr('Фиксираме първите три елемента: 1, 1, 0','Fix the first three entries: 1, 1, 0')+'<div class="btns">'+[1,0,-1].map(t=>'<button data-set="a:1,b:1,c:0,d:'+t+',common:1">t = '+fmt(t)+'</button>').join('')+'</div>'+
+ choose('common',[tr('Автоматичен мащаб','Auto scale'),tr('Общ мащаб','Common scale')]),()=>{
+let {a,b,c,d,common}=s,D=a*d-b*c,rank=D?2:(a||b||c||d?1:0);
+const fit=127/Math.max(1,abs(a)+abs(b),abs(c)+abs(d)),H=common?Math.min(58,fit):58,R=common?H:fit;
+function frame(x,h){
+ const n=Math.floor(131/h);
+ for(let z=-n;z<=n;z++){L(x+z*h,59,x+z*h,321,'#e1e9e9',1);L(x-131,190+z*h,x+131,190+z*h,'#e1e9e9',1)}
+ axes(x,190,139);
+ L(x-h/2,348,x+h/2,348,ink,2);
+ for(let i of [-1,1])L(x+i*h/2,343,x+i*h/2,353,ink,2);
+ T(x+h/2+13,354,'1')
+}
+frame(151,H);frame(493,R);A(297,190,340,190);
+function box(x,h,m,n,p,q){
+ let F=(u,v)=>[x+h*(u*m+v*n),190-h*(u*p+v*q)];
+ P([[0,0],[1,0],[1,1],[0,1]].map(z=>F(...z)),teal,2,pale,true);
+ for(let t of [.25,.5,.75]){L(...F(0,t),...F(1,t),teal,1);L(...F(t,0),...F(t,1),teal,1)}
+ if(m||p)A(x,190,...F(1,0),blue,3);if(n||q)A(x,190,...F(0,1),gold,2.4);C(x,190,3,ink,ink);
+}
+// R190: the image of the whole plane differs from the image of the unit square.
+box(151,H,1,0,0,1);
+if(rank===1){
+ let [u,v]=a||b?[-b,a]:[-d,c],m=hypot(u,v);
+ L(151-133*u/m,190+133*v/m,151+133*u/m,190-133*v/m,vio,4);
+ let [x,y]=a||c?[a,-c]:[b,-d];m=hypot(x,y);x/=m;y/=m;
+ let along=(t,off=0)=>[493+t*x-off*y,190+t*y+off*x];
+ let im1=R*(a*x-c*y),im2=R*(b*x-d*y),r=141/Math.max(abs(x),abs(y));
+ let lo=Math.min(0,im1)+Math.min(0,im2),hi=Math.max(0,im1)+Math.max(0,im2);
+ L(...along(-r),...along(r),teal,1.8,'6 5');
+ L(...along(lo),...along(hi),teal,7);
+ for(let t of [lo,hi])C(...along(t),3.7,teal,teal);
+ // Offset the arrows to keep both columns legible even when they coincide.
+ for(let [t,off,col] of [[im1,-17,blue],[im2,17,gold]]){
+   if(!t)continue;
+   L(...along(0),...along(0,off),col,1,'2 3');L(...along(t),...along(t,off),col,1,'2 3');
+   A(...along(0,off),...along(t,off),col,2.7)
+ }
+ C(493,190,3,ink,ink);
+ if(a===1&&b===1&&!c&&!d){
+   for(let j=0;j<=2;j++){C(493+j*R,190,3,ink,ink);T(493+j*R,236,String(j))}
+   T(493,110,'im A = ℝ × {0}',teal);T(493,283,'A([0,1]²) = [0,2] × {0}',teal)
+ }
+}else{
+ if(!rank)P([[35,74],[267,74],[267,306],[35,306]],vio,2,'#825ca233',true);
+ box(493,R,a,b,c,d)
+}
+if(rank===2)C(151,190,5,vio,vio);if(!rank)C(493,190,6,teal,teal);
+for(let [x,h] of [[151,H],[493,R]]){
+ L(x+h,184,x+h,196,ink,1.8);L(x-6,190-h,x+6,190-h,ink,1.8)
+}
+T(151,34,'dim ker A = '+(2-rank),vio);T(493,34,'dim im A = '+rank,teal);T(320,377,`A = [ ${fmt(a)}   ${fmt(b)}  ;  ${fmt(c)}   ${fmt(d)} ]`);
+// W041. Use the signed normal coordinate, not the apparent thickness.
+let lens='';
+const length=hypot(a,c),alt=length?abs(D)/length:0;
+if(length&&((rank===2&&R*alt<2)||(a===b&&c===d))){
+ viewH=537;
+ L(24,394,616,394,soft,1);
+ const height=116,base=461,step=alt?Math.pow(10,Math.floor(Math.log10(alt))):.01;
+ const zoom=height/Math.max(alt,step), span=alt*zoom;
+ T(158,424,tr('Напречно сечение','Normal section'));
+ L(44,base,272,base,ink,1.6);
+ for(let i=-1;i<=1;i++)L(158+i*step*zoom/2,base-6,158+i*step*zoom/2,base+6,ink,1.5);
+ L(158-span/2,base,158+span/2,base,teal,6);
+ C(158-span/2,base,5,blue,blue);
+ C(158+span/2,base,alt?5:8,gold,alt?gold:'none',2);
+ T(158,505,tr('Деление: ','Tick interval: ')+fmt(step/2,5));
+ T(464,427,'h = |det A| / ‖Ae₁‖');
+ T(464,466,'h '+(alt?'≈ '+fmt(alt,6):'= 0'),teal);
+ T(464,505,'h × '+tr('мащаб','scale')+' '+(alt?'≈ '+fmt(alt*R,3):'= 0'));
+ lens='<br>'+tr('Височина спрямо първата страна: ','Altitude relative to the first side: ')+(alt?'h ≈ '+fmt(alt,6):'h = 0');
+ if(a===2&&b===1.75&&c===1.75&&d===1.5)lens+='<br>det A = −1/16<br>h = 1/(4√113)';
+ lens+='<br>'+tr('Долу са проекциите на двата успоредни ръба върху обща нормала. Разстоянието горе се сравнява с дебелината на линията (2 единици).','The two parallel edges are projected onto a common normal below. Compare their separation above with a stroke width of 2 units.')
+}
+if(a===1&&b===1&&!c&&d!==0){
+ lens='<br>A⁻¹(0, 1) '+(Number.isInteger(1/d)?'= ':'≈ ')+'('+fmt(-1/d,4)+'; '+fmt(1/d,4)+')';
+ if(d===.25)lens+='<br>'+tr('На хартия заменете 1/4 с 1/1000. Получавате (−1000, 1000). Рангът е същият.','On paper, replace 1/4 by 1/1000. You get (−1000, 1000). The rank stays the same.')
+}
+const scaleInfo=common?tr('Единичните отсечки под двете мрежи са еднакво дълги.','The unit bars below the grids have the same length.'):tr('Мащабът вдясно се настройва автоматично. Сравнете единичните отсечки под двете мрежи.','The right pane scales automatically. Compare the unit bars below the grids.');
+report('det A = '+fmt(D,4),tr('Ранг','Rank')+' '+rank+'   ·   dim ker A + dim im A = 2<br>'+tr('Лице на образа','Image area')+' = |det A| = '+fmt(abs(D),4)+lens,(rank===1?tr('Лилаво: ядро. Зеленият пунктир показва образа на цялата равнина, а дебелата отсечка — образа на единичния квадрат. Двете стрелки за колоните са отместени, за да се виждат поотделно.','Purple: kernel. The dashed green line is the image of the entire plane; the thick segment is the image of the unit square. Column arrows are offset so both remain visible.'):tr('Лилаво: ядро. Зелено: образ на квадрата. Двата цвята на стрелките съответстват на двете колони.','Purple: kernel. Green: image of the square. The two arrow colours correspond to the columns.'))+' '+scaleInfo)
+},['Изберете общ мащаб и сменете I с 2I. Какво се удвоява и какво нараства четири пъти? Защо при втори ред, равен на половината от първия, образът е най-много права?','Choose a common scale and switch from I to 2I. What doubles and what quadruples? Why is the image at most a line if row two is half of row one?'],['Страната на квадрата нараства от 1 на 2, а лицето — от 1 на 4. При втори ред, равен на половината от първия, всеки резултат има вида (t, t/2). Ако първият ред също е нулев, остава само началото.','The side length goes from 1 to 2 and the area from 1 to 4. If row two is half of row one, every result is (t, t/2). If row one is also zero, only the origin remains.']);
+
+// W043. Write each projected fibre as p + a cos u + b sin u.
+// In a second ellipse's basis, substitution t=tan(u/2) and clearing
+// (1+t²)² gives a quartic. A non-transverse hit is a multiple root.
+// Two half-turn charts suffice, both with |t|<=1. This test is independent
+// of line thickness, polygon sampling and the depth sort of the renderer.
+function hopfTangency(n,tilt,turn){
+ const S=sin(tilt),C=cos(tilt),k=Math.SQRT2;
+ const frames=rng(n).map(j=>{
+   const d=turn-tau*j/n,c=cos(d),s=sin(d);
+   return [[-s,C*c],[c,C*s-S],[-k*s,k*C*c]]
+ });
+ const det=([x,y],[u,v])=>x*v-y*u;
+ const value=(p,t)=>p.reduceRight((v,a)=>v*t+a,0);
+ const diff=p=>p.slice(1).map((a,i)=>a*(i+1));
+ function roots(p){
+   // Recursive isolation on monotonic intervals, including repeated roots.
+   const norm=Math.max(...p.map(abs));if(!norm||p.length<=1)return [];
+   p=p.map(v=>v/norm);
+   if(p.length===2)return abs(p[0])<=abs(p[1])?[-p[0]/p[1]]:[];
+   const cut=[-1,...roots(diff(p)),1],res=[];
+   for(let j=0;j<cut.length;j++){
+    let lo=cut[j],fl=value(p,lo);
+    if(abs(fl)<1e-12)res.push(lo);
+    if(j+1===cut.length)break;
+    let hi=cut[j+1];if(fl*value(p,hi)>=0)continue;
+    for(let i=0;i<48;i++){let t=(lo+hi)/2;if(fl*value(p,t)>0)lo=t;else hi=t}
+    res.push((lo+hi)/2)
+   }
+   return res
+ }
+ for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){
+   const [p,a,b]=frames[i],[q,c,d]=frames[j],h=det(c,d);
+   for(const e of [1,-1]){
+     const v=[1,0,-1].map(m=>p.map((x,z)=>m?x-q[z]+m*e*a[z]:2*e*b[z]));
+     const f=v.map(w=>det(w,d)),g=v.map(w=>det(c,w)),poly=[-h*h,0,-2*h*h,0,-h*h];
+     for(let r=0;r<3;r++)for(let k=0;k<3;k++)poly[r+k]+=f[r]*f[k]+g[r]*g[k];
+     for(let t of roots(diff(poly))){
+       if(abs(value(poly,t))>1e-9*h*h)continue;
+       const u=(1-t*t)/(1+t*t),v=2*t/(1+t*t),w=value(f,t)/h/(1+t*t),z=value(g,t)/h/(1+t*t);
+       const m=b.map((b,k)=>e*(u*b-v*a[k])),l=d.map((d,k)=>w*d-z*c[k]);
+       if(abs(det(m,l))<=1e-7*hypot(...m)*hypot(...l))return [i+1,j+1]
+     }
+   }
+ }
+ return null
+}
+// At turn 0°, X=cos u, Y=σ(c−X s)+√2 c sin u. The display is
+// expanded horizontally to resolve the right-hand branch near X=1.
+function nearContact(x){
+ const S=sin(x),c=cos(x),k=Math.SQRT2,screen=(X,Y)=>[330+5000*(X-1),518-355*Y];
+ L(24,380,616,380,soft,1);
+ add('<defs><clipPath id="zoom45"><rect x="22" y="389" width="337" height="257"/></clipPath></defs><g clip-path="url(#zoom45)">');
+ L(22,518,359,518,soft,1);L(330,383,330,648,soft,1);
+ for(let sig of [1,-1]){
+   P(samples(q=>{const t=.8*(q-.5);return screen(cos(t),sig*(c-S*cos(t))+k*c*sin(t))},300),sig===1?teal:gold,2.4)
+ }
+ const xt=c/S,m=c*(S+k)/(1+c*c);
+ if(abs(xt-1)<1e-8){
+   // The small root d = 1-X is evaluated without cancellation.
+   for(const Y of [.2,-.2]){
+     const row=screen(1,Y)[1];
+     L(22,row,328,row,ink,1.3,'4 4');
+     for(const sig of [1,-1]){
+       const a=2+sig*k*Y,d=2*Y*Y/(a+sqrt(a*a-6*Y*Y));
+       C(...screen(1-d,Y),5.2,'white',sig===1?teal:gold,1.2);
+     }
+     T(31,row-11,'Y = '+fmt(Y),ink,'start')
+   }
+ }
+ if(xt<1-1e-8){
+   for(let sign of [1,-1])C(...screen(xt,sign*k*c*sqrt(1-xt*xt)),5,'white',ink,1)
+ }
+ C(...screen(m,0),5,'white',ink,1);
+ add('</g>');
+ T(470,439,tr('Дясна част','Right side'));
+ T(476,474,tr('Различни мащаби','Unequal scales'));
+ T(476,512,'X = 1',ink);
+ L(335,518,430,518,ink,1,'4 4');
+ T(477,565,abs(xt-1)<1e-8?tr('Допиране','Tangency'):tr('Напречни срещи','Transverse crossings'),teal);
+ T(477,600,tr('Общо: ','Total: ')+(xt>1+1e-8?'2':xt<1-1e-8?'4':'1 + 1*'))
+}
+// W044. Plot the exact four projected branches in the central square.
+// Their order from back to front is constant here. Increasing u decreases
+// X on the upper sine branch and increases it on the lower one.
+function closeHopf(x,signs){
+ const c=cos(x),S=sin(x),k=Math.SQRT2,m=c/S,scale=3400,screen=(X,Y)=>[182+(X-m)*scale,551-scale*Y];
+ L(24,380,616,380,soft,1);
+ add('<defs><clipPath id="cluster"><rect x="27" y="396" width="310" height="310"/></clipPath></defs><g clip-path="url(#cluster)">');
+ for(const [sig,h] of [[-1,-1],[1,-1],[-1,1],[1,1]]){
+   const col=sig===1?teal:gold;
+   const curve=X=>screen(X,sig*(c-S*X)+h*k*c*sqrt(1-X*X));
+   const branch=samples(q=>curve(m+(q-.5)*.1),96);
+   P(branch,'white',12);P(branch,col,5);
+   const v=m+sig*h*119/scale;
+   const [X,Y]=curve(v), [X2,Y2]=curve(v-.002*h);
+   const angle=Math.atan2(Y2-Y,X2-X);
+   P([[X,Y],...[angle-.48,angle+.48].map(q=>[X-19*cos(q),Y-19*sin(q)])],'white',1.2,col,true);
+ }
+ add('</g>');
+ const top=k*c*sqrt(1-m*m),xx=z=>c*(S+z*k)/(1+c*c);
+ if(signs)for(const [X,Y,i,j,str] of [[m,top,0,-1,'+'],[xx(-1),0,-1,0,'+'],[xx(1),0,1,0,'−'],[m,-top,0,1,'+']]){
+   const [u,v]=screen(X,Y),clr=str==='+'?teal:'#a8332c';
+   L(u+6*i,v+6*j,u+28*i,v+28*j,clr,1.6);C(u+43*i,v+43*j,14,clr,'white',1.9);T(u+43*i,v+43*j+6,str,clr);
+ }
+ T(484,450,tr('Центърът отблизо','Central detail'));
+ T(484,491,tr('От горната нишка','From the overstrand'));
+ T(484,518,tr('към долната','to the understrand'));
+ T(484,575,signs?tr('Горе, ляво, дясно, долу','Top, left, right, bottom'):tr('Къде е минусът?','Where is the minus?'),teal);
+ if(signs)T(484,608,'(+1 + 1 − 1 + 1)/2 = 1')
+}
+scene(['Хопф','Hopf fibres'],'79–82',['Как са преплетени слоевете?','How do the fibres link?'],['Всяка цветна окръжност се проектира върху една точка от екватора на сферата. Завъртете гледната точка и проследете една двойка.','Each coloured circle maps to one equatorial point of a sphere. Rotate the view and follow one pair.'],{n:3,x:54,y:22,signs:0},
+()=>range('n',tr('Брой слоеве','Fibres'),2,18)+range('x',tr('Наклон (°)','Tilt (°)'),-90,90)+range('y',tr('Завъртане (°)','Turn (°)'),0,360)+
+ '<div class="btns"><button data-set="n:2,x:54,y:22">'+tr('Два слоя: 54°, 22°','Two fibres: 54°, 22°')+'</button><button data-set="n:2,x:89,y:0">89°, 0°</button><button data-set="n:2,x:90,y:0">90°, 0°</button></div>'+
+ '<div class="btns">'+[44,45,46].map(t=>'<button data-set="n:2,x:'+t+',y:0">'+t+'°, 0°</button>').join('')+'</div>'+
+ '<div>'+tr('Знаци при 54°, 22° (два слоя)','Signs at 54°, 22° (two fibres)')+'<div class="btns">'+[0,1].map(i=>'<button data-set="n:2,x:54,y:22,signs:'+i+'">'+(i?tr('Покажи','Show'):tr('Скрий','Hide'))+'</button>').join('')+'</div></div>'+
+ '<div>'+tr('Знаци при 89°, 0° (два слоя)','Signs at 89°, 0° (two fibres)')+'<div class="btns">'+[0,1].map(i=>'<button data-set="n:2,x:89,y:0,signs:'+i+'">'+(i?tr('Покажи','Show'):tr('Скрий','Hide'))+'</button>').join('')+'</div></div>',()=>{
+ let {n,x,y}=s;x*=pi/180;y*=pi/180;let lines=[],f=1/sqrt(2);
+ // T040: the viewing direction lies in the circle's plane exactly when
+ // (0,sin x,cos x) is perpendicular to (−cos(y−φ),−sin(y−φ),1).
+ const first=n===2&&s.x===54&&s.y===22,arrows=[];
+ let flat=0,width=Infinity;
+ for(let i=0;i<n;i++){
+ let phi=tau*i/n,prev=null,color=[teal,gold,blue,vio][i]||'hsl('+Math.floor(i*330/n)+' 52% 43%)';
+ const edge=abs(cos(x)-sin(x)*sin(y-phi));
+ if(edge<1e-10)flat++;
+ width=Math.min(width,142*edge);
+ for(let j=0;j<=96;j++){
+ let t=tau*j/96,D=1-f*sin(t+phi),X=f*cos(t+y)/D,Y=f*sin(t+y)/D,Z=f*cos(t+phi)/D;
+ let v=[320+71*X,192-71*(Y*cos(x)-Z*sin(x)),Y*sin(x)+Z*cos(x)];
+ if(first&&j===(i?74:23))arrows.push([prev,v,color]);
+ if(prev)lines.push([(prev[2]+v[2])/2,prev,v,color]);prev=v;
+ }}
+ lines.sort((a,b)=>a[0]-b[0]);for(let [z,a,b,c] of lines)L(a[0],a[1],b[0],b[1],c,Math.max(3,8-n*.23)+z*.43);
+ for(const [a,b,c] of arrows){
+   const angle=Math.atan2(b[1]-a[1],b[0]-a[0]);
+   P([b.slice(0,2),...[angle-.52,angle+.52].map(q=>[b[0]-19*cos(q),b[1]-19*sin(q)])],'white',1.5,c,true)
+ }
+ // V045: compare the minor diameter and crossing separation with the line widths.
+ let crowd=false;
+ if(!flat&&width>=10){
+   const hits=[],spans=lines.map(([,a,b,c])=>[Math.min(a[0],b[0]),Math.max(a[0],b[0]),a,b,c]).sort((a,b)=>a[0]-b[0]);
+   outer:for(let i=0;i<spans.length;i++){
+     const [,hi,a,b,c]=spans[i],dx=b[0]-a[0],dy=b[1]-a[1];
+     for(let j=i+1;j<spans.length&&spans[j][0]<=hi;j++){
+       const [,,p,q,col]=spans[j];if(c===col)continue;
+       const ux=q[0]-p[0],uy=q[1]-p[1],h=p[0]-a[0],k=p[1]-a[1],det=dx*uy-dy*ux;
+       if(abs(det)<1e-10)continue;
+       const t=(h*uy-k*ux)/det,u=(h*dy-k*dx)/det;
+       if(t<0||t>=1||u<0||u>=1)continue;
+       const px=a[0]+t*dx,py=a[1]+t*dy;
+       if(hits.some(([X,Y])=>(X-px)**2+(Y-py)**2<100)){crowd=true;break outer}
+       hits.push([px,py]);
+     }
+   }
+ }
+ const contact=!flat&&hopfTangency(n,x,y);
+ const difficult=!flat&&(width<10||crowd),zoom=n===2&&s.x===89&&!(s.y%360),focus=n===2&&abs(s.x-45)<=1&&!(s.y%360);
+ if(zoom){viewH=718;closeHopf(x,s.signs)}
+ if(focus){viewH=656;nearContact(x)}
+ const warning=flat?tr('Изродена проекция','Degenerate projection'):contact?tr('Ненапречно пресичане: сменете изгледа','Non-transverse crossing: change the view'):tr('Недостатъчна разделителна способност','Insufficient resolution');
+ if(flat||contact||difficult)T(320,366,warning,'#ad3d35');
+ const note=flat?tr('Поне една окръжност се проектира върху двойно обходена отсечка. Не бройте пресичанията в този изглед.','At least one circle projects onto a segment traced twice. Do not count crossings in this view.'):
+ contact?(focus?tr('При (1, 0) кривите имат обща допирателна X = 1. Сравнете двете хоризонтални сечения: зелената точка е вдясно от оранжевата при Y = 0,2 и вляво при Y = −0,2. Дъгите разменят местата си, но за тази среща (*) правилото за знак не се прилага. Другата среща е напречна.','At (1, 0) both curves have tangent X = 1. Compare the horizontal slices: green is to the right of orange at Y = 0.2 and to the left at Y = −0.2. The branches switch sides but the crossing sign rule does not apply here (*). The other intersection is transverse.'):tr('Обща допирателна в проекциите на слоеве ','Projected fibres with a common tangent: ')+contact.join(', ')+'.'):
+ focus?(s.x===44?tr('Две напречни пресичания. В увеличения участък има едно.','Two transverse crossings. One lies inside the enlarged view.'):tr('Четири напречни пресичания. В увеличения участък има три.','Four transverse crossings. Three lie inside the enlarged view.')):
+ difficult?(zoom?tr('Проекцията не е изродена. Увеличението долу отделя четирите пресичания. Сравнете с 90°, 0° и с 54°, 22°.','The projection is not degenerate. The close-up separates the four crossings. Compare 90°, 0° with 54°, 22°.'):tr('Не броим при този мащаб: дъги или пресичания се сливат на екрана. Вижте увеличения пример при 89°, 0°, после изберете 54°, 22°.','Do not count at this scale: arcs or crossings merge on screen. Inspect the magnified example at 89°, 0°, then choose 54°, 22°.')):
+ first&&!s.signs?tr('Проследете горната нишка при всяко пресичане. Определете двата знака, после изберете „Покажи“ за 54°, 22°.','Follow the overpassing strand at each crossing. Predict both signs, then choose Show for 54°, 22°.'):
+ first?tr('По посоките на стрелките и двете напречни пресичания имат знак +1. Сборът е 2, а числото на зацепване е 1.','With the arrows as shown, both transverse crossings have sign +1. Their sum is 2 and the linking number is 1.'):
+ tr('За всяка двойка абсолютната стойност на числото на зацепване е 1.','Every pair has absolute linking number 1.');
+ report((flat||contact||difficult?warning+' · ':'')+tr('Двойки: ','Pairs: ')+n*(n-1)/2,note+(zoom?(s.signs?tr(' Отрицателният знак е вдясно.',' The right-hand crossing is negative.'):tr(' Намерете отрицателния знак, преди да покажете знаците.',' Find the negative sign before revealing the signs.')):''),
+ tr('Стереографска проекция на (eⁱᵗ, eⁱ⁽ᵗ⁺ᵠ⁾)/√2. При пресичане скритата дъга минава отзад. За първото броене изберете два слоя, наклон 54° и завъртане 22°. При допиране или наслагване на дъги сменете изгледа.','Stereographic projection of (eⁱᵗ, eⁱ⁽ᵗ⁺ᵠ⁾)/√2. At a crossing the hidden arc passes behind. For a first count choose two fibres, tilt 54° and turn 22°. Change the view if arcs touch or overlap.'))
+},['Какво означава, ако изглежда, че две окръжности се допират?','What if two circles appear to touch?'],['Променете наклона. Различните слоеве нямат обща точка, защото функцията не може да има две стойности в една точка.','Change the tilt. Distinct fibres are disjoint because a function cannot take two values at one point.']);
+// T041: use exact quarter-degree arithmetic whenever the phase can be
+// rational in degrees. On the integer grid only 0°,60°,90°,120°,180°
+// have rational cosine. A constant path uses our fixed representative.
+function spinValues(t,u,b,south=false){
+ const factor={0:0,60:.25,90:.5,120:.75,180:0}[t],exact=!u||factor!==undefined;
+ const gDeg=!u?0:(south&&t>0&&t<180&&u<360?u:0)-u*(factor??sin(t*pi/360)**2),dDeg=b+gDeg;
+ const nearest=Math.round(dDeg/180),offset=dDeg-180*nearest,nearZero=nearest%2!==0;
+ // Evaluate the smaller of P and 1−P directly, even near cancellation.
+ const small=sin(offset*pi/360)**2,prob=nearZero?small:1-small;
+ const ratio=d=>{
+   if(exact&&(4*d)%9===0)return ' = '+fmt(d/180,4);
+   const v=d/180;
+   return ' ≈ '+fmt(v,abs(v-Math.round(v))<.0001?12:4)
+ };
+ let pLabel;
+ if(exact&&offset===0)pLabel=nearZero?' = 0':' = 1';
+ else if(exact&&abs(offset)===90)pLabel=' = '+fmt(.5);
+ else if(small<.001){
+   const [m,e]=small.toExponential(2).split('e');
+   const power=String(+e).replace(/[-0-9]/g,c=>c==='-'?'⁻':'⁰¹²³⁴⁵⁶⁷⁸⁹'[c]);
+   pLabel=' ≈ '+(nearZero?'':'1 − ')+fmt(+m,2)+' × 10'+power
+ }else pLabel=' ≈ '+fmt(prob,4);
+ return {g:gDeg*pi/180,delta:dDeg*pi/180,prob,phaseLabel:ratio(gDeg),totalLabel:ratio(dDeg),pLabel}
+}
+scene(['Спин и фаза','Spin and phase'],'97–100',['Какво се променя след един цикъл?','What changes after a cycle?'],['Следим състояние със спин ½ по посоката на бавно променящо се поле. Компенсираме динамичната фаза. Първата амплитуда е реална и положителна; към фазата на втората прибавяме β.','Follow a spin-½ state aligned with a slowly varying field. Cancel the dynamical phase. Keep the first amplitude real and positive and add β to the phase of the second.'],{t:60,u:360,b:0,south:0},
+()=>range('t','θ (°)',0,180)+range('u','φ (°)',0,360)+range('b',tr('Добавена фаза β (°)','Added phase β (°)'),0,360)+
+ '<div>'+tr('Опорно рамо при отворен път','Reference arm on an open path')+choose('south',[tr('Северна карта','Northern chart'),tr('Южна карта','Southern chart')])+'</div>'+
+ '<div class="btns"><button data-set="t:1,u:180,b:0">1° · φ = π</button><button data-set="t:0,u:180,b:0">'+tr('Северен полюс','North pole')+'</button></div>'+
+ '<div class="btns"><button data-set="t:179,u:180,b:0">179° · φ = π</button><button data-set="t:180,u:180,b:0">'+tr('Южен полюс','South pole')+'</button></div>'+
+ '<div class="btns"><button data-set="t:60,u:360,b:90">'+tr('Максимум','Maximum')+'</button><button data-set="t:60,u:360,b:270">'+tr('Минимум','Minimum')+'</button><button data-set="t:90,u:180,b:90">'+tr('Отворен път','Open path')+'</button></div>',()=>{
+ const th=s.t*pi/180,ph=s.u*pi/180,still=s.t===0||s.t===180||s.u===0,closed=still||s.u===360;
+ const south=!closed&&!!s.south;
+ const {delta,prob,phaseLabel,totalLabel,pLabel}=spinValues(s.t,s.u,s.b,south);
+ const tilt=.30, r=s.t===180?0:128*sin(th), h=190-128*cos(th)*cos(tilt),cx=162;
+ C(cx,190,128,teal,pale);L(cx,49,cx,331,soft);el(cx,190,128,128*sin(tilt),soft,'none',1);
+ const tip=t=>[cx+r*cos(t),h-r*sin(tilt)*sin(t)];
+ if(r>0){el(cx,h,r,r*sin(tilt),gold,'none',1.5);if(!still)P(samples(t=>tip(ph*t)),gold,4)}
+ const [x,y]=tip(ph); C(...tip(0),6,gold,'white',2.2);C(cx,190,3,ink,ink);
+ if(hypot(x-cx,y-190)>12)A(cx,190,x,y,blue);C(x,y,4.5,ink,ink);T(cx,29,tr('Посока на полето','Field direction'));T(cx,358,'θ = '+s.t+'°');
+ C(483,140,80,soft);axes(483,140,89);
+ // V046: these are amplitudes, not the phases before and after the shift.
+ A(483,140,563,140,blue,7);
+ A(483,140,483+80*cos(delta),140-80*sin(delta),gold,3.8);
+ T(395,249,'A₁ = ½',blue);T(531,249,'A₂ = ½ exp(i Δφ)',gold);
+ T(483,29,closed?'Δφ = β + γ':(south?'Δφ = β + αₛ':'Δφ = β + αₙ'));
+ add('<rect x="384" y="270.5" width="200" height="15" fill="#d7e8e8"/>');
+ if(prob>0)add(`<rect x="384" y="270.5" width="${200*prob}" height="15" fill="${teal}"/>`);
+ const pole=s.t===180||s.t===0,equator=s.t===90&&s.u===180;
+ const fixed=s.t===0?tr('Северен представител','Northern representative'):tr('Южен представител','Southern representative');
+ const pair=s.t===0?'(1, 0)':'(0, 1)';
+ if(pole){
+   const yLabel=s.t===0?251:124;
+   add('<g stroke="'+pale+'" stroke-width="4" paint-order="stroke">');
+   add('<text x="162" y="'+yLabel+'" fill="'+vio+'" text-anchor="middle" style="font-size:15px">'+fixed+'</text>');
+   T(162,yLabel+23,'ψ₁ = '+pair,vio);add('</g>')
+ }
+ T(483,321,'P'+pLabel);T(483,353,'β = '+s.b+'°');
+ const line=still?tr('Постоянен път. Холономията е 1.','Constant path. Holonomy is 1.'):closed?tr('Завършен цикъл. Фаза на Бери γ = −Ω/2.','Closed loop. Berry phase γ = −Ω/2.'):tr('Отворен път. α зависи от избора на представител.','Open path. The phase α depends on the chosen representative.');
+ const phName=closed?'γ':(south?'αₛ':'αₙ');
+ const compare=closed?'':'<br>αₛ = αₙ + φ<br>Pₙ'+spinValues(s.t,s.u,s.b,false).pLabel+'<br>Pₛ'+spinValues(s.t,s.u,s.b,true).pLabel;
+ const refLabel=pole?fixed+' '+pair:closed?'':tr('Първо рамо: ','Reference arm: ')+(south?tr('южна карта','southern chart'):tr('северна карта','northern chart'));
+ const three=equator?'<br>ψ₁ = v: Pₙ'+spinValues(s.t,s.u,s.b,false).pLabel+'<br>ψ₁ = −v: Pₛ'+spinValues(s.t,s.u,s.b,true).pLabel+'<br>ψ₁ = u: P = ½ '+tr('(на хартия)','(on paper)'):'';
+ const refMsg=s.t===0?tr('На северния полюс първото рамо използва (1, 0) независимо от избора за отворен път. При φ = π и β = 0° сравнете с южния избор при θ = 1°: скокът идва от промяната в първото рамо.','At the north pole the reference arm uses (1, 0) regardless of the open-path setting. At φ = π and β = 0°, compare the southern preparation at θ = 1°: the jump comes from changing the first arm.'):
+  s.t===180?tr('На южния полюс първото рамо използва (0, 1) независимо от избора за отворен път.','At the south pole the reference arm uses (0, 1) regardless of the open-path setting.'):
+  closed?'':equator?tr('„Отворен път“ запазва избраната карта. При φ = π на екватора u = (1, 1)/√2, v = (1, −1)/√2. При β = 90° второто рамо дава v. Сравнете с v (северна карта), с −v (южна карта) и на хартия с u.','“Open path” preserves your chart choice. At φ = π on the equator, u = (1, 1)/√2 and v = (1, −1)/√2. At β = 90° the second arm gives v. Compare with v (north), −v (south), and on paper with u.'):
+  s.t<90?tr('При φ = π и θ → 0° южният представител клони към (−1, 0), а северният към (1, 0). При β = 0° сравнете двата избора на 1° и после отидете до северния полюс. При северния избор P клони към 1 без скок.','At φ = π as θ → 0°, the southern representative tends to (−1, 0) and the northern one to (1, 0). At β = 0° compare the choices at 1° and then go to the north pole. With the northern choice P tends to 1 without a jump.'):
+  tr('Сменяте подготовката на първото рамо: sₛ = exp(−iφ)sₙ. При φ = π и θ → 180° северният представител клони към (0, −1), южният към (0, 1). Изберете β = 0° и сравнете двата случая при 179°. Само с южния избор P клони към 1 без скок.','The first arm is prepared differently: sₛ = exp(−iφ)sₙ. At φ = π as θ → 180°, the northern representative tends to (0, −1), the southern to (0, 1). Set β = 0° and compare at 179°. Only the southern preparation gives P → 1 continuously.');
+ report(phName+'/π'+phaseLabel,(refLabel?refLabel+'<br>':'')+line+(equator?'<br>αₛ = αₙ + φ'+three:compare)+'<br>Δφ/π'+totalLabel+'<br>P = (1 + cos Δφ)/2'+pLabel,
+ (refMsg?refMsg+'<br>':'')+
+ tr('Синьо: ψ₁/2. Оранжево: eⁱᵝψ₂/2. На екрана измерваме фазите спрямо първото рамо. При Δφ = 0 стрелките съвпадат. ',
+    'Blue: ψ₁/2. Orange: eⁱᵝψ₂/2. On screen, phases are measured relative to the first arm. The arrows coincide when Δφ = 0. ')+
+ (equator?tr('<br>При смяна от северната към южната карта само първото рамо се подготвя различно. За да сочи синята стрелка отново надясно, на екрана умножаваме и двата приноса по −1. Това обръща оранжевата стрелка, без да променя дължината на сбора. ',
+             '<br>Switching from the northern to the southern chart changes the preparation of the first arm alone. To keep the blue arrow pointing right we multiply both contributions on screen by −1. This flips the orange arrow without changing the length of the sum. '):'')+
+ (still?tr('На двата полюса промяната на дължината φ не движи точката. При φ = 0° също няма движение.','At either pole a change of longitude φ does not move the point. At φ = 0° there is also no motion.'):
+ closed?tr('При θ = 60° и φ = 360° получаваме γ = −π/2. Променете β и проследете интерференцията на двете амплитуди.','At θ = 60° and φ = 360° we get γ = −π/2. Change β to see how the two amplitudes interfere.'):
+ tr('И в двата случая първото рамо подготвя същия краен лъч. Спрямо северния представител αₙ = −φ(1 − cos θ)/2. Това не е холономия.','Both reference preparations use the same final ray. Relative to the northern representative, αₙ = −φ(1 − cos θ)/2. This is not a holonomy.')+
+ '<br>'+tr('Ако вместо това запазим началния спин в първото рамо, за равни тегла получаваме ','If the first arm instead retains the initial spin, equal weights give ')+
+ 'P = (1 + Re(exp(iβ) ⟨ψ₁,ψ₂⟩))/2. '+
+ tr('При θ = 90° и φ = 180° началното и крайното състояние са ортогонални: тогава при запазен начален спин P = ½ за всяко β.','At θ = 90° and φ = 180° the initial and final states are orthogonal. Retaining the initial spin then gives P = ½ for any β.')))
+},['Завършете цикъла при θ = 60°. При коя добавена фаза вероятността е единица?','Complete the cycle at θ = 60°. Which added phase gives unit probability?'],['При β = 90° двете фази се компенсират: P = (1 + cos(β + γ))/2 = 1.','At β = 90° the phases cancel: P = (1 + cos(β + γ))/2 = 1.']);
+
+scene(['Устойчивост','Stability'],'245–252',['Кога коренът напуска диска?','When does a root leave the disk?'],['Променяйте a в P(z) = z² − az + ½. Една и съща гранична стойност се вижда в движението на корените, в навиването на елипсата и във времевия ред.','Vary a in P(z) = z² − az + ½. A single threshold appears in the root locus, ellipse winding and time response.'],{a:Math.SQRT2,t:90},
+// R194: the irrational value has its own control, outside the slider grid.
+()=>range('a','a',0,2.1,([Math.SQRT2,17/12].includes(s.a))?'any':.01)+
+ '<div class="btns"><button data-step="-1">← '+tr('Предишна стотна','Previous 0.01')+'</button><button data-step="1">'+tr('Следваща стотна','Next 0.01')+' →</button></div>'+
+ '<div class="btns">'+btn('a','√2',Math.SQRT2)+btn('a','17/12',17/12)+[1.49,1.5,1.51].map(v=>btn('a',fmt(v),v)).join('')+'</div>'+range('t','t (°)',0,360),()=>{
+let a=s.a,t=s.t*pi/180,repeated=a===Math.SQRT2,D=repeated?0:a*a-2;
+let roots=repeated?[[Math.SQRT1_2,0]]:D<0?[[a/2,sqrt(-D)/2],[a/2,-sqrt(-D)/2]]:[[(a+sqrt(D))/2,0],[(a-sqrt(D))/2,0]];
+T(148,29,tr('Корени и z = eⁱᵗ','Roots and z = eⁱᵗ'));T(463,29,'Pₐ(z) / z');C(148,146,78,teal,pale);axes(148,146,107);
+const toZ=(x,y)=>78*hypot(x-cos(t),y-sin(t)),nearZ=Math.min(...roots.map(p=>toZ(...p)));
+if(nearZ>1e-8)C(148+78*cos(t),146-78*sin(t),Math.min(5,.35*nearZ),blue,blue,0);
+for(let [x,y] of roots){
+ let px=148+78*x,py=146-78*y;
+ if(repeated){C(px,py,10,gold,'white',2.4);C(px,py,5,gold,'white',2.4)}
+ else {
+   const on=abs(px-148-78*cos(t))+abs(py-146+78*sin(t))<1e-8;
+   if(on){C(px,py,8.5,gold,'none',2);C(px,py,4,blue,blue)}
+   else {
+     // T042: include the half-stroke in the 35% bound on the visible radius.
+     const separation=78*sqrt(abs(D));
+     C(px,py,Math.min(abs(hypot(x,y)-1)<.05?1.45:6.05,.35*separation,.35*toZ(x,y)),gold,gold,0)
+   }
+ }
+}
+L(313,146,627,146,soft);L(518,99,518,188,soft);el(518-55*a,146,82.5,27.5,teal,'none',3);const dx=55*(1.5*cos(t)-a),dy=-27.5*sin(t),dist=hypot(dx,dy),delta=1.5-a;
+const dot=dist<1e-8?5:Math.min(4.5,dist*.32);
+C(518,146,dist<1e-8?8:dot,ink,dist<1e-8?'white':ink,Math.min(1,dot*.2));
+C(518+dx,146+dy,dot,blue,blue,Math.min(1,dot*.2));
+T(475,221,(repeated?'3/2 − √2 ≈ ':a===17/12?'3/2 − 17/12 = 1/12 ≈ ':'3/2 − a = ')+fmt(delta,4),ink);
+if(abs(delta)<=.101){
+ const mid=475,scale=825,px=mid+scale*delta;
+ L(mid-94,77,mid+94,77,soft,1.6);L(mid,66,mid,88,ink,2.1);
+ if(delta)L(mid,77,px,77,teal,3);
+ C(px,77,3.8,delta===0?gold:teal,delta===0?gold:teal);
+ T(mid,61,'0');T(334,82,'×'+fmt(scale/55,1),ink)
+}
+// V049: this is a close-up of the REAL axis at 1, independent of t.
+const closeRoot=D>0&&abs(roots[0][0]-1)<=.065;
+if(closeRoot){
+ const g=roots[0][0]-1,m=148,X=m+78*15*g;
+ L(53,250,243,250,soft,1.8);L(m,239,m,260,ink,2);
+ T(32,255,'×15');T(m,237,'1');
+ C(X,250,4,gold,gold);
+ if(!g)C(m,250,1.75,ink,ink,0);
+ T(m,286,'r₁ − 1 '+(g?'≈ '+fmt(g,6):'= 0'));
+}else T(148,274,repeated?'a = √2,   z₁ = z₂ = 1/√2':a===17/12?'z₁ = 3/4,   z₂ = 2/3':'|z| = 1');
+T(475,274,a===1.5?tr('w не е определено','w undefined'):'w = '+(a<1.5?1:0));
+let q=[0,1];for(let j=2;j<=26;j++)q.push(a*q[j-1]-.5*q[j-2]);let M=Math.max(1,...q.map(Math.abs));L(32,373,622,373,soft);P(q.map((v,i)=>[32+22*i,373-61*v/M]),blue,2.5);
+T(326,430,'x₀ = 0,  x₁ = 1,  xₖ₊₂ = a xₖ₊₁ − xₖ/2');
+for(let j=27;j<=100;j++)q.push(a*q[j-1]-.5*q[j-2]);
+function sample(k){
+ const value=q[k];
+ if(abs(value)>9999||value!==0&&abs(value)<.0001){
+  const [m,e]=value.toExponential(3).split('e');
+  return fmt(+m,3)+' × 10<sup>'+Number(e)+'</sup>'
+ }
+ return fmt(value,4)
+}
+const extra='x₂₆ ≈ '+sample(26)+'<br>x₅₂ ≈ '+sample(52)+'<br>x₁₀₀ ≈ '+sample(100);
+const kind=repeated?tr('Двоен корен: 1/√2','Double root: 1/√2'):D<0?tr('Два комплексно спрегнати корена','Two conjugate nonreal roots'):tr('Два различни реални корена','Two distinct real roots');
+const status=a===1.5?tr('Устойчива по Ляпунов, но не асимптотично','Lyapunov stable, but not asymptotically stable'):a<1.5?tr('Асимптотично устойчива','Asymptotically stable'):tr('Неустойчива','Unstable');
+const count=tr('Корени в отворения диск с кратностите: ','Roots in the open disk with multiplicity: ')+(a<1.5?2:1);
+const peak=tr('Максимум за 0 ≤ k ≤ 26','Maximum over 0 ≤ k ≤ 26')+': |xₖ| ≈ '+fmt(M,4);
+const tail=a>1.5?tr('Въпреки крайния максимум в този отрязък редицата расте неограничено.','Despite the finite maximum in this window, the sequence grows without bound.'):a===1.5?tr('Редицата клони към 2.','The sequence tends to 2.'):tr('Редицата клони към 0.','The sequence tends to 0.');
+const twoGaps=tr('Разстояние между корените: ','Root separation: ')+(a===17/12?'1/12':repeated?'0':'≈ '+fmt(sqrt(abs(D)),5))+
+ '<br>'+tr('От десния връх до 0: ','Right vertex to 0: ')+(a===17/12?'1/12':a===1.5?'0':'≈ '+fmt(abs(1.5-a),5))+
+ (a===17/12?'<br>'+tr('Тук двете стойности съвпадат. Сменете с √2, после с 1,50.','Compare the coincidence here with √2 and 1.50.'):'');
+report(status,[kind,twoGaps,count,'ρ ≈ '+fmt(Math.max(...roots.map(q=>hypot(...q))),4),peak,tail,extra].join('<br>'),tr('Оранжево: корени. Двойният контур означава кратност две. В синьо са z и Pₐ(z)/z. Близо до прага горната скала увеличава разстоянието от нулата до десния връх на елипсата. Редът е показан за 27 момента с автоматичен мащаб. Извън границата броят вътрешни корени е 1 + w.','Orange: roots. A double ring marks multiplicity two. Blue: z and Pₐ(z)/z. Near the threshold the upper scale magnifies the gap between zero and the rightmost point of the ellipse. Response: 27 samples with automatic vertical scaling. Away from the boundary the interior count is 1 + w.')+(closeRoot?tr(' Вляво долу е увеличен участък от реалната ос около 1. Задайте t = 0° и сравнете r₁ − 1 с 3/2 − a. Двете разлики имат противоположни знаци или едновременно са нула.',' The left inset magnifies the real axis near 1. Set t = 0° and compare r₁ − 1 with 3/2 − a. The signs are opposite or both differences vanish.') : ''))
+},['Когато двата корена съвпаднат, губи ли се асимптотичната устойчивост?','Does a repeated root mean loss of asymptotic stability?'],['При a = √2 те се сливат при 1/√2, още вътре в диска. Едва при a = 1,5 един от тях достига 1.','At a = √2 they meet at 1/√2 inside the disk. Only at a = 1.5 does one reach 1.']);
+const edges=[[0,1],[1,2],[0,2],[2,3],[0,3]],faces=[[0,1,2],[2,3,4]],pos=[[180,53],[460,53],[460,329],[180,329]];
+// A square exists without AC. Only when AC is present can we call it u + v.
+const chainMasks=[0,7,28,7^28];
+const hasChain=i=>chainMasks[i]!==undefined&&(s.e&chainMasks[i])===chainMasks[i];
+const squareName=()=>s.e&4?'u + v':'w';
+function chainControls(){
+ const labels=[tr('Без оцветяване','No highlight'),'u','v',squareName()];
+ return '<button class="example" data-set="e:31,f:1,chain:0">'+tr('Зареди примера с ABC','Load ABC example')+'</button>'+
+  '<div>'+tr('Оцветете контур','Highlight a cycle')+
+  '<div class="btns">'+labels.map((t,i)=>'<button data-k="chain" data-v="'+i+'"'+(hasChain(i)?'':' disabled')+'>'+t+'</button>').join('')+'</div>'+
+  '<span class="soft">'+(s.e&4?'':tr('С w означаваме контура на квадрата. ','The square loop is labelled w. '))+
+  tr('Можете да оцветите контур само ако всичките му ръбове са налице.','You can highlight a cycle only when all its edges are present.')+'</span></div>'
+}
+function squareClass(){
+ if(!(s.e&4))return tr('Без AC квадратът w е цикъл, но u и v не са вериги в този комплекс. [w] ≠ 0.','Without AC the square w is a cycle, but u and v are not chains in this complex. [w] ≠ 0.');
+ const result=[
+  tr('Няма лица. [u] и [v] са независими, затова [u + v] ≠ 0.','There are no faces. [u] and [v] are independent, so [u + v] ≠ 0.'),
+  '[u + v] = [v] ≠ 0.',
+  '[u + v] = [u] ≠ 0.',
+  'u + v = ∂(ABC + ACD), [u + v] = 0.'
+ ];
+ return tr('AC + AC = 0 над F₂. Диагоналът остава в комплекса. ','AC + AC = 0 over F₂. The diagonal stays in the complex. ')+result[s.f]
+}
+function changeBit(j){
+ s.chain=0;
+ if(j<5){s.e^=1<<j;faces.forEach((f,i)=>{if(f.includes(j))s.f&=~(1<<i)})}
+ else{let b=j-5;s.f^=1<<b;if((s.f>>b)&1)for(let k of faces[b])s.e|=1<<k}
+ refresh()
+}
+function binrank(cols){let piv={};for(let v of cols)while(v){let k=v&-v;if(piv[k])v^=piv[k];else{piv[k]=v;break}}return Object.keys(piv).length}
+scene(['Хомология','Homology'],'50–54',['Кои контури ограждат дупки?','Which cycles surround holes?'],['Постройте комплекс с четири върха. Докосвайте ръбовете или вътрешността на двата триъгълника. Добавянето на лице добавя и границата му.','Build a complex with four vertices. Tap an edge or the interior of a triangle. Adding a face also adds its boundary.'],{e:27,f:0,chain:0},
+()=>'<div class="btns">'+['AB','BC','AC','CD','AD','ABC','ACD'].map((l,i)=>`<button data-bit="${i}" aria-pressed="${!!((i<5?s.e>>i:s.f>>(i-5))&1)}" class="${((i<5?s.e>>i:s.f>>(i-5))&1)?'sel':''}">${l}</button>`).join('')+'</div><span class="soft">'+tr('Премахването на ръб премахва и съседните му лица.','Removing an edge also removes its incident faces.')+'</span>'+
+ chainControls(),()=>{
+let e=[],f=[];
+for(let i=0;i<2;i++){let yes=(s.f>>i)&1;P((i?[0,2,3]:[0,1,2]).map(j=>pos[j]),'none',0,yes?'#b0e2d5':'#f6f7f5',true);T(i?266:374,i?255:125,i?'ACD':'ABC');if(yes)f.push(i?28:7)}
+edges.forEach(([a,b],i)=>{let yes=(s.e>>i)&1;L(...pos[a],...pos[b],yes?teal:soft,yes?5:2,yes?'':'7 6');if(yes)e.push((1<<a)|(1<<b))});
+const selected=hasChain(s.chain)?chainMasks[s.chain]:0;
+if(selected)edges.forEach(([a,b],i)=>{if(selected&(1<<i))L(...pos[a],...pos[b],gold,6)});
+pos.forEach(([x,y],j)=>{C(x,y,7,ink,ink);T(x+(x>300?24:-24),y+5,"ABCD"[j])});
+// T043: H₁ has 2^β₁ elements over F₂, including its zero class.
+let r=binrank(e),q=binrank(f),b1=e.length-r-q;
+const faceNames=['ABC','ACD'].filter((_,j)=>s.f&(1<<j)).join(', ')||tr('няма','none');
+const classes=['u = AB + BC + AC','v = AC + CD + AD'].map((u,j)=>{
+ const name=j?'v':'u';
+ const outcome=!hasChain(j+1)?tr('липсва ръб','missing edge'):
+   (s.f&(1<<j))?tr('граница','boundary')+', ['+name+'] = 0':
+   tr('цикъл, но не граница','cycle but not a boundary')+', ['+name+'] ≠ 0';
+ return u+': '+outcome;
+});
+const rank=tr('ранг','rank');
+report('β₀ = '+(4-r)+'   ·   β₁ = '+b1,
+ [tr('Запълнени лица: ','Filled faces: ')+faceNames,
+  ...(selected?[tr('Оранжево: ','Orange: ')+['','u','v',squareName()][s.chain]+' = '+['AB','BC','AC','CD','AD'].filter((_,i)=>selected&(1<<i)).join(' + '),
+    s.chain===3?squareClass():tr('Оцветяването не променя комплекса.','Highlighting a cycle leaves the complex unchanged.')]:[]),...classes,
+  `${rank} ∂₁ = ${r}, ${rank} ∂₂ = ${q}<br>χ = 4 − ${e.length} + ${f.length} = ${4-e.length+f.length}<br>|H₁| = 2<sup>${b1}</sup> = ${2**b1}`].join('<br>'),
+ tr('Броят на независимите цикли е равен на броя на ръбовете минус ранга на ∂₁. Изваждаме ранга на ∂₂ и получаваме β₁, размерността на H₁. Над F₂ класовете са 2<sup>β₁</sup> на брой, включително нулевия клас.','The number of independent cycles is the number of edges minus the rank of ∂₁. Subtract the rank of ∂₂ to get β₁, the dimension of H₁. Over F₂ there are 2<sup>β₁</sup> classes, including the zero class.'));
+click=(x,y)=>{if(x<163||x>477||y<36||y>346)return;let u=(x-180)/280,v=(y-53)/276,D=[abs(v),abs(1-u),abs(u-v)/sqrt(2),abs(1-v),abs(u)],d=Math.min(...D);changeBit(d<.065?D.indexOf(d):u>v?5:6)}
+},['Добавете диагонал АС, после по едно лице. Как се мени β₁?','Add diagonal AC, then fill one triangle at a time. What happens to β₁?'],['От квадратната рамка: 1 → 2 → 1 → 0. Когато добавим диагонала, създаваме цикъл. Всяко запълване дава независима граница. Запълнете само ABC и после само ACD: в двата случая β₁ = 1, но първо [u] = 0, после [v] = 0.','From the square frame: 1 → 2 → 1 → 0. The diagonal creates a new cycle. Each filling adds an independent boundary. Fill just ABC and then just ACD. Both give β₁ = 1, but first [u] = 0 and then [v] = 0.']);
+
+scene(['Нива и седла','Levels and saddles'],'173–180',['Как водата променя видимата форма','How water changes the visible shape'],['Заливаме повърхността на изправен тор с голям радиус 2 и малък радиус 1. Зеленото показва всички точки на височина най-много h.','Flood the surface of an upright torus with major radius 2 and minor radius 1. Green shows all points of height at most h.'],{h:0},
+()=>range('h',tr('Ниво h','Level h'),-3.5,3.5,.1)+`<div class="btns">${[-3,-1,1,3].map(x=>btn('h',x,x)).join('')}</div>`,()=>{
+let h=s.h,Y=191-48*h,shape='M 215 47 A 144 144 0 1 1 215 335 A 144 144 0 1 1 215 47 Z M 215 143 A 48 48 0 1 1 215 239 A 48 48 0 1 1 215 143 Z';
+add(`<defs><clipPath id="sea"><rect x="0" y="${Y}" width="390" height="385"/></clipPath></defs><path d="${shape}" fill-rule="evenodd" fill="#e1e9e9" stroke="#90aaad"/><path d="${shape}" fill-rule="evenodd" fill="#4aafa3" clip-path="url(#sea)"/>`);
+for(let z of [-3,-1,1,3]){L(363,191-48*z,373,191-48*z,ink);T(395,196-48*z,z);C(215,191-48*z,4,ink,ink)}
+L(28,Y,373,Y,gold,3);T(514,45,tr('Сечение','Section'));T(514,71,'z = '+fmt(h),gold);
+// R196: horizontal slice of (sqrt(x²+z²)−2)²+y²=1 at z=h.
+// The two signs of x meet transversely when |h|=1.
+let crit=abs(h)===1,key=h<-3?0:h===-3?1:h<-1?2:h===-1?3:h<1?4:h===1?5:h<3?6:7;
+if(abs(h)<3){
+ const yc=crit?135:185,scale=35;
+ if(crit){
+   // x²=(1+cos t)(3+cos t). Use a signed square root across each crossing.
+   P(samples(u=>{const t=2*tau*u;return [514+scale*cos(t/2)*sqrt(2*(3+cos(t))),yc-scale*sin(t)]},256),teal,3);
+   C(514,yc,12,gold,'none',1.8);
+   L(506,yc+10,470,220,gold,1.3,'4 4');L(522,yc+10,558,220,gold,1.3,'4 4');
+   C(514,248,53,gold,'#fffaf5',1.6);axes(514,248,45);
+   L(478,212,550,284,teal,3);L(478,284,550,212,teal,3);
+   T(578,253,'u');T(526,218,'v');C(514,248,3.8,gold,gold);
+   T(514,328,'u² − v² = 0',ink);
+ }else{
+   const limit=abs(h)<1?pi:Math.acos(abs(h)-2);
+   for(const sign of [-1,1])P(samples(u=>{
+     let t=abs(h)<1?tau*u:limit*sin(pi*(u-.5));
+     const r=2+cos(t);
+     return [514+sign*scale*sqrt(Math.max(0,r*r-h*h)),yc-scale*sin(t)]
+   },160),teal,3)
+ }
+}else if(abs(h)===3)C(514,188,5,ink,ink);else T(514,192,'∅');
+let state=tr(['Празно множество','Една точка','Диск','Първо седло','Цилиндър','Второ седло','Тор без отворен диск','Цял тор'],['Empty set','One point','Disk','First saddle','Cylinder','Second saddle','Torus minus an open disk','Whole torus'])[key];
+// T044: the slice and the sublevel need separate Euler characteristics.
+const chiLevel=crit?-1:abs(h)===3?1:0;
+const [b0,b1,b2]=[[0,0,0],[1,0,0],[1,0,0],[1,1,0],[1,1,0],[1,2,0],[1,2,0],[1,2,1]][key];
+if(crit||abs(h)===3)T(514,crit?359:305,tr('Критично ниво','Critical level'));
+else T(514,305,'χ(T ∩ {z = h}) = '+chiLevel);
+report(state,tr('Подниво: z ≤ h. Числа на Бети: ','Sublevel: z ≤ h. Betti numbers: ')+`(${b0},${b1},${b2})<br>χ(T ∩ {z ≤ h}) = ${fmt(b0-b1+b2)}<br>`+tr('Сечение: ','Section: ')+'χ(T ∩ {z = h}) = '+fmt(chiLevel),(crit?tr('Горе вдясно е сечението при седлото. Поднивото включва самото седло. Ядрото на новата дръжка вече е в него и започва нов цикъл. В увеличения участък местните координати дават u² − v² = 0: правите v = u и v = −u се пресичат напречно.','Upper right: the level through the saddle. The sublevel includes the saddle itself. The core of the new handle is already present and closes a new cycle. In the magnified patch, local coordinates give u² − v² = 0: the lines v = u and v = −u cross transversely.'):tr('Вляво гледаме тора отпред. Вдясно виждаме сечението z = h отгоре. Изберете h = −1 или 1, за да разгледате пресичането при седлото.','Left: front projection. Right: the level z = h viewed from above. Select h = −1 or 1 to inspect the crossing at a saddle.'))+tr(' Двете седла намаляват χ на поднивото на две стъпки: 1 → 0 → −1. При всяко седло χ на сечението се изменя така: 0 → −1 → 0. Последната шапка връща χ на поднивото до 0.',' The two saddles lower sublevel χ in two steps: 1 → 0 → −1. Across each saddle the section follows χ = 0 → −1 → 0. The final cap restores sublevel χ to 0.'))
+},['При h = −2 и при h = 2 сечението е крива, хомеоморфна на окръжност. Същото ли е поднивото?','At h = −2 and h = 2 the section is a curve homeomorphic to a circle. Is the sublevel the same?'],['Не. Отначало имаме диск, а след двете седла тор с един отвор. Еднаквият ръб не определя повърхността.','No. First we have a disk; after both saddles we have a torus with one opening. The same boundary need not bound the same surface.']);
+
+// 9. Compute the lifted argument analytically: no aliasing near the rim zero.
+// q(r e^{it})=r²e^{2it}(1-e^{-2it}/(4r²)). Every residual factor lies in
+// the open right half-plane when 1/2<r<1; the U formula extends to r=1.
+function turns(t,v,r) {
+ if(v && r===1)return null;
+ const arg=(m,u)=>Math.atan2(-m*sin(u),1-m*cos(u));
+ if(t===0||t===tau)return (v?3:1)*t/tau;
+ return ((v?3:1)*t+arg(.25/r**2,-2*t)+arg(.25*r**2,2*t)+(v?4*arg(r,-t):0))/tau;
+}
+// W017. Compare exact lift with sampling the directions on a regular grid.
+// Only the angle modulo a turn is available to a sampled observer.
+function sampled(v,r,N,half=0){
+ if(v&&r===1)return null;
+ const shift=half?0.5:0;
+ const initial=tau*turns(tau*shift/N,v,r);
+ let w=0,last=Math.atan2(sin(initial),cos(initial));
+ for(let j=1;j<=N;j++){
+   const a=j===N?initial:tau*turns(tau*(j+shift)/N,v,r),next=Math.atan2(sin(a),cos(a)),gap=next-last;
+   if(abs(cos(gap)+1)<1e-14)return null; // antipodes: two shortest arcs
+   w+=Math.atan2(sin(gap),cos(gap));last=next
+ }
+ return Math.round(w/tau)
+}
+scene(['Индекси на поле','Field indices'],'108',
+ ['Защо проверяваме целия ръб?','Why check every point of the rim?'],
+ ['Три вътрешни нули стоят на местата си. Сменете полето и увеличете радиуса на пробната окръжност до 1. Какво става с посоката при z = 1?','Three interior zeros stay in place. Switch fields and increase the test radius to 1. What happens to the direction at z = 1?'],
+ {v:0,r:.8,t:90,N:24,half:0},
+ ()=>choose('v',['U','V'])+range('r',tr('Радиус r','Radius r'),.55,1,.01)+
+ '<div class="btns">'+[.8,.99,1].map(r=>btn('r',fmt(r),r)).join('')+'</div>'+
+ range('t',tr('Ъгъл t (°)','Angle t (°)'),0,360,.1)+
+ '<div class="btns">'+[0,1,15,90,180,345,359,360].map(t=>btn('t',t+'°',t)).join('')+'</div>'+
+ '<div>'+tr('Брой проби за сравнение','Samples for comparison')+'<div class="btns">'+[24,360,3600].map(n=>btn('N',n,n)).join('')+'</div></div>'+
+ '<div>'+tr('Първа проба','First sample')+choose('half',['0°',tr('Половин стъпка','Half a step')])+'</div>'+
+ '<div class="btns"><button data-set="v:1,r:0.99,N:360,half:0">V · r = '+fmt(.99)+' · 360 · 0°</button><button data-set="v:1,r:0.99,N:360,half:1">V · r = '+fmt(.99)+' · 360 · '+fmt(.5)+'°</button></div>',
+ ()=>{
+ const {v,r}=s, t=s.t*pi/180, bad=v&&r===1, skip=bad&&(s.t===0||s.t===360), R=141;
+ const pt=(a,d=r)=>[168+R*d*cos(a),191-R*d*sin(a)];
+ const arg=a=>pi/2+(bad?a:tau*turns(a,v,r)),u=turns(t,v,r);
+ T(168,25,tr('Пробна окръжност','Test circle'));C(168,191,R,soft,pale,2);
+ C(168,191,R*r,teal,'none',2.4);
+ for(let i=0;i<24;i++){
+   if(!i&&bad)continue;
+   const a=tau*i/24,[x,y]=pt(a),b=arg(a);
+   L(x-6*cos(b),y+6*sin(b),x+6*cos(b),y-6*sin(b),teal,1.8);
+   for(let j of [-.54,.54])L(x+6*cos(b),y-6*sin(b),x+6*cos(b)-5*cos(b+j),y-6*sin(b)+5*sin(b+j),teal,1.5)
+ }
+ for(let i=-1;i<=1;i++){let x=168+R*i*.5;C(x,191,4.7,gold,gold);T(x,218,i||v?'+1':'−1',ink)}
+ // T013: resolve z and 1 even on the last slider step. The enlarged
+ // strip uses the exact gap on the positive real axis, for t = 0°.
+ const [zx,zy]=pt(t),sep=hypot(zx-168-R,zy-191),red='#ad3d35';
+ const k=v&&!skip?Math.min(1,sep/16):1;
+ if(!skip){
+   const b=arg(t);
+   if(k<1)L(zx,zy,zx+8*cos(b),zy-8*sin(b),blue,3.8*k);
+   A(zx+(k<1?8:0)*cos(b),zy-(k<1?8:0)*sin(b),zx+29*cos(b),zy-29*sin(b),blue,3.8);
+   C(zx,zy,4.2*k,blue,blue,2*k)
+ }
+ if(v){
+   C(168+R,191,7*k,red,'white',2.7*k);
+   const gap=(100-Math.round(100*r))/100,zoom=gap<=.05?30:gap<=.15?10:gap<=.3?5:3;
+   const half=R*gap*zoom/2,x=162-half,X=162+half;
+   L(22,385,618,385,soft,1);
+   T(162,412,'t = 0°   ·   ×'+zoom);
+   L(30,442,294,442,soft,1.5);
+   if(gap){
+     L(x,442,X,442,ink,2.4);
+     C(x,442,4,blue,blue,1);T(x-5,470,'r',blue);
+     T(X+5,470,'1',red)
+   }else T(X,470,'r = 1',red);
+   C(X,442,5.5,red,'white',2);
+   T(468,427,'1 − r = '+fmt(gap));
+   T(468,460,'(1 − r)⁴ = '+(r===.99?'10⁻⁸':fmt(gap**4,8)),gap?ink:red)
+ }
+ T(168,367,(v?'V':'U')+'    ·    r = '+fmt(r),ink);
+ T(481,25,tr('Посока на вектора','Vector direction')); C(483,118,63,soft);axes(483,118,70);
+ if(!skip)A(483,118,483+63*cos(arg(t)),118-63*sin(arg(t)),blue,4);else T(483,124,'?',gold);
+ if(bad){
+  T(483,236,'V(1) = 0','#ad3d35');T(483,279,tr('Не можем да преброим','No global count'));T(483,310,tr('оборотите.','on this circle.'));
+ }else{
+  const c=x=>[371+226*x,323-34*turns(tau*x,v,r)];
+  T(480,212,tr('Натрупани обороти','Accumulated turns'));
+  for(let i=0;i<=3;i++){L(371,323-34*i,597,323-34*i,soft,1);T(355,329-34*i,i)}
+  P([...samples(x=>c(x/24),150), ...samples(x=>c((1+22*x)/24),512),...samples(x=>c((23+x)/24),150)],teal,2.5);C(...c(s.t/360),5,blue,blue);
+  T(371,353,'0°');T(597,353,'360°');
+ }
+ const N=s.N||24,m=sampled(v,r,N,s.half),inc=360/N,plus=n=>(n>0?'+':'')+fmt(n);
+ if(v&&!bad){
+   viewH=696;
+   L(22,488,618,488,soft,1);
+   T(320,518,tr('Натрупани обороти в началото и в края','Accumulated turns near the endpoints'));
+   for(let j=0;j<2;j++){
+    const start=j*345,left=47+314*j,base=645;
+    const G=ang=>[left+(ang-start)*16.8,base-(turns(ang*pi/180,1,r)-2*j)*97];
+    for(let i=0;i<3;i++){const Y=base-48.5*i;L(left,Y,left+252,Y,soft,1.3);T(left-10,Y+6,fmt(2*j+.5*i),ink,'end')}
+    for(const i of [0,5,10,15])T(left+16.8*i,674,(start+i)+'°');
+    P(samples(u=>G(start+15*u),180),teal,2.9);
+    for(let i=0;i<=Math.round(N/24)-(s.half?1:0);i++)C(...G(start+(i+(s.half ? .5 : 0))*inc),N===3600?1.3:3.3,gold,gold,.4);
+    if(start<=s.t&&s.t<=start+15)C(...G(s.t),5,'white',blue,1.5)
+   }
+ }
+ report(bad?tr('Индексът не е определен','Undefined winding'):'w = '+(v?'+3':'+1'),
+   (bad?tr('Полето се анулира върху контура при t = 0° и 360° (една и съща точка).','The field vanishes on the contour at t = 0° and 360° (the same point).'):tr('Обороти до избраната точка: ','Turns to the selected point: ')+fmt(u,4))+
+   '<br>'+tr('Сбор на вътрешните индекси: ','Sum of interior indices: ')+(v?'1 + 1 + 1 = 3':'1 − 1 + 1 = 1')+
+   (bad?'':'<br>'+tr('Стъпка ','Step ')+fmt(inc,1)+'° · '+N+tr(' проби',' samples')+
+     '<br>'+tr('Начален ъгъл: ','Initial angle: ')+fmt(s.half?inc/2:0,3)+'°'+
+     '<br>'+tr('По най-късите дъги: ','Shortest-arc estimate: ')+(m===null?tr('двусмислено','ambiguous'):plus(m))+
+     (v?'<br>0° → 1°: '+fmt(turns(pi/180,1,r),5)+'<br>0° → 15°: '+fmt(turns(pi/12,1,r),5):'')),
+   'q(z) = z² − ¼. '+(v?'V(z) = iz q(z)(1 − z²/4)(1 − z̄)⁴. ':'U(z) = iz̄ q(z)(1 − z²/4). ')+
+   tr('Стрелките показват само посоката. Синята стрелка следва точката z = r eⁱᵗ. ','Arrows show directions only. The blue arrow follows z = r eⁱᵗ. ')+
+   (v&&!bad?tr('Основната схема показва 24 посоки. Долу зеленото е непрекъснатото изменение, а оранжевите точки показват моментите на отчитане. Броячът използва формулата. При отместване на пробите се измества и последната дъга към първата проба. Защо само снимките на посоката не стигат? При r = 0,99 сравнете 24, 360 и 3600 проби. ','The main circle shows 24 directions. Below, green tracks the continuous change; orange marks the sampling times. The winding counter uses the formula. When the samples shift, the closing arc back to the first sample shifts too. Why are snapshots of direction alone insufficient? At r = 0.99 compare 24, 360 and 3600 samples. '):'')+
+   (v?tr('Празният кръг при 1 е гранична нула. Сравнете r = 0,99 и r = 1.','The open circle at 1 marks a boundary zero. Compare r = 0.99 with r = 1.'):tr('По ръба полето е навсякъде ненулево и допирателно.','On the rim the field is nonzero and tangent everywhere.')))
+ },['Защо не можем да присвоим на V индекса +1 по външната окръжност, щом навсякъде другаде по нея стрелките са допирателни?','Why not assign V winding +1 on the rim if its arrows are tangent everywhere else on it?'],
+ ['При z = 1 векторът е нулев, така че V/‖V‖ не е определено. Допълването на липсващата посока по ръба не продължава нормализираното поле непрекъснато откъм диска. Всяка пробна окръжност с ½ < r < 1 дава +3, защото вътре има три нули с индекс +1.','At z = 1 the vector vanishes, so V/‖V‖ is undefined. Filling in the missing direction along the rim does not extend the normalised field continuously from inside the disk. Every test circle with ½ < r < 1 gives +3 because each of the three interior zeros has index +1.']);
+
+// 10. Only the four letters in the alphabet ever enter generated markup.
+const freeInit={word:'abA',past:'',warn:0};
+const inv=c=>c===c.toLowerCase()?c.toUpperCase():c.toLowerCase();
+const pretty=w=>w.replace(/A/g,'a⁻¹').replace(/B/g,'b⁻¹')||'1';
+const legal=w=>rng(Math.max(w.length-1,0)).filter(i=>w[i]===inv(w[i+1]));
+function normal(w){let p=[];for(let c of w){if(p.at(-1)===inv(c))p.pop();else p.push(c)}return p.join('')}
+function wordAction(op){
+ let {word:w,past}=s;
+ if(op==='undo'){if(past){let a=past.split(',');s.word=a.pop();s.past=a.join(',')}}
+ else if(/^[abAB]+$/.test(op)){s={...freeInit,word:op}}
+ else if(legal(w).includes(+op)){s.past=(past?past+',':'')+w;s.word=w.slice(0,+op)+w.slice(+op+2)}
+ s.warn=0;refresh()
+}
+function pairs(){
+ const options=legal(s.word);
+ return (options.length?'<div class="btns">'+options.map(j=>'<button data-op="'+j+'">'+(j+1)+'–'+(j+2)+': '+pretty(s.word.slice(j,j+2))+'</button>').join('')+'</div>':'<b class="soft">'+tr('Няма допустима двойка.','No legal pair.')+'</b>')+
+ '<button data-op="undo" '+(s.past?'':'disabled')+'>'+tr('Върни една стъпка','Undo one step')+'</button>'
+}
+scene(['Свободни думи','Free words'],'139',
+ ['Кои две букви може да задраскаме?','Which two letters may we cross out?'],
+ ['Напишете дума от най-много 12 букви. Изберете съседна взаимно обратна двойка и я изтрийте. Долу се вижда действието на думата при a = (12), b = (23).','Type a word of up to 12 letters. Choose and delete adjacent inverse letters. Below, watch the action of the word under a = (12), b = (23).'],
+ freeInit,
+ ()=>'<label>'+tr('Въведете дума','Enter a word')+' · A = a⁻¹, B = b⁻¹<input id="letters" type="text" spellcheck="false" autocapitalize="off" autocomplete="off" maxlength="12" value="'+s.word+'"></label><div class="btns">'+['abA','aAa','b','abBAab'].map(w=>'<button data-op="'+w+'">'+pretty(w)+'</button>').join('')+'</div><div id="pairs"></div>',
+ ()=>{
+ let w=s.word, n=w.length, step=Math.min(68,506/(n||1)),left=320-n*step/2;
+ $('pairs').innerHTML=pairs();
+ T(320,29,tr('Съседни взаимно обратни букви','Adjacent inverse letters'));
+ if(!n)T(320,81,tr('Празната дума','The empty word'),teal);
+ for(let i=0;i<n;i++){
+   let x=left+(i+.5)*step;
+   add('<rect x="'+(x-step/2+2)+'" y="46" width="'+(step-4)+'" height="49" rx="8" fill="'+(w[i].toLowerCase()==='a'?pale:'#eaf0fc')+'"/>');
+   T(x,75,pretty(w[i]),ink);T(x,129,String(i+1),ink)
+ }
+ const pairsAt=legal(w);
+ for(let i of pairsAt){let x=left+(i+.5)*step,y=99+7*(i%2);L(x,y,x+step,y,gold,3);C(x,y,3,gold,gold);C(x+step,y,3,gold,gold)}
+ // T022: match the three starting positions in the printed time diagram.
+ T(320,154,tr('Действаме отдясно наляво','Apply from right to left'));A(477,165,163,165,soft,1.8);
+ T(628,167,tr('Начало','Start'),ink,'end');T(12,167,tr('Край','End'),ink,'start');
+ const lane=k=>198+58*k,colors=[gold,blue,teal],p=[];
+ for(let start=0;start<3;start++){
+   let k=start,c=colors[k],right=left+step*n;
+   T(609,lane(k)+6,k+1,c);L(588,lane(k),right,lane(k),c,3);
+   for(let j=n-1;j>=0;j--){
+     let a=w[j].toLowerCase()==='a'?0:1,b=k===a?a+1:k===a+1?a:k;
+     let x=left+j*step;
+     for(let [color,wid] of [['white',8],[c,3.8]])add('<path d="M'+(x+step)+' '+lane(k)+' C'+(x+step*.5)+' '+lane(k)+' '+(x+step*.5)+' '+lane(b)+' '+x+' '+lane(b)+'" fill="none" stroke="'+color+'" stroke-width="'+wid+'"/>');
+     k=b
+   }
+   A(left,lane(k),48,lane(k),c,3);T(28,lane(k)+6,k+1,c);p.push(k+1);
+ }
+ T(320,363,p.map((v,i)=>(i+1)+' → '+v).join('     ·     '));
+ const name={'123':'id','132':'(23)','213':'(12)','231':'(123)','312':'(132)','321':'(13)'}[p.join('')];
+ report(s.warn?tr('Допустими са a, A, b, B','Use a, A, b or B'):tr('Съкратена дума: ','Reduced word: ')+pretty(normal(w)),
+ tr('Пермутация: ','Permutation: ')+name+'<br>'+tr('Възможни съкращения сега: ','Available cancellations: ')+pairsAt.length,
+ tr('Оранжевите черти под буквите сочат допустимите двойки. Изберете двойка по номерата. В книгата стъпките следват една след друга отляво надясно. Тук буквите стоят както в думата, затова тръгнете отдясно. При abA оранжевата карта минава през 1 → 2 → 3 → 3. Всяка транспозиция е обратна на себе си.','Orange bars under the letters mark legal pairs. Choose a pair by its positions. In print the steps run from left to right in time order. Here the letters stay in written order, so start on the right. For abA the orange card follows 1 → 2 → 3 → 3. Each transposition is its own inverse.'))
+ },['Можем ли да изтрием външните букви на aba⁻¹? А ако две думи дадат еднаква пермутация, непременно ли са равни?','Can we delete the outer letters of aba⁻¹? If two words give the same permutation, must they be equal?'],
+ ['Не. Между a и a⁻¹ стои b. Освен това aba⁻¹ дава (13), а b дава (23). Различните образи доказват неравенство. Обратното не следва: aa дава тъждествената пермутация, но е непразна съкратена дума.','No. The b separates a and a⁻¹. Also, aba⁻¹ gives (13) while b gives (23). Different images establish inequality. The converse fails: aa induces the identity permutation but is a nonempty reduced word.']);
+
+// 11. Plot the actual level in the xy-plane and its projection separately.
+// Parameterise by polar angle in the tube; split each level at x=0.
+scene(['Сечение и проекция','Slice and projection'],'178',
+ ['Кога един интервал крие осморка?','When does an interval hide a figure eight?'],
+ ['За разлика от опит 8 тук разглеждаме само нивото z = h. Преместете вертикалната права в равнината на сечението и пребройте точките над всяко x.','Unlike experiment 8 we look only at the level z = h. Move a vertical line across the section and count the points above each x.'],
+ {h:1,x:0},()=>range('h',tr('Ниво h','Level h'),-3,3,.01)+
+ '<div class="btns">'+[-3,-1,.8,1,1.2,3].map(h=>btn('h',fmt(h),h)).join('')+'</div>'+
+ range('x',tr('Абсциса x','Coordinate x'),-3,3,.01)+
+ '<div class="btns">'+[-2,0,.01,2].map(x=>btn('x','x = '+fmt(x),x)).join('')+'</div>',
+ ()=>{
+ const {h,x}=s,a=abs(h),lo=sqrt(Math.max(0,1-h*h)),hi=sqrt(Math.max(0,9-h*h)),R=91,X=t=>320+R*t,Y=t=>152-R*t;
+ const D=1-(hypot(x,h)-2)**2,count=D< -1e-10?0:D>1e-10?2:1;
+ const theta=a<=1?pi:Math.acos(a-2);
+ T(320,25,'y² = 1 − (√(x² + h²) − 2)²');
+ for(let i=-3;i<=3;i++){L(X(i),48,X(i),273,'#dfebee',1);T(X(i),319,i,ink)}
+ L(27,152,615,152,soft,1.3);L(320,40,320,258,soft,1.3);T(331,54,'y');T(612,158,'x');
+ for(let sign of [-1,1]){
+  if(a<3)P(samples(t=>{
+   const f=theta*sin(pi*(t-.5)),rad=2+cos(f);
+   return [X(sign*sqrt(Math.max(0,rad**2-h**2))),Y(sin(f))]
+  },320),teal,3.8);
+  else C(320,152,5,teal,teal);
+  L(X(sign*lo),282,X(sign*hi),282,blue,6);
+  for(let b of [lo,hi])C(X(sign*b),282,4,blue,blue)
+ }
+ if(a===1)C(320,152,13,blue,'none',1.8);
+ L(X(x),43,X(x),282,gold,2.4,'6 4');C(X(x),282,5,gold,count?gold:'white');
+ if(count===1)C(X(x),152,5,gold,gold);
+ // V026: control the outer radius, including the stroke, in graph units.
+ const sep=count===2?2*R*sqrt(D):0;
+ if(count===2)for(let k of [-1,1])C(X(x),Y(k*sqrt(D)),Math.min(6,.35*sep),gold,gold,0);
+ const inset=count===1||count===2&&sep<12;
+ if(inset){
+   viewH=548;
+   L(24,384,616,384,soft,1);
+   const z=count===1?32:sep<3?32:sep<6?16:8,half=z*sep/2;
+   L(160,400,160,526,soft);L(64,463,256,463,soft,1.3);
+   if(count===2){
+     for(const k of [-1,1]){
+       const yy=463+k*half;
+       L(160,yy,210,yy,soft,1.4,'4 4');C(160,yy,5,gold,gold);
+       T(145,yy+5,k>0?'−√D':'+√D',ink,'end')
+     }
+     L(210,463-half,210,463+half,teal,2);T(220,468,'2√D',teal,'start')
+   }else C(160,463,5,gold,gold);
+   T(420,425,tr('Над x = ','Above x = ')+fmt(x)+'   ·   ×'+z);
+   T(420,466,'D = 1 − (√(x² + h²) − 2)²');
+   T(420,507,count===1?'2√D = 0':'2√D ≈ '+fmt(sep/R,6),teal);
+ }
+ T(320,362,tr('Синьо: проекция върху оста x','Blue: projection on the x-axis'),blue);
+ const level=a<1?tr('Две окръжности','Two circles'):a===1?tr('Осморка','Figure eight'):a<3?tr('Една окръжност','One circle'):tr('Една точка','One point');
+ const fibre=count===0?'∅':count===1?'y = 0':'y ≈ ±'+fmt(sqrt(D),4);
+ report(level,tr('Точки над x = ','Points above x = ')+fmt(x)+': '+count+'<br>'+fibre+'<br>'+tr('Проекция: ','Projection: ')+(a===3?'{0}':a<1?tr('два интервала','two intervals'):tr('един интервал','one interval')),
+ tr('Сечението е в зелено. Търсим решенията за y при избраното x. Когато дясната страна е нула, двата знака дават една и съща точка. Сравняваме формите с точност до хомеоморфизъм.','The level set is green. Solve for y at the selected x. When the right side vanishes the two signs give a single point. Shapes are compared up to homeomorphism.')+(inset?tr(' Долу увеличаваме разстоянието по вертикала. При h = 1 сравнете x = 0 и x = 0,01.',' The lower panel magnifies the vertical separation. At h = 1 compare x = 0 and x = 0.01.'):''))
+ click=(u,v)=>{if(v>35&&v<305){s.x=Math.max(-3,Math.min(3,Math.round((u-320)*100/R)/100));refresh()}}
+ },['Задайте x = 0. Колко точки виждате за h = 0,8; 1; 1,2? При кои две нива проекцията е един интервал?','Set x = 0. How many points appear for h = 0.8, 1, 1.2? At which two levels is the projection one interval?'],
+ ['Получаваме 0, 1 и 2 точки. При h = 1 и h = 1,2 проекцията е един интервал. Само при h = 1 двата клона се срещат във вътрешна точка над x = 0. Там се получава осморка.','The counts are 0, 1 and 2. At h = 1 and h = 1.2 the projection is one interval. Only at h = 1 do the branches meet above an interior point, x = 0. This gives a figure eight.']);
+
+// 12. Two disjoint components; the old class is killed only by the new face.
+// Intervals are shown on the two observation times, with the right end censored.
+scene(['Живот на цикъл','Life of a cycle'],'192',
+ ['Същият отвор ли виждаме?','Is it still the same hole?'],
+ ()=>s.rips?
+ ['В комплекса на Рипс всеки триъгълник се запълва веднага щом са налице трите му ръба. Левият контур u вече е граница при s. Сравнете двата избора за десния път при t. Какво показва H₁ над F₂?',
+  'In the Rips complex a triangle is filled as soon as all three edges are present. The left loop u already bounds at s. Compare the two choices for the right path at t. What does H₁ over F₂ tell you?']:
+ ['Работим над F₂. Сами избираме кога да добавим лице. Нека u е левият триъгълен контур, а i: Kₛ ↪ Kₜ е включването. Рангът на i∗: H₁(Kₛ) → H₁(Kₜ) брои независимите класове от s, оцелели при t. Променете втория кадър. Кога [u] изчезва?',
+  'Work over F₂. Here we choose when to add a face. Let u denote the left triangular loop and i: Kₛ ↪ Kₜ the inclusion. The rank of i∗: H₁(Kₛ) → H₁(Kₜ) counts independent classes from s surviving at t. Change the second frame. When does [u] vanish?'],
+ {fill:1,close:1,rips:0},
+ ()=>choose('rips',[tr('Свободен избор на лица','Choose faces'),tr('Правило на Рипс','Rips rule')])+
+ (s.rips?'<div>'+tr('Същите ръбове. Всеки триъгълник се запълва веднага.','Same edges. Each triangle is filled as soon as it closes.')+'</div>':'<div class="btns"><button data-set="fill:1,close:1">'+tr('A · и двете','A · both')+'</button><button data-set="fill:0,close:0">'+tr('B · без промяна','B · unchanged')+'</button></div>'+
+ '<div>'+tr('Да запълним ли левия триъгълник?','Fill the left triangle')+choose('fill',[tr('Не','No'),tr('Да','Yes')])+'</div>')+
+ '<div>'+tr('Да затворим ли десния път?','Close the right path')+choose('close',[tr('Не','No'),tr('Да','Yes')])+'</div>',
+ ()=>{
+ const {fill:f,close:c}=s,b1=1+c-f,rank=1-f;
+ const tri=(x,closed,filled,color)=>{
+   const a=[x-49,163],b=[x,72],d=[x+49,163];
+   P([a,b,d],color,4,filled?'#f8dec8':'none',!!closed);
+   for(let p of [a,b,d])C(...p,5,ink,ink);
+ };
+ for(let i=0;i<2;i++){
+  const m=160+320*i;T(m,38,i?'Kₜ':'Kₛ');
+  tri(m-62,true,s.rips||i&&f,gold);tri(m+62,i&&c,s.rips&&i&&c,blue);T(m-62,142,'u',ink);
+  T(m,202,'(b₀, b₁) = (2, '+(s.rips?0:i?b1:1)+')');
+ }
+ A(276,115,365,115,ink,2.5);
+ L(24,222,616,222,soft,1);
+ if(s.rips){
+   T(320,275,tr('Няма интервали в H₁','No intervals in H₁'),teal);
+   T(320,330,'H₁(Kₛ) = 0  →  H₁(Kₜ) = 0',ink);
+   report(tr('ранг ','rank ')+'i<sub>∗</sub> = 0',
+   tr('Размерности: 0 → 0','Dimensions: 0 → 0')+'<br>χ(Kₛ) = 6 − 5 + 1 = 2<br>χ(Kₜ) = 6 − '+(5+c)+' + '+(1+c)+' = 2',
+   tr('При s и при t има две свиваеми компоненти. Във всеки кадър числата на Бети са (2, 0, 0, …).','At both s and t there are two contractible components. The Betti numbers in each frame are (2, 0, 0, …).'));
+   return;
+ }
+ T(320,250,tr('Интервали в H₁','Intervals in H₁')+'   ·   '+tr('случай ','case ')+['I','II','III','IV'][2*f+c]);
+ for(let [x,z] of [[160,'s'],[480,'t']]){L(x,258,x,342,soft,1.6,'4 4');T(x,365,z)}
+ L(160,279,480,279,gold,6);C(160,279,6,gold,gold);C(480,279,6,gold,f?'white':gold,3);
+ if(c)C(480,324,6,blue,blue);
+ T(134,285,tr('стар','old'),gold,'end');if(c)T(454,330,tr('нов','new'),blue,'end');
+ report(tr('ранг ','rank ')+'i<sub>∗</sub> = '+rank,
+  tr('Размерности: ','Dimensions: ')+'1 → '+b1+'<br>'+
+  (f?tr('Единственото лице F има ∂F ≠ 0, затова H₂ = 0.','The only face F has ∂F ≠ 0, so H₂ = 0.'):tr('Лица няма и H₂ = 0.','There are no faces, so H₂ = 0.'))+
+  '<br>χ = 6 − (5 + '+c+') + '+f+' = '+(2-b1)+'<br>b₁(t) = 2 − χ = '+b1+
+  '<br><b>'+tr('Образ на [u]','Image of [u]')+'</b><br>'+(f?tr('Старият цикъл u става граница на добавеното лице F. Класът [u] е ненулев при s, но образът му при t е i∗[u] = [∂F] = 0.','The old cycle u becomes the boundary of the added face F. The class [u] is nonzero at s, but its image at t is i∗[u] = [∂F] = 0.'):tr('Старият клас оцелява: i∗[u] ≠ 0.','The old class survives: i∗[u] ≠ 0.'))+(c?tr(' Ражда се нов клас.',' A new class appears.'):'')+
+  '<br>'+tr('Рангът е 1 − f = ','The rank is 1 − f = ')+rank+tr(', където f е броят на новите лица.',', where f counts new faces.'),
+  tr('Баркодът е ограничен до моментите s и t. Празният кръг изключва крайния момент. Плътната синя точка означава клас, видим само при t. Нямаме наблюдения след t.','The barcode is restricted to the observations s and t. A hollow circle excludes the endpoint. A solid blue dot marks a class seen only at t. There are no observations beyond t.'))
+ },()=>s.rips?
+ ['Защо при затваряне на десния път не се ражда клас в H₁?','Why does closing the right path create no new class in H₁?']:
+ ['Сравнете A (IV) и B (I). Защо еднаквите числа на Бети не определят ранга на индуцираното изображение?','Compare A (IV) and B (I). Why do the same Betti numbers not determine the rank of the induced map?'],
+ ()=>s.rips?
+ ['Докато пътят е отворен, той не е цикъл. Третият ръб и лицето влизат едновременно. Новият цикъл веднага е граница, така че представлява нулевия клас. Вляво u също е граница. И в двата случая H₁(Kₛ) = H₁(Kₜ) = 0 и рангът е 0.',
+  'The open path is not a cycle. The third edge and the face enter together. The new cycle is immediately a boundary, so it represents the zero class. On the left u is also a boundary. In either case H₁(Kₛ) = H₁(Kₜ) = 0 and the rank is 0.']:
+ ['В A старата рамка вече огражда добавено лице, а десният цикъл е нов. Рангът е 0. В B включването е тъждествено и рангът е 1. И в двата опита числата на Бети са (2, 1, 0, …) и в двата момента.','In A the original frame now bounds a face, and the right cycle is new. The rank is 0. In B the inclusion is the identity and the rank is 1. Both experiments have Betti numbers (2, 1, 0, …) at both times.']);
+
+// Compare finite subfamilies with the entire open cover. Use twentieths
+// to distinguish equality from a strict inequality at shared endpoints.
+const asFraction=(p,q)=>{
+ let a=p,b=q;while(b)[a,b]=[b,a%b];
+ return q===a?String(p/a):(p/a)+'/'+(q/a)
+};
+function coverRecord(N,a,closed){
+ const k=Math.round(a*20),delta=N*k-20,hit=!!closed&&delta>0;
+ const threshold=Math.floor(20/k)+1;
+ const left=asFraction(k,20),right='1/'+N;
+ const missing=!closed?'(0, '+right+']':hit?'∅':delta===0?'{'+right+'}':'['+left+', '+right+']';
+ return {delta,hit,threshold,left,right,missing}
+}
+scene(['Компактност','Compactness'],'01',
+ ['Колко множества стигат за покритие?','How many sets cover the interval?'],
+ ['За n ≥ 2 вземаме Uₙ = (1/n, 2) ∩ X. При X = [0, 1] добавяме и V = [0, a). Ако a = ¼, достатъчни ли са V и U₄? Предскажете отговора, преди да опитате U₅.',
+  'For n ≥ 2 take Uₙ = (1/n, 2) ∩ X. For X = [0, 1] also include V = [0, a). At a = ¼, do V and U₄ suffice? Predict the answer before trying U₅.'],
+ {closed:0,N:4,a:.25},
+ ()=>'<div>'+tr('Пространство X','Space X')+choose('closed',['(0, 1]','[0, 1]'])+'</div>'+
+ range('N',tr('Най-голям индекс N','Largest index N'),2,24)+
+ (s.closed?range('a',tr('Десен край a на V','Right endpoint a of V'),.05,.75,.05):'')+
+ '<div>'+tr('Сравнете при a = ¼','Compare at a = ¼')+'<div class="btns">'+[4,5].map(N=>'<button data-set="closed:1,a:0.25,N:'+N+'">N = '+N+'</button>').join('')+'</div></div>',()=>{
+ const {closed,N,a}=s,{delta,hit,threshold,left,right,missing}=coverRecord(N,a,closed);
+ const x=v=>126+466*v,b=1/N,red='#b23f32',rows=closed?5:4;
+ viewH=closed?544:482;
+ const sub=n=>String(n).replace(/\d/g,c=>'₀₁₂₃₄₅₆₇₈₉'[c]);
+ const mark=(x,y,c,solid,r=6)=>C(x,y,r,c,solid?c:'white',Math.min(2.6,.4*r));
+ const bar=(y,p,q,c,inL,inR,r=6)=>{
+   L(x(p),y,x(q),y,c,Math.min(6,r));mark(x(p),y,c,inL,r);mark(x(q),y,c,inR,r)
+ };
+ const row=(i,t)=>{const y=65+62*i;T(99,y+6,t,ink,'end');L(x(0),y,x(1),y,'#e1ebeb',2);return y};
+ for(const j of [0,1]){
+   T(x(j),30,j);L(x(j),45,x(j),65+62*(rows-1)+18,soft,1.3,'4 5')
+ }
+ bar(row(0,'X'),0,1,ink,!!closed,true);
+ bar(row(1,'U'+sub(N)),b,1,teal,false,true);T(x(b),108,right,teal);
+ if(closed){
+   bar(row(2,'V'),0,a,blue,true,false);T(x(a),170,left,blue)
+ }
+ const y=row(rows-2,tr('До N','Up to N'));
+ if(!closed)bar(y,b,1,vio,false,true);
+ else if(hit)bar(y,0,1,vio,true,true);
+ else if(delta===0){bar(y,0,1,vio,true,true);mark(x(b),y,red,false,6)}
+ else{
+   const r=Math.min(6,.30*(x(b)-x(a)));
+   L(x(0),y,x(a),y,vio,r);L(x(b),y,x(1),y,vio,r);
+   mark(x(0),y,vio,true);mark(x(1),y,vio,true);
+   mark(x(a),y,red,false,r);mark(x(b),y,red,false,r)
+ }
+ bar(row(rows-1,tr('Всички','All')),0,1,vio,!!closed,true);
+ // Below, compare the two boundaries in a common local coordinate
+ // window. Its end marks are ticks, never endpoints of the original sets.
+ const top=65+62*(rows-1)+36;
+ add('<rect x="22" y="'+top+'" width="596" height="180" rx="14" fill="#f1f6f7"/>');
+ const u=closed?a:1/(N+1),pad=Math.min(.09,Math.max(.01,abs(u-b)*.65)),lo=Math.max(0,Math.min(u,b)-pad),hi=Math.max(u,b)+pad;
+ const X=v=>130+451*(v-lo)/(hi-lo),Y=top+80;
+ const status=closed?tr('a и 1/N отблизо','Close-up: a and 1/N'):tr('Следващата стъпка','The next step');
+ T(315,top+29,status);
+ const lead=closed?'V':'U'+sub(N+1),col=closed?blue:teal;
+ for(const [x0,yy,txt,c] of [[X(b),Y,'U'+sub(N),teal],[X(u),Y+58,lead,col]]){
+   T(99,yy+6,txt,ink,'end');L(130,yy,581,yy,soft,1.3);
+   L(x0,yy-14,x0,yy+14,soft,1.3)
+ }
+ for(const v of (u===b?[b]:[u,b]))L(X(v),Y,X(v),Y+58,ink,1.5,'4 4');
+ A(X(b),Y,581,Y,teal,4);mark(X(b),Y,teal,false);
+ T(X(b),Y-18,right,teal);
+ if(closed&&lo===0){L(130,Y+58,X(u),Y+58,col,4);mark(130,Y+58,col,true)}
+ else A(X(u),Y+58,closed?130:581,Y+58,col,4);
+ mark(X(u),Y+58,col,false);
+ T(X(u),Y+87,closed?left:'1/'+(N+1),col);
+ if(closed){
+   if(delta===0)C(X(b),Y+29,6,red,red,1);
+   else{
+     const color=hit?'#0c7561':red;
+     L(X(u),Y+29,X(b),Y+29,color,4);
+     for(const v of [u,b])mark(X(v),Y+29,color,!hit,5)
+   }
+ }else C(X(b),Y+58,5,gold,gold,1);
+ const verdict=hit?tr('Покриваме цялото X','All of X is covered'):closed&&delta===0?tr('Липсва една точка','One point is missing'):tr('Остава интервал','An interval is missing');
+ const where=closed?
+    'a '+(delta<0?'&lt;':delta===0?'=':'&gt;')+' 1/N  ·  '+tr('Най-малко N: ','Least N: ')+threshold+'<br>'+
+    (hit?tr('Двете множества се застъпват в ','The two sets overlap on ')+'('+right+', '+left+').':
+     tr('Точката 1/N не е нито във V, нито в U<sub>N</sub>.','The point 1/N is in neither V nor U<sub>N</sub>.')):
+    '1/'+N+' ∉ U<sub>'+N+'</sub>,  1/'+N+' ∈ U<sub>'+(N+1)+'</sub>.<br>'+
+    tr('Оранжевата точка е покрита едва на следващата стъпка.','The orange point is first covered at the next step.');
+ report(verdict,tr('Непокрита част: ','Uncovered: ')+ '<b>'+missing+'</b><br>'+where,
+ tr('Празното кръгче изключва края, плътното го включва. Горните редове са в един мащаб. Долу сравняваме краищата отблизо. ',
+    'A hollow dot excludes an endpoint; a solid dot includes it. The upper rows share one scale. The lower panel magnifies the endpoints. ')+
+ (closed?tr('И двата лилави реда включват V. Между редовете в увеличението червеното означава пропуск, зеленото — застъпване. V е отворено в X, защото V = (−1, a) ∩ X.',
+             'Both purple rows include V. Between the two magnified rows, red marks a gap and green marks an overlap. V is open in X since V = (−1, a) ∩ X.'):
+         tr('Първият лилав ред е обединението на U₂ до U<sub>N</sub>, а вторият — на всички Uₙ. За всяко x ∈ (0, 1] избираме цяло n &gt; 1/x. Тогава 1/n &lt; x ≤ 1 и x ∈ Uₙ. Например 1/5 е изключеният ляв край на U₅ и попада за първи път в U₆.',
+            'The first purple row combines U₂ through U<sub>N</sub>; the second combines all Uₙ. For each x ∈ (0, 1], choose an integer n &gt; 1/x. Then 1/n &lt; x ≤ 1 and x ∈ Uₙ. For instance, 1/5 is the excluded left endpoint of U₅ and first appears in U₆.')))
+},['Защо (0, 1] не е компактно? А достатъчен ли е успехът при N = 5 и a = ¼, за да докажем компактност на [0, 1]?',
+   'Why is (0, 1] not compact? Does success at N = 5 and a = ¼ suffice to prove compactness of [0, 1]?'],
+  ['Всяко непразно крайно подсемейство от Uₙ има най-голям индекс N. Множествата са вложени, затова обединението е Uₙ с n = N и пропуска 1/N. Едно такова покритие без крайно подпокритие е достатъчно. При [0, 1] множеството V покрива 1/N точно когато N > 1/a. Така намираме крайно подпокритие само за разглежданото семейство. Компактността изисква това за всяко отворено покритие. Общото доказателство е в §01.',
+   'Every nonempty finite subfamily of the Uₙ has a largest index N. Since the sets are nested, its union is the set with index N and misses 1/N. A single cover without a finite subcover suffices. For [0, 1] the set V covers 1/N exactly when N > 1/a. This produces a finite subcover only for the family at hand. Compactness requires one for every open cover. See §01 for the general proof.']);
+
+// Orthographic view of S² and a fixed Cartesian frame for the first two outputs.
+// The two points at t=0 or 180 are exact poles, not floating-point near misses.
+function antipodes(t,u){
+ const pole=t===0||t===180;
+ const zero=v=>abs(v)<1e-14?0:v;
+ const r=pole?0:sin(t*pi/180),z=pole?(t===0?1:-1):zero(cos(t*pi/180));
+ const x=zero(r*cos(u*pi/180)),y=zero(r*sin(u*pi/180));
+ return {x,y,z,r,pole,plus:[x+z*z,y+x*x],minus:[-x+z*z,-y+x*x]}
+}
+scene(['Борсук–Улам','Borsuk–Ulam'],'35',
+ ['Къде две противоположни точки дават един и същ резултат?','Where do antipodes give the same reading?'],
+ ['За p = (x, y, z) върху единичната сфера измерваме f(p) = (x + z², y + x²). Преди да преместите точката, предположете кои събираеми ще отпаднат в разликата f(p) − f(−p). Какво ще се промени, ако измерим и z?',
+  'At p = (x, y, z) on the unit sphere measure f(p) = (x + z², y + x²). Before moving p, predict which terms will cancel in f(p) − f(−p). What changes if we also measure z?'],
+ {t:60,u:30,third:0},
+ ()=>choose('third',[tr('Две координати','Two coordinates'),tr('Три координати','Three coordinates')])+
+ range('t',tr('Полярен ъгъл θ (°)','Polar angle θ (°)'),0,180)+range('u',tr('Дължина φ (°)','Longitude φ (°)'),0,360)+
+ '<div class="btns">'+btn('t',tr('Северен полюс','North pole'),0)+
+ '<button data-set="t:90,u:0">'+tr('Екватор','Equator')+'</button>'+btn('t',tr('Южен полюс','South pole'),180)+'</div>'+
+ '<div class="btns">'+btn('t','θ = 1°',1)+'<button data-set="t:114,u:90">'+tr('Близо в проекцията','Close in projection')+'</button><button data-swap="1">'+tr('Размени p и −p','Swap p and −p')+'</button></div>',()=>{
+ const {t,u,third}=s,{x,y,z,r,pole,plus,minus}=antipodes(t,u);
+ const R=117,tilt=24.5*pi/180,cx=149,cy=168;
+ const green='#10776f',orange='#c04e22';
+ const globe=(a,b,c)=>[cx+R*a,cy-R*(sin(tilt)*b+cos(tilt)*c)];
+ // The inset rescales a pair about its midpoint. Exact coincidence is a
+ // separate case; it is never inferred from the size of a display pixel.
+ const lenses=[];
+ const dots=(p,q,match,kind)=>{
+   if(match){C(...p,11,orange,'white',3);C(...p,5,green,green,0);return}
+   const d=hypot(p[0]-q[0],p[1]-q[1]),sz=Math.min(7,.33*d);
+   if(kind&&d>0&&d<21){
+     const x=(p[0]+q[0])/2,y=(p[1]+q[1])/2;
+     add('<rect x="'+(x-18)+'" y="'+(y-18)+'" width="36" height="36" rx="4" fill="none" stroke="'+vio+'" stroke-width="2.5" stroke-dasharray="6 4"/>');
+     lenses.push({kind,dx:p[0]-x,dy:p[1]-y,k:Math.ceil(54/d)})
+   }
+   L(...p,...q,ink,Math.min(1.7,.3*sz),'5 5');
+   for(const [a,c] of [[p,green],[q,orange]])C(...a,.92*sz,'white',c,.16*sz)
+ };
+ viewH=third?530:470;
+ T(cx,27,tr('Сфера S²','Sphere S²'));
+ T(476,27,tr('Първите две координати','First two coordinates'));
+ C(cx,cy,R,teal,'#f1f8f8',1.8);
+ for(const side of [1,-1]){
+   const arc=samples(v=>globe(cos(pi*v),side*sin(pi*v),0));
+   if(side>0)add('<g stroke-dasharray="5 6">');
+   P(arc,soft,1.5);if(side>0)add('</g>')
+ }
+ for(const j of [1,-1])C(...globe(0,0,j),3.7,soft,'white',1.4);
+ // The coloured circles are the two parallels travelled as longitude varies.
+ if(!pole){
+   el(cx,cy-R*z*cos(tilt),R*r,R*r*sin(tilt),green,'none',1.35);
+   if(z!==0)el(cx,cy+R*z*cos(tilt),R*r,R*r*sin(tilt),orange,'none',1.35)
+ }
+ const gp=globe(x,y,z),gm=globe(-x,-y,-z);
+ dots(gp,gm,false,1);
+ A(282,168,315,168,ink);T(298,150,'f');
+ const X=a=>463+88*a,Y=b=>179-88*b;
+ for(const i of [-1,0,1]){
+   L(X(i),Y(-1.18),X(i),Y(1.4),i?soft:ink,i?1.1:1.55);
+   L(X(-1.26),Y(i),X(1.44),Y(i),i?soft:ink,i?1.1:1.55);
+   T(X(i),308,fmt(i));T(339,Y(i)+6,fmt(i),ink,'end')
+ }
+ const project=([a,b])=>[X(a),Y(b)];
+ dots(project(plus),project(minus),pole,2);
+ const num=v=>fmt(v,4),point=arr=>'('+arr.map(num).join('; ')+')';
+ const exact=(pole||(t===90&&u%90===0))?' = ':' ≈ ';
+ const leftPair=point([x,y,z]),rightPair=point([-x,-y,-z]);
+ const fmtOut=(v,h)=>point(third?[...v,h]:v),letter=third?'F':'f';
+ for(const [index,tag,pair,reading,col] of [[0,'p',leftPair,fmtOut(plus,z),green],[1,'−p',rightPair,fmtOut(minus,-z),orange]]){
+   const yy=342+35*index;
+   C(34,yy-6,6,col,col,0);T(51,yy,tag+exact+pair,col,'start');
+   T(627,yy,letter+'('+tag+')'+exact+reading,col,'end')
+ }
+ if(third){
+   const pos=v=>365+197*v;
+   L(pos(-1),421,pos(1),421,soft,1.8);
+   for(const v of [-1,0,1]){L(pos(v),416,pos(v),426,ink,1.4);T(pos(v),451,fmt(v))}
+   T(28,427,tr('Височина z','Height z'),ink,'start');
+   dots([pos(z),421],[pos(-z),421],z===0,3)
+ }
+ const by=viewH-39,dist=third?2:2*r;
+ T(32,by+7,tr('Разстояние','Distance'),ink,'start');
+ L(168,by,562,by,'#dbe9ea',8);
+ if(dist)L(168,by,168+197*dist,by,vio,7);
+ C(168+197*dist,by,5.3,vio,vio,0);
+ T(168,by+28,0);T(562,by+28,2);
+ for(const {kind,dx,dy,k} of lenses){
+   const y0=viewH+72,x0=99;
+   viewH+=144;
+   L(24,y0-67,616,y0-67,soft,1);
+   add('<rect x="40" y="'+(y0-59)+'" width="118" height="118" rx="10" stroke="'+vio+'" stroke-width="2.5" stroke-dasharray="6 4" fill="#faf7ff"/>');
+   axes(x0,y0,48);
+   dots([x0+k*dx,y0+k*dy],[x0-k*dx,y0-k*dy],false);
+   const name=kind===1?tr('Изглед на сферата','View of the sphere'):
+     kind===2?tr('Двете измервания','Two readings'):tr('Височина z','Height z');
+   T(185,y0-22,name+'   ×'+k,vio,'start');
+   T(185,y0+10,kind===1?tr('Близки на чертежа,','Close in this view,'):
+     kind===2?tr('Образите са различни.','The images are distinct.'):tr('Височините са различни.','The heights differ.'),ink,'start');
+   T(185,y0+39,kind===1?tr('противоположни върху сферата.','opposite on the sphere.'):
+     kind===2?'d₂ ≈ '+num(2*r):'|z − (−z)| ≈ '+num(2*abs(z)),ink,'start');
+ }
+ const equal=pole&&!third;
+ const value=third?'2':pole?'0':(t===90?'2':t===30||t===150?'1':'≈ '+num(2*r));
+ const message=third?
+    (pole?tr('И двете проекции са (1, 0), но третите координати са 1 и −1.','Both projections are (1, 0), but the third coordinates are 1 and −1.'):
+    t===90?tr('На екватора височините съвпадат, но проекциите се различават.','On the equator the heights agree but the projections differ.'):
+    tr('Като приближите полюс, проекциите се сближават, а височините се раздалечават.','As you approach a pole the projections get closer and the heights move apart.')):
+    (pole?tr('При двата полюса x = y = 0 и z² = 1. Включете третата координата.','At both poles x = y = 0 and z² = 1. Turn on the third coordinate.'):
+    tr('Променете само φ. Ще се промени ли разстоянието? После сравнете θ = 1° и θ = 0°.','Change only φ. Does the distance change? Then compare θ = 1° and θ = 0°.'));
+ report(equal?tr('Образите съвпадат','The images coincide'):tr('Различни образи','Distinct images'),
+   (third?'F(p) = (f(p), z)<br>F(p) − F(−p) = 2p':'f(p) − f(−p) = (2x, 2y)')+
+   '<br>'+tr('Разстояние: ','Distance: ')+(third?'2‖p‖':'2 sin θ')+(value.startsWith('≈')?' ':' = ')+value+
+   '<br>'+message+(lenses.length?'<br>'+tr('Увеличение на лилавия участък: ×','Magnification of the purple frame: ×')+lenses[0].k:''),
+   tr('Зелено: p. Оранжево: −p. Вляво е изглед на сферата, вдясно са първите две измервания. Концентричните знаци означават съвпадение в съответната рисунка. ',
+      'Green: p. Orange: −p. The left panel shows the sphere; the right panel plots the first two measurements. Concentric marks indicate agreement in that view. ')+
+   (lenses.length?tr('Долу виждате двойката в лилавата рамка. Увеличаваме само разстоянието на чертежа, като пазим посоката. ',
+                    'The inset shows the pair in the purple frame. It magnifies their separation in the drawing while preserving direction. '):'')+
+   (third?tr('Височината е показана на отделна ос. Долната скала дава разстоянието в ℝ³.','Height has a separate axis. The bottom scale gives distance in ℝ³.'):
+     tr('Долната скала дава разстоянието между образите в равнината, а не между точките на сферата.','The bottom scale shows the planar distance between the images, not the distance between points on the sphere.')))
+},['Защо равенството при два полюса не доказва общата теорема? Защо третата координата не я опровергава?',
+   'Why does equality at the poles not prove the general theorem? Why does the third coordinate not refute it?'],
+  ['Квадратите не се променят при смяна на знака. Затова тук разликата в равнината е (2x, 2y) и се анулира точно на полюсите. Теоремата на Борсук–Улам гарантира двойка противоположни точки с еднакъв образ за всяко непрекъснато изображение от S² в ℝ². За друго изображение двойката може да е другаде. С третата координата целта е ℝ³ и разликата е 2p с дължина 2. За S² вижте довода с навиване по екватора в §35. За произволна размерност вижте §66: при n ≥ 2 ролята на навиването играе степента. При n = 3 екваторът е S². Нечетното изображение на екватора в себе си би имало нечетна степен, а продължението му върху полукълбото би я направило нула.',
+   'Squares do not change under sign reversal. Here the planar difference is (2x, 2y), which vanishes exactly at the poles. The Borsuk–Ulam theorem guarantees a pair of antipodes with the same image for every continuous map from S² to ℝ². For another map the pair may lie elsewhere. A third coordinate changes the target to ℝ³, and the difference becomes 2p of length 2. For S² see the equatorial winding argument in §35. For arbitrary dimensions see §66: when n ≥ 2, degree takes the place of winding. When n = 3 the equator is S². An odd self-map of this equator would have odd degree, yet extending it over the hemisphere would force its degree to be zero.']);
+
+
+
+const bi=a=>(typeof a==='function'?a():a)[en?1:0];
+// Experiments 15–24. All arithmetic and drawing are local to the page.
+(()=>{
+const dot=(x,y,c=teal,r=6)=>C(x,y,r,'white',c,1.5);
+const sets=options=>'<div class="btns">'+options.map(([u,t])=>'<button data-set="'+u+'">'+t+'</button>').join('')+'</div>';
+const val=(k,t)=>'<div>'+t+choose(k,[tr('Не','No'),tr('Да','Yes')])+'</div>';
+const im=(x,y,r,a)=>[x+r*cos(a),y-r*sin(a)];
+const exp=(base,n)=>base+String(n).split('').map(v=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[+v]).join('');
+const group=(b,g='ℤ')=>!b?'0':b===1?g:exp(g,b);
+
+// Relative homology at one point. Orange marks the deleted point.
+scene(['Локална хомология','Local homology'],'302',
+ ['Как да разпознаем края на отсечката отвътре?','How can we recognise an endpoint from within?'],
+ ['Премахнете точката p. Първо пребройте оставащите части. После опитайте с диск. Кое различава центъра от точка на ръба, ако и в двата случая остава една част?',
+  'Remove p and count the remaining pieces. Now try a disc. How can we distinguish its centre from a boundary point if both punctures leave just one piece?'],
+ {disk:0,end:0,motion:0},
+ ()=>choose('disk',[tr('Отсечка','Interval'),tr('Диск','Disc')])+choose('end',[tr('Вътрешна точка','Interior point'),tr('Точка от ръба','Boundary point')])+
+ range('motion',tr('Деформация (%)','Deformation (%)'),0,100)+sets([['motion:0',tr('Начало','Start')],['motion:100',tr('Край','Finish')]]),
+ ()=>{
+ const {disk,end}=s,t=s.motion/100,a=disk?2:1,center=165,b=482;
+ T(center,40,tr('Пробита околност','Punctured neighbourhood'));T(b,40,tr('Деформация','Deformation')+' · '+s.motion+'%');
+ A(302,187,344,187);
+ for(const x of [center,b]){
+   const h=x===b?t:0,mark=(x,y)=>C(x,y,7,gold,'white',3);
+   if(!disk){
+     const u=x-(end?112:0),v=x+112;
+     L(x-112,187,v,187,soft,2);
+     for(const sign of (end?[1]:[-1,1])){
+       const target=u+(end?112:66)*sign;
+       const at=d=>(1-h)*(u+d*sign)+h*target;
+       L(at(7),187,at(end?224:112),187,sign===1?teal:blue,5);
+       for(const d of [15,43,76,108])dot(at(end?2*d:d),187,sign===1?teal:blue,5)
+     }
+     mark(u,187);T(u,225,'p',gold);
+   }else if(!end){
+     C(x,187,112,soft,'none',1.8);
+     for(const r of [25,51,78,109]){
+       const rho=r*(1-h)+70*h;
+       C(x,187,rho,teal,'none',2);
+       for(const angle of [0,2,4])dot(...im(x,187,rho,angle),blue,4)
+     }
+     mark(x,187)
+   }else{
+     const y=243,anchor=y-58;
+     P(samples(v=>im(x,y,114,v*pi)),soft,1.8,'#f3f8fa',true);
+     for(const u of [-100,-65,-29,29,65,100]){
+       L(x+u,y,x,anchor,soft,1.6,'4 4');
+       dot(x+u*(1-h),y-58*h,teal)
+     }
+     for(const v of [.15,.3,.5,.7,.85]){
+       const [p,q]=im(x,y,104,v*pi);
+       L(p,q,x,anchor,soft,1.6,'4 4');dot(p+h*(x-p),q+h*(anchor-q),teal)
+     }
+     mark(x,y);T(x,y+30,'p',gold)
+   }
+ }
+ const pieces=(!disk&&!end)?2:1;
+ T(320,352,'H'+(disk?'₂':'₁')+'(U, U ∖ {p}; ℤ)  ≅  H̃'+(disk?'₁':'₀')+'(U ∖ {p}; ℤ)  ≅  '+(end?'0':'ℤ'),ink);
+ report(tr('Компоненти след пробиването: ','Components after puncturing: ')+pieces,
+  end?tr('Останалото се свива по отсечки до вътрешна точка. Всички локални групи са нула.','Straight segments contract the remainder to an interior point. All local groups vanish.'):
+  tr('Пробитата околност се прибира върху ','What remains retracts to ')+exp('S',a-1)+tr('. Локалната група е ℤ само в степен ','. The local group is ℤ only in degree ')+a+'.',
+  tr('Оранжевото кръгче изключва само p. Показани са избрани точки. На ръба на диска разглеждаме локална карта върху полудиск. За вътрешна точка движението е радиално. Изрязването ни позволява да работим в околността U.',
+     'The hollow orange mark removes just p. Only sample points are shown. At the rim of the disc we work in a half-disc chart. For an interior point the motion is radial. Excision allows us to work in the neighbourhood U.'))
+ },
+ ['Защо не броим само компонентите?','Why not just count components?'],
+ ['В пробития диск и в пробития полудиск има по една компонента. Окръжността около вътрешната точка не се свива, а полудискът без граничната точка се свива. Различава ги H₁ на пробитата околност.',
+  'The punctured disc and punctured half-disc are both connected. The loop around the interior point cannot contract; the half-disc minus a boundary point contracts. The first homology of the punctured neighbourhood tells them apart.']);
+
+// Jordan / Alexander duality. Distance and radius on a shared exact grid.
+scene(['Области на Жордан','Jordan regions'],'303',
+ ['Колко области остават извън две окръжности?','How many regions do two circles leave?'],
+ ['Двете окръжности имат радиус 1. Предскажете отговора при разстояние между центровете 0, 1, 2 и 3. Броим и неограничената област.',
+  'Both circles have radius 1. Predict the answer at centre distances 0, 1, 2 and 3. Include the unbounded region.'],
+ {sep:20,paint:1},
+ ()=>range('sep',tr('Разстояние d (в десети)','Distance d (tenths)'),0,40)+sets([0,10,20,30].map(v=>['sep:'+v,'d = '+v/10]))+val('paint',tr('Оцветяване на областите','Colour the regions')),
+ ()=>{
+ const d=s.sep/10,R=91,l=320-d*R/2,r=320+d*R/2,y=179;
+ const same=s.sep===0,cross=s.sep>0&&s.sep<20,touch=s.sep===20,dis=s.sep>20;
+ const [V,E,c]=same?[1,1,1]:cross?[2,4,1]:touch?[1,2,1]:[2,2,2];
+ const b=E-V+c;
+ if(s.paint)add('<rect x="14" y="15" width="612" height="302" rx="14" fill="#edf1f8"/>');
+ C(l,y,R,teal,s.paint?'#b8e3d8':'none',3);
+ if(!same){
+   C(r,y,R,blue,s.paint?'#ffdab9':'none',3);
+   if(cross&&s.paint){
+     add('<defs><clipPath id="capD"><circle cx="'+l+'" cy="'+y+'" r="'+R+'"/></clipPath></defs><g clip-path="url(#capD)">');
+     C(r,y,R,'none','#cabfe5',0);add('</g>');
+     C(l,y,R,teal,'none',3);C(r,y,R,blue,'none',3)
+   }
+ }
+ if(cross){const h=R*sqrt(1-d*d/4);for(const sign of [-1,1]) dot(320,y+sign*h,ink)}
+ else if(touch)dot(320,y,ink);
+ else{dot(l-R,y,ink);if(dis)dot(r+R,y,ink)}
+ T(320,51,'d = '+fmt(d));
+ T(320,356,'b₁(K) = '+E+' − '+V+' + '+c+' = '+b,ink);
+ report(tr('Области: ','Regions: ')+(b+1),
+  tr('Върхове: ','Vertices: ')+V+tr('. Ръбове: ','. Edges: ')+E+tr('. Компоненти на K: ','. Components of K: ')+c+'.<br>H¹(K; ℤ) ≅ '+group(b)+'<br>H̃₀(S² ∖ K; ℤ) ≅ '+group(b),
+  tr('K е обединението на окръжностите. Черните точки го делят на ръбове. При липса на пресичане избираме по един връх на окръжност. Рангът на H¹ е броят на ръбовете минус броя на върховете плюс броя на компонентите. По двойствеността на Александър добавяме единица, за да получим броя на областите.',
+     'K is the union of the circles. Dark dots divide it into edges. With no crossings choose one vertex per distinct circle. The rank of H¹ is edges minus vertices plus components. Alexander duality tells us to add one to obtain the number of regions.'))
+ },
+ ['Защо при d = 2 областите са три, а при d = 0 само две?','Why are there three regions at d = 2 but only two at d = 0?'],
+ ['При допиране получаваме осморка с два независими цикъла. При съвпадане обединението е само една окръжност. За теоремата на Жордан е нужна проста затворена крива; осморката не е такава.',
+  'At tangency the figure eight has two independent cycles. When the circles coincide their union is one circle. The Jordan theorem concerns a simple closed curve; the figure eight is not simple.']);
+
+
+// Brouwer: map F is constant, x=(1−t)a+tR, and R lies on the boundary.
+scene(['Лъчът на Брауер','Brouwer’s ray'],'304',
+ ['Къде се прекъсва лъчът?','Where does the ray fail?'],
+ ['Нека F изпраща всяка точка в a. Изберете посока от a към точка R на границата. Плъзгачът задава каква част λ от отсечката aR изминаваме до x. Намалете λ до 0. Определят ли още a и x посока на лъча?',
+  'Let F send every point to a. Choose a direction from a to a boundary point R. The slider sets the fraction λ of the segment aR travelled to reach x. Reduce λ to 0. Do a and x still determine a ray?'],
+ {a:0,angle:45,part:60,n:1},
+ ()=>choose('a',['a = (0, 0)','a = (½, 0)','a = (−½, 0)'])+
+ range('angle',tr('Посока от a (°)','Direction from a (°)'),0,360,5)+range('part','λ (%)',0,100,10)+
+ sets([['part:0','x = a'],['part:100',s.n?'x ∈ S²':'x ∈ S¹']])+choose('n',['D²','D³']),
+ ()=>{
+ const a=[0,.5,-.5][s.a],lambda=s.part/100,theta=s.angle*pi/180,dx=cos(theta),dy=sin(theta);
+ const rho=-a*dx+sqrt(1-a*a*dy*dy),x=177,y=192,r=135;
+ const pt=k=>[x+r*(a+k*rho*dx),y-r*k*rho*dy];
+ C(x,y,r,ink,pale,2.4);axes(x,y,r);
+ if(lambda){
+   L(...pt(0),...pt(1),gold,2.7);
+   const p=pt(.65),q=pt(.86);A(...p,...q,gold,2.7);
+   C(...pt(1),9,gold,'white',3)
+ }
+ dot(...pt(0),blue,6);
+ if(lambda)dot(...pt(lambda),teal,Math.min(6,lambda*r*rho*.36));
+ else C(...pt(0),11,teal,'none',3);
+ T(177,29,s.n?tr('Сечение на кълбото','Ball cross section'):tr('Диск','Disc'));
+ T(476,80,'F(x) = a',blue);
+ T(476,127,lambda===1?'x = R':lambda?'x = a + λ(R − a)':'x = a',teal);
+ T(476,177,lambda?'R ≈ ('+fmt(a+rho*dx,3)+'; '+fmt(rho*dy,3)+')':tr('Няма посока','No direction'),gold);
+ L(348,216,605,216,soft);
+ T(476,261,(s.n?'H̃₂':'H̃₁')+' :    ℤ  →  0  →  ℤ',ink);
+ T(476,305,'1  ↦  0  ↦  0 ≠ 1',vio);
+ T(177,368,'‖x − a‖ ≈ '+fmt(lambda*rho,3));
+ report(lambda?tr('Лъчът излиза при R','The ray exits at R'):tr('Неподвижна точка','Fixed point'),
+ lambda?
+  'λ = '+fmt(lambda)+', &nbsp; x = a + λ(R − a)<br>'+
+  tr('По лъча a + t(x − a) стигаме до x при t = 1 и до R при tλ = 1.','On the ray a + t(x − a) we reach x at t = 1 and R at tλ = 1.')+
+  '<br><b>t₊ = 1/λ = '+asFraction(100,s.part)+'</b>'+
+  (lambda===1?tr(' — изходът е самата точка x.',' — the exit is x itself.'):''):
+  tr('При λ = 0 е x = a. Нулевият вектор x − a не определя посока и t₊ не съществува. Ако доближаваме a от различни посоки, получаваме различни граници за R.',
+     'When λ = 0, x = a. The zero vector x − a has no direction, so t₊ is undefined. Approaching a from different directions gives different limits for R.'),
+ tr('Синьо: a. Зелено: x. Оранжево: изходът R. При произволно непрекъснато самоизображение без неподвижна точка същият лъч би дал ретракция. Тогава включването на сферата, последвано от ретракцията, би запазило 1. Но средната група е нула: кълбото е свиваемо.',
+    'Blue: a. Green: x. Orange: exit R. For any continuous self-map without a fixed point this ray would give a retraction. Inclusion of the sphere followed by retraction would preserve 1. But the middle group vanishes because the ball is contractible.'))
+ },
+ ['Защо за D³ не стига да гледаме примките?','Why are loops not enough for D³?'],
+ ['И S², и D³ имат тривиална фундаментална група. Използвайте H₂: образуващата на H₂(S²) не може да се върне непроменена през нулевата група H₂(D³).',
+  'Both S² and D³ have trivial fundamental group. Use H₂: the generator of H₂(S²) cannot return unchanged through the zero group H₂(D³).']);
+
+// Affine circle lifts. Count over [0,1), using integers for endpoint tests.
+scene(['Число на Лефшец','Lefschetz number'],'305',
+ ['Кои точки остават на мястото си?','Which points stay put?'],
+ ['Измерваме ъглите в обороти. Изображението t ↦ dt + a се чете по модул 1. Предскажете кога правата g(t) = (d − 1)t + a ще срещне цяло ниво.',
+  'Angles are measured in turns. Read t ↦ dt + a modulo 1. Predict when the line g(t) = (d − 1)t + a meets an integer level.'],
+ {degree:2,a:3},
+ ()=>range('degree',tr('Степен d','Degree d'),-2,3)+range('a',tr('Отместване в дванадесетини','Shift in twelfths'),0,11)+
+ '<div>'+tr('Сравнете двата реда на действията (§305)','Compare the two orders (§305)')+sets([
+  ['degree:2,a:4',tr('Първо удвояване · 4/12','Double first · 4/12')],
+  ['degree:2,a:8',tr('Първо завъртане · 8/12','Rotate first · 8/12')]])+'</div>'+
+ sets([['degree:1,a:0',tr('Тъждество','Identity')],['degree:1,a:3',tr('Завъртане','Rotation')],['degree:2,a:0','z ↦ z²'],['degree:-1,a:0','z ↦ z̄']]),
+ ()=>{
+ const m=s.degree-1,a=s.a/12,all=!m&&!s.a,sol=[];
+ const lo=Math.min(m,0)-1,hi=Math.max(m,0)+1;
+ const X=t=>69+248*t,Y=y=>303-240*(y-lo)/(hi-lo);
+ for(let k=lo;k<=hi;k++){
+  L(X(0),Y(k),X(1),Y(k),soft,1.3,'4 4');T(45,Y(k)+6,fmt(k));
+  if(m){
+   let p=(12*k-s.a)*Math.sign(m),q=12*abs(m);
+   if(p>=0&&p<q)sol.push([p/q,k,asFraction(p,q)])
+  }
+ }
+ L(69,63,69,303,ink);L(317,63,317,303,soft);
+ L(X(0),Y(a),X(1),Y(a+m),all?gold:teal,4);
+ C(X(1),Y(a+m),6,teal,'white',2.4);dot(X(0),Y(a),teal,5);
+ C(486,186,109,all?gold:teal,'white',all?6:3);
+ for(let [t,k] of sol){dot(X(t),Y(k),gold,7);dot(...im(486,186,109,t*tau),gold,8)}
+ T(193,31,'g(t) = F(t) − t');T(486,31,tr('Неподвижни точки','Fixed points'));
+ T(69,334,'0');T(317,334,'1');T(193,334,'t');T(486,334,'a = '+asFraction(s.a,12));
+ const count=all?tr('всички','all'):sol.length;
+ report('L(f) = 1 − d = '+fmt(-m),
+ tr('Неподвижни точки: ','Fixed points: ')+count+
+ (sol.length?'<br>t = '+sol.map(v=>v[2]).join('; '):'')+'<br>'+
+ (s.degree===2&&s.a===4?'F(t) = 2t + 1/3<br>':s.degree===2&&s.a===8?'F(t) = 2(t + 1/3)<br>':'')+
+ (m?tr('L ≠ 0 гарантира поне една. За тази афинна формула броят е |d − 1|.','L ≠ 0 guarantees at least one. This affine formula gives exactly |d − 1|.'):
+ tr('L = 0 не решава въпроса. Променете a.','L = 0 is inconclusive. Change a.')),
+ tr('Оранжево: g(t) е цяло число. Десният край t = 1 е изключен, понеже е същата точка като 0. При d ≠ 1 краищата на графиката се разминават по височина с ненулево цяло число и всяка непрекъсната крива между тях достига цяло ниво.',
+    'Orange means g(t) is an integer. Omit t = 1 since it is the same point as 0. When d ≠ 1 the endpoint heights differ by a nonzero integer, so every continuous curve joining them meets an integer level.'))
+ },
+ ['Дава ли L броя на неподвижните точки?','Does L count fixed points?'],
+ ['Не. При d = 2 имаме L = −1 и една неподвижна точка. При d = 1 тъждеството фиксира всички точки, а завъртането на четвърт оборот не фиксира нито една.',
+  'No. Degree 2 gives L = −1 and one fixed point. In degree 1 the identity fixes every point, while a quarter turn fixes none.']);
+
+
+// Monodromy of four sheets, encoded by the images of 1,2,3,4.
+scene(['Монодромия','Monodromy'],'306',
+ ['След колко обиколки се връщаме?','How many laps bring us back?'],
+ ['Над разрязаната окръжност има четири листа. Четете отляво надясно: от края на лист j преминавате в началото на лист σ(j). Разменяйте краищата по двойки.',
+  'Over a cut circle there are four sheets. Read left to right: the end of sheet j joins the start of sheet σ(j). Swap pairs of destinations.'],
+ {perm:2341,first:1,lap:0},
+ ()=>{
+ const a=String(s.perm).split('');
+ return sets([['perm:2341','(1234)'],['perm:2143','(12)(34)'],['perm:2314','(123)(4)'],['perm:1234','id']])+
+ tr('Размени образите на:','Swap destinations of:')+
+ sets([0,1,2].map(j=>{const b=a.slice();[b[j],b[j+1]]=[b[j+1],b[j]];return ['perm:'+b.join(''),(j+1)+' ↔ '+(j+2)]}))+
+ range('first',tr('Начален лист','Start sheet'),1,4)+range('lap',tr('Обиколки','Laps'),0,8)
+ },
+ ()=>{
+ const p=Array.from(String(s.perm),Number),parts=[],seen=new Set(),cols=[teal,blue,vio,ink];
+ for(let j=1;j<=4;j++)if(!seen.has(j)){
+   let x=j,v=[];
+   while(!seen.has(x)){seen.add(x);v.push(x);x=p[x-1]}
+   parts.push(v)
+ }
+ const path=[s.first];for(let i=0;i<s.lap;i++)path.push(p[path.at(-1)-1]);
+ const cur=path.at(-1),K=parts.find(v=>v.includes(cur)).length;
+ T(158,36,'j  →  σ(j)');T(470,36,tr('Компоненти','Components'));
+ for(let j=1;j<=4;j++){
+   const y=25+62*j,c=cols[parts.findIndex(v=>v.includes(j))];
+   A(74,y,250,y,c,j===cur?6:2);T(47,y+6,j,c);T(272,y+6,p[j-1],c);
+   if(j===cur)dot(87,y,gold,9)
+ }
+ L(311,53,311,314,soft);
+ parts.forEach((v,j)=>{
+   const x=parts.length<2?470:399+145*(j%2),y=parts.length<3?182:111+137*Math.floor(j/2),r=parts.length<2?96:55;
+   C(x,y,r,cols[j],'white',3);
+   v.forEach((a,i)=>{let pt=im(x,y,r,pi/2-tau*i/v.length);C(...pt,14,a===cur?gold:cols[j],a===cur?'#ffebd4':'white',a===cur?4:2);T(pt[0],pt[1]+6,a)});
+ });
+ T(320,358,path.join(' → '),ink);
+ report('σ = '+parts.map(v=>'('+v.join('')+')').join(''),
+ tr('Компоненти: ','Components: ')+parts.length+'<br>'+tr('Сега: лист ','Now on sheet ')+cur+'<br>'+tr('Обиколки до първото връщане: ','Laps to first return: ')+K+'.'+'<br>'+tr('Подгрупа: ','Subgroup: ')+(K===1?'ℤ':K+'ℤ'),
+ tr('Следвайте номерираните точки по часовниковата стрелка. Всеки цикъл на пермутацията дава една компонента. Подгрупата съдържа броевете обиколки, при които повдигнатата примка се затваря в избрания лист.',
+    'Read the numbered points clockwise. Each permutation cycle gives a component. The subgroup consists of winding numbers whose lifts close on the chosen starting sheet.'))
+ },
+ ['Винаги ли четири листа означават връщане след четири обиколки?','Do four sheets always require four laps?'],
+ ['Не. При (123)(4) от лист 1 са нужни три обиколки, а от лист 4 само една. Двете компоненти покриват окръжността съответно трикратно и еднократно.',
+  'No. Under (123)(4), sheet 1 takes three laps and sheet 4 just one. The two components cover the circle three times and once.']);
+
+// Universal coefficients: the last coboundary on the projective plane.
+scene(['Торзия','Torsion'],'307',
+ ['Може ли да получим 1 чрез удвояване?','Can doubling produce 1?'],
+ ['В клетъчния модел на ℝP² има едно лице и един ръб. Лицето обхожда ръба два пъти. Поставете число a върху лицето. Има ли стойност b върху ръба, за която 2b = a?',
+  'The cell model of ℝP² has one face and one edge. The face goes around the edge twice. Assign a to the face. Can a value b on the edge give 2b = a?'],
+ {field:0,a:1},
+ ()=>choose('field',['ℤ','ℚ','𝔽₂'])+range('a',tr('Запис върху лицето a','Entry on the face a'),-4,4),
+ ()=>{
+ const {field:f,a}=s,odd=abs(a)%2,ok=!odd||f===1,ring=['ℤ','ℚ','𝔽₂'][f],shown=f===2?odd:a;
+ const b=ok?(f===2?tr('0 или 1','0 or 1'):fmt(a/2)):tr('няма решение','no solution');
+ T(320,44,'δ¹ : C¹ → C²     ·     b ↦ 2b');
+ for(const [x,txt,c] of [[144,'b',blue],[496,'a',teal]]){
+   C(x,145,74,c,pale);T(x,115,txt,c);T(x,165,x===144?b:fmt(shown),c)
+ }
+ A(230,145,410,145);T(320,124,'× 2');
+ const marks=f===2?[0,1]:rng(9).map(i=>i-4);
+ marks.forEach((k,i)=>{
+   const x=f===2?238+164*i:80+60*i,hit=f===1||!(abs(k)%2);
+   C(x,284,9,teal,hit?teal:'white',2.4);T(x,324,fmt(k));
+   if(k===shown)C(x,284,17,gold,'none',3)
+ });
+ T(320,366,tr('Плътно: кограница','Solid: a coboundary'),teal);
+ report(ok?'[a] = 0':'[a] ≠ 0',
+  'H₂(ℝP²; '+ring+') ≅ '+(f===2?ring:'0')+'<br>H²(ℝP²; '+ring+') ≅ '+['ℤ/2','0','𝔽₂'][f]+'<br>'+
+  [tr('Над ℤ кограниците са точно четните числа.','Over ℤ the coboundaries are exactly the even integers.'),
+   tr('В ℚ деленето на две е възможно за всяко a.','Over ℚ every a can be divided by two.'),
+   tr('В 𝔽₂ четем a по модул 2. Удвояването винаги дава 0.','In 𝔽₂ read a modulo two. Doubling always gives zero.')][f],
+ tr('Оранжевият пръстен показва избрания запис. Върху числовата ос са отбелязани само цели стойности. В хомологията H₂ търсим ядрото на удвояването, в кохомологията H² отъждествяваме два записа, ако разликата им е удвоена стойност.',
+    'The orange ring marks the selected entry. The number line samples only integers. For H₂ we seek the kernel of doubling. For H² we identify two entries if their difference is a double.'))
+ },
+ ['Как класът на 1 над ℤ е ненулев, а дава 0 върху всеки двумерен цикъл?','How can the integral class of 1 be nonzero but evaluate to zero on every two-cycle?'],
+ ['Няма ненулев двумерен клетъчен цикъл: 2b = 0 налага b = 0. Но 1 не е кограница. Класът идва от торзията в H₁ ≅ ℤ/2, която се появява в универсалната коефициентна теорема.',
+  'There is no nonzero cellular two-cycle: 2b = 0 forces b = 0. Yet 1 is not a coboundary. This class comes from the torsion in H₁ ≅ ℤ/2 in the universal coefficient theorem.']);
+
+
+// Künneth over a field. Each cell records the product of two Betti numbers.
+const spaces=['S¹','S²','T²','S¹ ∨ S¹'];
+scene(['Кюнет','Künneth'],'308',
+ ['Къде се ражда двумерният клас на тора?','Where does the two-dimensional class of the torus come from?'],
+ ['Изберете два множителя. Над ℚ умножете числата на Бети по редове и колони. Преди да промените степента n, предскажете кои клетки имат i + j = n.',
+  'Choose two factors. Over ℚ multiply the Betti numbers on the row and column headings. Before changing the degree n, predict which cells have i + j = n.'],
+ {x:0,y:0,n:2},
+ ()=>opt('x','X',spaces)+opt('y','Y',spaces)+range('n',tr('Обща степен n','Total degree n'),0,4)+sets([['x:0,y:0,n:2','S¹ × S¹'],['x:0,y:1,n:3','S¹ × S²'],['x:2,y:2,n:2','T² × T²']]),
+ ()=>{
+ const bs=[[1,1,0],[1,0,1],[1,2,1],[1,2,0]],a=bs[s.x],b=bs[s.y],n=s.n,sums=[0,0,0,0,0],parts=[];
+ T(230,33,'X  ·  i : bᵢ',ink);T(60,77,'Y  ·  j : bⱼ',ink);
+ for(let i=0;i<3;i++){
+   const x=150+81*i;
+   T(x,77,i+' : '+a[i],blue);
+   T(62,137+i*81,i+' : '+b[i],teal);
+   for(let j=0;j<3;j++){
+     const y=131+j*81,diag=i+j===n,v=a[i]*b[j];
+     P([[x-38,y-38],[x+38,y-38],[x+38,y+38],[x-38,y+38]],diag?gold:soft,diag?3:1,diag?'#ffebd4':pale,true);
+     T(x,y+7,v);sums[i+j]+=v;if(diag)parts.push(v)
+   }
+ }
+ T(505,77,'bₙ(X × Y)',vio);
+ for(let i=0;i<=4;i++){
+   const y=119+49*i;
+   T(391,y+6,'b'+'₀₁₂₃₄'[i]);
+   L(419,y,579,y,pale,14);
+   if(sums[i])L(419,y,419+160*sums[i]/Math.max(...sums),y,i===n?gold:vio,11);
+   T(606,y+6,sums[i])
+ }
+ T(320,368,'n = '+n+'     ·     '+parts.join(' + ')+' = '+sums[n]);
+ report('b'+'₀₁₂₃₄'[n]+' = '+sums[n],
+ 'X: ('+a.join(', ')+')<br>Y: ('+b.join(', ')+')<br>X × Y: ('+sums.join(', ')+')<br>χ(X × Y) = '+sums.reduce((r,v,i)=>r+(-1)**i*v,0),
+ tr('Всяка клетка съдържа bᵢ(X)bⱼ(Y). Събираме оцветените числа, защото степените се събират при външно произведение. В осморката S¹ ∨ S¹ двете окръжности имат обща точка.',
+    'Each cell contains bᵢ(X)bⱼ(Y). Add the highlighted values because degrees add under the cross product. In the figure eight S¹ ∨ S¹ two circles share a point.'))
+ },
+ ['Защо b₂(S¹ × S¹) = 1, макар b₂(S¹) = 0?','Why is b₂(S¹ × S¹) = 1 even though b₂(S¹) = 0?'],
+ ['Единственият ненулев принос идва от (1,1): ръб по ръб дава лице. При S¹ × S² двойката (1,2) дава клас в степен 3. При T² × T² в степен 2 получаваме 1 + 4 + 1 = 6.',
+  'Only (1,1) contributes: edge times edge gives a face. In S¹ × S² the pair (1,2) yields a class in degree 3. For T² × T² the degree-two total is 1 + 4 + 1 = 6.']);
+
+// Suspension. Use distinct vertices first; a further quotient identifies them.
+scene(['Суспензия','Suspension'],'309',
+ ['Колко примки се получават от три точки?','How many loops come from three points?'],
+ ['Издигнете по един път през всяка точка на X между два нови върха. Горе всички пътища стигат до N, долу до S. Преди да слеете N със S, пребройте независимите цикли.',
+  'Run one path through each point of X between two new vertices. All paths reach N above and S below. Count independent cycles before identifying N with S.'],
+ {x:2,merge:0},
+ ()=>opt('x','X',[tr('Една точка','One point'),tr('Две точки','Two points'),tr('Три точки','Three points'),tr('Четири точки','Four points'),'S¹'])+val('merge',tr('Отъждествяване на N и S','Identify N and S')),
+ ()=>{
+ const circle=s.x===4,k=s.x+1,m=s.merge,b1=circle?m:k-1+m;
+ T(125,37,'X');T(438,37,m?'ΣX / (N ∼ S)':'ΣX');
+ A(232,190,282,190);
+ if(circle){
+   C(125,190,79,teal,'none',3);
+   C(438,190,118,blue,pale,2.4);el(438,190,118,29,teal,'none',3);
+   for(const q of [-1,1])P(samples(v=>[438+q*59*sin(pi*v),190-118*cos(pi*v)]),blue,1.6);
+ }else{
+   for(let i=0;i<k;i++){
+    const dx=(i-(k-1)/2)*61;
+    dot(125+dx,190,teal,7);
+    if(!m){
+      P(samples(t=>[438+dx*sin(pi*t),72+236*t]),blue,3.8);dot(438+dx,190,teal,7)
+    }else{
+      const angle=i*tau/k;
+      add('<path d="M438 190 C572 117 572 263 438 190 Z" transform="rotate('+(-360*i/k)+' 438 190)" stroke="'+blue+'" stroke-width="3" fill="none"/>');
+      dot(...im(438,190,100.5,angle),teal,7)
+    }
+   }
+ }
+ if(!m||circle){
+   for(const [j,l] of [[72,'N'],[308,'S']]){dot(438,j,gold,7);T(476,j===72?j-14:j+22,l,gold)}
+   if(m){T(589,196,'N ∼ S',gold)}
+ }else dot(438,190,gold,8);
+ T(320,359,'b₁ = '+b1+'     ·     b₂ = '+Number(circle));
+ report('H₁ ≅ '+group(b1)+'   ·   H₂ ≅ '+group(+circle),
+  circle?tr('Суспензията на S¹ е S².','The suspension of S¹ is S².')+
+  (m?tr(' След слепване на полюсите един меридиан между тях става нов цикъл.',' Once the poles are identified a pole-to-pole arc becomes a new cycle.'):''):
+  'b₁ = E − V + 1 = '+k+' − '+(2-m)+' + 1 = '+b1+'<br>'+tr('Броим всеки път като един ръб.','Count each path as a single edge.'),
+  tr('Зелено: X. Оранжево: върховете. При различни върхове H̃₁(ΣX) ≅ H̃₀(X). Сливането на двата върха е втора операция. При сферата еднаквите знаци означават отъждествяване, а не добавен ръб.',
+     'Green: X. Orange: vertices. With distinct vertices H̃₁(ΣX) ≅ H̃₀(X). Identifying the vertices is a second operation. On the sphere the matching marks denote identification, not an extra edge.'))
+ },
+ ['Защо при три точки получаваме два независими цикъла, а не три?','Why do three points give two independent cycles rather than three?'],
+ ['Един път свързва върховете. Всеки от останалите два затваря цикъл с първия. Разликата на тези два цикъла дава третия при съгласувани посоки. Ако слеем върховете, и трите пътя стават независими примки.',
+  'One path joins the vertices. Each remaining path closes a cycle with the first. Subtracting these cycles with consistent orientations gives the third. Identifying the vertices turns all three paths into independent loops.']);
+
+
+// The same oriented fibre diagrams as in experiment 4, with fixed test views.
+scene(['Инвариант на Хопф','Hopf invariant'],'310',
+ ['Две срещи или четири: какво е неизменно?','Two crossings or four: what stays fixed?'],
+ ['Избираме две регулярни стойности на изображението на Хопф. Техните прообрази са окръжностите от опит 4. Сменете проекцията. Бройте със знаци и делете на две.',
+  'Choose two regular values of the Hopf map. Their inverse images are the circles in experiment 4. Change the projection. Count with signs and divide by two.'],
+ {n:2,x:54,y:22,signs:1,constant:0},
+ ()=>sets([['x:54,y:22,constant:0','54°, 22°'],['x:45,y:0,constant:0','45°, 0°'],['x:89,y:0,constant:0','89°, 0°'],['constant:1',tr('Постоянно изображение','Constant map')]]),
+ ()=>{
+ if(s.constant){
+   T(320,48,'f : S³ → S²');C(320,190,115,teal,pale);el(320,190,115,31,soft);
+   for(const [x,y,t,c] of [[255,180,'a',teal],[386,180,'b',gold],[326,106,'q',vio]]){dot(x,y,c,8);T(x+21,y+6,t,c)}
+   T(320,352,'f(x) = q   ·   f⁻¹(a) = f⁻¹(b) = ∅');
+   report('H(f) = 0',tr('И двата прообраза са празни.','Both inverse images are empty.'),
+    tr('За постоянното изображение изберете a и b извън образа {q}. Те са регулярни стойности: няма точки в прообразите, където условието за ранга да се наруши.',
+       'For the constant map take a and b outside the image {q}. These are regular values: no points in their inverse images violate the rank condition.'));
+   return
+ }
+ scenes[3].art();
+ const bad=s.x===45;
+ const labels=bad?tr('Обща допирателна. Сменете проекцията, преди да броите.','There is a common tangent. Change the projection before counting.'):
+  s.x===54?'|(+1 + 1)/2| = 1':'|(+1 + 1 − 1 + 1)/2| = 1';
+ report('|H(f)| = 1',labels+'<br>'+tr('Числото се отнася до цялото изображение f: S³ → S².','The number belongs to the entire map f: S³ → S².'),
+   tr('Виждате една и съща двойка слоеве. При 89° увеличението разкрива едно отрицателно пресичане. При 45° локалното правило за знак не е приложимо. В §310 същият модул се получава от едно напречно пресичане на окръжност с диск.',
+      'This is one and the same pair of fibres. At 89° the inset reveals one negative crossing. At 45° the local sign rule fails. Section 310 obtains the same magnitude by intersecting a circle transversely with a disc once.'))
+ },
+ ['Защо не можем да деформираме изображението на Хопф до постоянно?','Why can the Hopf map not be deformed to a constant map?'],
+ ['Модулите на инварианта са 1 и 0. Хомотопичната инвариантност е теоремата, която използваме тук. Само въртенето на картинката проверява промяна на проекцията, но не доказва тази теорема.',
+  'The magnitudes are 1 and 0. We use the theorem that H is homotopy invariant. Rotating the picture explores changes of projection but does not prove that theorem.']);
+
+// Collapse a connected subgraph. At the final step the cell counts change.
+scene(['Свиване на подграф','Collapsing a subgraph'],'311',
+ ['Кое можем да свием без загуба на цикъл?','What can we collapse without losing a cycle?'],
+ ['Графът X се състои от две окръжности, свързани с отсечка. Изберете подграф A в оранжево. Сравнете свиването му в точка с изтриването му заедно с всички негови точки.',
+  'The graph X consists of two circles joined by a segment. Choose the orange subgraph A. Compare collapsing it to a point with removing all its points.'],
+ {loop:0,del:0,shrink:60},
+ ()=>choose('loop',[tr('Мост','Bridge'),tr('Лява окръжност','Left circle')])+choose('del',[tr('Свий','Collapse'),tr('Изтрий','Remove')])+
+ range('shrink',tr('Степен на свиване (%)','Progress of collapse (%)'),0,100,5)+sets([['del:0,shrink:0','X'],['del:0,shrink:100','X/A']]),
+ ()=>{
+ const {loop,del}=s,h=del?0:s.shrink/100,last=h===1;
+ const graph=(y,t,removed)=>{
+   const a=320-93*(loop?1:1-t),b=640-a,r=67*(loop?1-t:1);
+   if(!removed||loop)L(a,y,b,y,loop?blue:gold,5);
+   if(!removed||!loop)if(r>0)C(a-r,y,r,loop?gold:teal,'none',5);
+   C(b+67,y,67,teal,'none',5);
+   if(!removed){
+    dot(a,y,last&&t===1?gold:ink,t===1?7:Math.min(7,loop?Math.max(3,r*.6):(b-a)*.36));
+    if(b!==a)dot(b,y,ink,Math.min(7,(b-a)*.36))
+   }else{
+    C(a,y,7,gold,'white',2.4);
+    if(!loop)C(b,y,7,gold,'white',2.4);else dot(b,y,ink)
+   }
+ };
+ graph(92,0,false);graph(285,h,del);
+ T(320,42,'X');T(320,364,del?'X ∖ A':last?'X/A':s.shrink+'%');
+ A(320,112,320,191,ink);
+ const b0=del&&!loop?2:1,b1=del?+loop:last?2-loop:2;
+ report('b₀ = '+b0+'   ·   b₁ = '+b1,
+ del?(loop?tr('Остава отворена откъм единия край отсечка, свързана с дясната окръжност.','A segment missing one endpoint remains attached to the right circle.'):
+    tr('Изчезват и двата края. Остават две отделни отворени дъги.','Both endpoints disappear. Two disjoint open arcs remain.')):
+ !last?tr('Преди последната стъпка графът е хомеоморфен на X.','Before the last step the graph is homeomorphic to X.'):
+ loop?tr('Левият цикъл изчезва. A не е свиваемо в себе си.','The left cycle disappears. A is not contractible.'):
+ tr('Остава осморка. Свиваемият подкомплекс A се заменя с една точка.','A figure eight remains. The contractible subcomplex A becomes one point.'),
+ tr('Горе: първоначалният граф. Долу: текущият резултат. Празните точки са изключени. При изтриване няма междинни стъпки. В този граф всяка цяла окръжност дава един независим цикъл.',
+    'Top: original graph. Bottom: current result. Hollow points are excluded. Deletion has no intermediate steps. Each complete circle in this graph gives one independent cycle.'))
+ },
+ ['След свиване на моста получаваме ли хомеоморфизъм?','Does collapsing the bridge give a homeomorphism?'],
+ ['Не. В осморката има връх с четири изхода. В началния граф никъде няма четири изхода. Свиването на моста дава хомотопична еквивалентност по свойството за продължаване на хомотопии.',
+  'No. The figure eight has a vertex with four branches. No point of the original graph has four branches. Collapsing the bridge gives a homotopy equivalence by the homotopy extension property.']);
+})();
+
+
+function refresh(){
+ let z=scenes[id];
+ // A mode change can alter both the question and its explanation while open.
+ $('lead').textContent=bi(z.lead);
+ $('task').textContent=bi(z.q);
+ $('solve').textContent=bi(z.a);
+ $('controls').innerHTML=z.controls();render()
+}
+function render(){
+ let z=scenes[id];draw='';click=null;viewH=id===5?450:id===8&&s.v?486:385;z.art();
+ if(id===23)$('controls').querySelector('[data-key=shrink]').disabled=!!s.del;
+ if(id===0)$('seamTrace').hidden=s.obj!==0||s.cut===0;
+ $('pic').classList.toggle('tap',!!click);
+ $('pic').innerHTML='<svg viewBox="0 0 640 '+viewH+'" role="img" aria-label="'+bi(z.heading)+'">'+draw+'</svg>';
+ if(id===6||id>=14)$('pic').firstElementChild.setAttribute('aria-describedby','meters');
+ for(let e of document.querySelectorAll('output')){
+   const k=e.id.slice(3),exact=id===5&&k==='a'&&s.a===Math.SQRT2;
+   e.textContent=exact?'√2':(id===5&&k==='a'&&s.a===17/12?'17/12':fmt(s[k]));
+   e.parentElement.parentElement.querySelector('input').setAttribute('aria-valuetext',e.textContent);
+ }
+ if(id===5){
+   // Keep the focused range element intact during a drag or a keypress.
+   for(const step of $('controls').querySelectorAll('[data-step]')){
+     step.disabled=+step.dataset.step<0?s.a<=0:s.a>=2.1
+   }
+ }
+ for(let e of document.querySelectorAll('[data-k],[data-set]')){
+   const {k,v,set}=e.dataset;
+   const yes=set?set.split(',').every(t=>{let [a,b]=t.split(':');return s[a]===+b}):s[k]===+v;
+   e.classList.toggle('sel',yes);e.setAttribute('aria-pressed',yes)
+ }
+}
+// These point to definitions in the thematic chapters, not the lab appendix.
+const glossarySections=[3,27,22,206,100,249,51,175,27,139,173,192,1,35,302,303,304,305,306,307,308,309,310,311];
+const embedded=new URLSearchParams(location.search||'').get('embed')==='1';
+document.documentElement.classList?.toggle('labEmbed',embedded);
+let lastMessage='';
+function studyLinks(pages){
+  const n=id+1, locale=en?'en':'bg', num=parseInt(pages[id],10);
+  $('mapLabel').textContent=tr('Към картата','Study map');
+  $('bookLabel').textContent=tr('Учебник','Textbook');
+  $('glossaryLabel').textContent=tr('Речник','Dictionary');
+  $('toMap').href='index.html#'+locale+'/experiment/'+n;
+  $('readBook').href='Topology_in_Action_Expanded_'+locale.toUpperCase()+'.pdf#page='+num;
+  $('openGlossary').href='dictionary.html#'+glossarySections[id]+'-'+locale;
+  $('readBook').title=tr('Учебник · с. ','Textbook · p. ')+num+' ↗';
+  $('readBook').setAttribute('aria-label',$('readBook').title.slice(0,-2)+tr(' (нов раздел)',' (new tab)'));
+  $('openGlossary').title=tr('Речник · §','Dictionary · §')+glossarySections[id]+' ↗';
+  $('openGlossary').setAttribute('aria-label',$('openGlossary').title.slice(0,-2)+tr(' (нов раздел)',' (new tab)'));
+  $('links').setAttribute('aria-label',tr('Учебни материали','Study resources'));
+  $('nav').setAttribute('aria-label',tr('Опити','Experiments'));
+  $('lang').setAttribute('lang',en?'bg':'en');
+  const key=n+'-'+locale;
+  if(!embedded||!window.parent||window.parent===window||key===lastMessage)return;
+  // HTTP(S): only notify a parent at our own origin. Local copies have opaque
+  // origins, so only a direct top-level parent receives the public route.
+  const target=/^https?:$/.test(location.protocol)?location.origin:
+     (location.protocol==='file:'&&window.parent===window.top?'*':null);
+  if(!target||target==='null')return;
+  lastMessage=key;
+  window.parent.postMessage({type:'topology-lab',id:n,lang:locale},target);
+}
+function show(reset=true){
+ document.documentElement.lang=en?'en':'bg';let z=scenes[id];if(reset)s={...z.init};
+ const pages=["563–565", "566–569", "570–572", "573–577", "578–582", "583–587", "588–589", "590–591", "244–245", "301", "375", "409", "10–18", "80–88", "619–621", "622–623", "624–625", "626–628", "629–631", "632–634", "635–637", "638–640", "641–643", "644–646"];
+ const refs=(id<8?'§'+(281+id)+'   ·   §§'+z.refs:'§'+z.refs)+(pages[id]?'  ·  '+tr('с. ',pages[id].includes('–')?'pp. ':'p. ')+pages[id]:'');
+ for(let [k,v] of Object.entries({brand:tr('Топологията в действие','Topology in Action'),author:tr('Лъчезар Томов  ·  Лаборатория X','Latchezar Tomov  ·  Laboratory X'),lang:en?'Български':'English',tag:tr('Опит ','Experiment ')+(id+1)+'   /   '+refs,title:bi(z.heading),act:tr('Променете','Explore'),reset:tr('Отначало','Reset'),hint:tr('Покажи обяснението','Show the explanation'),foot:tr('Всички опити работят без интернет. Числата и схемите се получават от зададените параметри.','The experiments work offline. All values and diagrams are generated from the settings.')}))$(k).textContent=v;
+ studyLinks(pages);
+ document.title=bi(z.title)+' · '+$('brand').textContent;
+ $('nav').innerHTML=scenes.map((z,i)=>'<button data-id="'+i+'" class="'+(id===i?'sel':'')+'" aria-pressed="'+(id===i)+'"><small>'+String(i+1).padStart(2,'0')+'</small> '+bi(z.title)+'</button>').join('');
+ $('pick').innerHTML=scenes.map((z,i)=>'<option value="'+i+'" '+(i===id?'selected':'')+'>'+String(i+1).padStart(2,'0')+' / '+bi(z.title)+'</option>').join('');
+ $('pick').setAttribute('aria-label',tr('Изберете опит','Choose an experiment'));
+ $('next').setAttribute('aria-label',tr('Следващ опит','Next experiment'));
+ $('prev').setAttribute('aria-label',tr('Предишен опит','Previous experiment'));
+ $('details').open=false;refresh();
+ try{history.replaceState(null,'','#'+(id+1)+(en?'-en':'-bg'))}catch{}
+}
+$('nav').onclick=e=>{let b=e.target.closest('button');if(b){id=+b.dataset.id;show();$('nav').querySelector('.sel').focus({preventScroll:true})}};
+$('pick').onchange=e=>{id=+e.target.value;show()};
+$('prev').onclick=()=>{id=(id+scenes.length-1)%scenes.length;show()};
+$('next').onclick=()=>{id=(id+1)%scenes.length;show()};
+$('pic').onclick=e=>{if(!click)return;let v=$('pic').firstElementChild,p=v.createSVGPoint();p.x=e.clientX;p.y=e.clientY;let pt=p.matrixTransform(v.getScreenCTM().inverse());click(pt.x,pt.y)};
+$('controls').onkeydown=e=>{
+ if(id!==5||e.target.dataset.key!=='a'||e.target.step!=='any')return;
+ const dir={ArrowUp:1,ArrowRight:1,ArrowDown:-1,ArrowLeft:-1}[e.key];
+ if(!dir)return;
+ e.preventDefault();
+ s.a=(dir>0?Math.ceil(100*s.a):Math.floor(100*s.a))/100;
+ e.target.step='.01';e.target.value=s.a;render()
+};
+$('controls').oninput=e=>{
+ if(e.target.id==='letters'){
+  const raw=e.target.value;s.word=raw.replace(/[^abAB]/g,'').slice(0,12);s.warn=+(s.word!==raw);s.past='';
+  if(s.warn)e.target.value=s.word;render();return
+ }
+ let k=e.target.dataset.key;if(k){if(id===5&&k==='a'&&e.target.step==='any')e.target.step='.01';s[k]=+e.target.value;render()}
+};
+$('controls').onclick=e=>{
+ let b=e.target.closest('button');if(!b)return;
+ if(b.disabled)return;
+ let {k,v,p,bit,set,op}=b.dataset;
+ if(k==='chain'&&!hasChain(+v))return;
+ const ix=Array.from($('controls').querySelectorAll('button')).indexOf(b);
+ if(id===13&&b.dataset.swap){s.t=180-s.t;s.u=(s.u+180)%360;refresh()}
+ else if(id===5&&b.dataset.step){
+   const q=100*s.a,dir=+b.dataset.step;
+   s.a=Math.max(0,Math.min(210,dir>0?Math.floor(q+1e-8)+1:Math.ceil(q-1e-8)-1))/100;
+   refresh()
+ }
+ else if(bit!=null)changeBit(+bit);
+ else if(op!=null)wordAction(op);
+ else{
+  if(set)for(let pair of set.split(',')){let [key,val]=pair.split(':');s[key]=+val}
+  if(k)s[k]=+v;if(p)[s.a,s.b,s.c,s.d]=p.split(',').map(Number);refresh()
+ }
+ if(e.detail===0)$('controls').querySelectorAll('button')[ix]?.focus({preventScroll:true})
+};
+window.addEventListener('hashchange',()=>{
+ const m=location.hash.match(/^#(\d{1,2})(?:-(en|bg))?$/);
+ if(!m||+m[1]<1||+m[1]>scenes.length)return;
+ const changed=+m[1]-1!==id, nextLang=m[2]?m[2]==='en':en;
+ if(!changed&&nextLang===en)return;
+ id=+m[1]-1;en=nextLang;show(changed);
+});
+$('lang').onclick=()=>{en=!en;show(false)};$('reset').onclick=()=>show();show();
+
+if (embedded && window.parent!==window && window.ResizeObserver) {
+ const view=document.querySelector("main");
+ const heightObserver=new ResizeObserver(()=>window.parent.postMessage(
+   {type:"topology-height",height:Math.ceil(view.getBoundingClientRect().height+view.getBoundingClientRect().top+30)},
+   location.protocol==="file:"?"*":location.origin));
+ heightObserver.observe(view);
+}
+</script></body></html>
