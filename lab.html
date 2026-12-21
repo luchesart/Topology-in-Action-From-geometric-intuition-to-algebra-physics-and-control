@@ -1756,7 +1756,7 @@ function studyLinks(pages){
 }
 function show(reset=true){
  document.documentElement.lang=en?'en':'bg';let z=scenes[id];if(reset)s={...z.init};
- const pages=["563–565", "566–569", "570–572", "573–577", "578–582", "583–587", "588–589", "590–591", "244–245", "301", "375", "409", "10–18", "80–88", "619–621", "622–623", "624–625", "626–628", "629–631", "632–634", "635–637", "638–640", "641–643", "644–646"];
+ const pages=["563–565", "566–569", "570–572", "573–577", "578–582", "583–587", "588–589", "590–591", "244–245", "301", "375", "409", "11", "85", "619–621", "622–623", "625", "626–628", "629–631", "632–634", "635–637", "638–640", "641–643", "644–646"];
  const refs=(id<8?'§'+(281+id)+'   ·   §§'+z.refs:'§'+z.refs)+(pages[id]?'  ·  '+tr('с. ',pages[id].includes('–')?'pp. ':'p. ')+pages[id]:'');
  for(let [k,v] of Object.entries({brand:tr('Топологията в действие','Topology in Action'),author:tr('Лъчезар Томов  ·  Лаборатория X','Latchezar Tomov  ·  Laboratory X'),lang:en?'Български':'English',tag:tr('Опит ','Experiment ')+(id+1)+'   /   '+refs,title:bi(z.heading),act:tr('Променете','Explore'),reset:tr('Отначало','Reset'),hint:tr('Покажи обяснението','Show the explanation'),foot:tr('Всички опити работят без интернет. Числата и схемите се получават от зададените параметри.','The experiments work offline. All values and diagrams are generated from the settings.')}))$(k).textContent=v;
  studyLinks(pages);
