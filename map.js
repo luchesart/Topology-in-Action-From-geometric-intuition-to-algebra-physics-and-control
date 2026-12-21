@@ -826,6 +826,52 @@ demo(245,'Молив и наблюдател','Tracking the pencil',{observer:0,
 });
 
 const visualStates=new Map(), answers=new Map();
+// Model IDs are section IDs. Keep the PDF link and the in-map section
+// reference together in both the gallery and the learning paths.
+function bindModelReading(box,id){
+ if(id!==3 && id!==8 && id!==7)return;
+ const ref=box.closest('.workspace').querySelector('.ref');
+ const book=ref.querySelector('.booklink'),chapter=ref.querySelector('.xref');
+ function show(section,n=sec(section).start,topic=sec(section)[lang]){
+  if(book.title===topic && book.getAttribute('href')===pdf(n))return;
+  book.setAttribute('href',pdf(n));
+  book.innerHTML=icon('book')+'<span>'+t('Учебник','Textbook')+' · '+page(n)+'</span>'+icon('out',16);
+  book.title=topic;
+  chapter.setAttribute('href',hash('section',section));
+  chapter.textContent='§'+num(section)+' · '+topic;
+ }
+ if(id===7){
+  // Both planes and the limiting case at N are discussed on page 31.
+  show(7,31,t('Една права, две проекционни равнини','One line, two projection planes'));
+  return;
+ }
+ if(id===8){
+  function equator(){
+   const mode=visualStates.get(id).mode;
+   if(mode===1)show(7,30,t('Премахване на екватора','Removing the equator'));
+   else if(mode===2)show(12,38,t('Свиване на екватора в точка','Collapsing the equator to a point'));
+   else show(8,33,t('Разрязване по екватора','Cutting along the equator'));
+  }
+  // The model handles selections and reset before the click bubbles here.
+  box.addEventListener('click',e=>{
+   if(e.target.closest('.v-reset,button[aria-pressed]'))equator();
+  });
+  equator();
+  return;
+ }
+ function stripReading(e){
+  const s=window.stripstate;
+  if(!s.slice || e?.target.closest('.cut,.instrument input'))s.readingEdge=false;
+  else if(e?.target.closest('.v-trace button,.v-trace input'))s.readingEdge=true;
+  if(!s.slice)show(3);
+  else if(s.third)show(9,35,t('Как шевът свързва двете следи','How the seam joins the two tracks'));
+  else if(s.readingEdge)show(9,35,t('Старият и новият ръб','The original and the new edge'));
+  else show(9,34,t('Разрез по средната линия','Cutting along the centre line'));
+ }
+ box.addEventListener('click',stripReading);
+ box.addEventListener('input',stripReading);
+ stripReading();
+}
 function mountModel(box,id){
  if(id===3)return initStrip(box,bg);
  const model=models.get(id);
@@ -941,7 +987,10 @@ function activate(id){
  }
  update();
  area.onclick=e=>{const btn=e.target.closest('button');if(btn){answers.set(id,+btn.dataset.guess);update()}};
- detach=mountModel($('.v-model'),id);if(id===3) $('.strip .reset').addEventListener('click',()=>resetGuess(id));
+ const box=$('.v-model');
+ detach=mountModel(box,id);
+ bindModelReading(box,id);
+ if(id===3)box.querySelector('.reset').addEventListener('click',()=>resetGuess(id));
 }
 function visualLink(id){
  return `<a href="${hash('visual',id)}">${icon('light',17)}${loc(models.get(id))} ${icon('right',14)}</a>`
