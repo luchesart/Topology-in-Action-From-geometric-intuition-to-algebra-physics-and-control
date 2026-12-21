@@ -1191,8 +1191,41 @@ function render(){
  if(!same)window.scrollTo(0,0);
 }
 document.addEventListener('keydown',e=>{if(e.key==='/'&&!dialog.open&&!e.ctrlKey&&!e.metaKey&&!e.altKey){e.preventDefault();search()}});
+// The embedded lab owns the cut selection. Limit page changes to
+// experiment 1 and the route step that embeds it.
+function cutReference(third){
+ const step=view==='path'?PATHS[a-1].steps[b-1]:null;
+ if((step?step.exp:view==='experiment'?a:null)!==1)return;
+ const item=exp(1),chapter=third?9:item.sections[0],n=third?35:item.start;
+ const link=root.querySelector('.booklink'),launch=root.querySelector('.labtop a');
+ if(!link||!launch)return;
+ launch.href='lab.html#1-'+lang+(third?'-third':'');
+ link.href=pdf(n);
+ const label=t('Учебник','Textbook')+' · '+(step||third?page(n):pgSpan(item));
+ link.innerHTML=icon('book')+(step?'<span>'+label+'</span>':label)+icon('out',step?17:16);
+ if(!step){
+  root.querySelector('.pathhead .kicker').innerHTML=t('Опит','Experiment')+' 01<i></i>§'+num(chapter);
+  return;
+ }
+ const ref=root.querySelector('.ref .xref');
+ ref.href=hash('section',chapter);
+ ref.textContent='§'+num(chapter)+' · '+sec(chapter)[lang];
+ root.querySelector('.prompt h2').textContent=third?t(
+  'Разрежете лентата на ⅓ от ширината. Къде стигате след 30 cm и след 60 cm? Защо двете крайни ивици образуват една лента?',
+  'Cut at ⅓ of the width. Where are you after 30 cm and after 60 cm? Why do the two outer strips form one band?'):step[lang];
+ root.querySelector('#answer p').textContent=third?t(
+  'След 30 cm стигате до B. Шевът ви отвежда на другия пунктир и след още 30 cm се връщате в A. Той свързва крайните ивици в една двустранна лента. Средната остава лента на Мьобиус. Двете са зацепени.',
+  'After 30 cm you reach B. The seam takes you to the other dashed line. Another 30 cm brings you back to A. The seam joins the outer strips into a single two-sided band. The middle strip remains a Möbius band. The two bands are linked.'):step['ans'+lang.toUpperCase()];
+}
 window.addEventListener('message',e=>{
- const frame=$('#lab');if(!frame||e.source!==frame.contentWindow||e.origin!==location.origin||e.data?.type!=='topology-height')return;
+ const frame=$('#lab');
+ if(!frame||e.source!==frame.contentWindow)return;
+ // A local file can report an opaque origin. Web embeds must be same-origin.
+ if(e.origin!==location.origin&&!(location.protocol==='file:'&&e.origin==='null'))return;
+ if(e.data?.type==='topology-lab'&&e.data.id===1&&e.data.lang===lang&&typeof e.data.third==='boolean'){
+  cutReference(e.data.third);return
+ }
+ if(e.data?.type!=='topology-height')return;
  const size=e.data.height;if(Number.isInteger(size)&&size>200&&size<8000)frame.style.height=size+'px';
 });
 window.addEventListener('hashchange',render);

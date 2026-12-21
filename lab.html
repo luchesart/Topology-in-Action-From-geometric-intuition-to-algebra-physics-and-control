@@ -47,6 +47,8 @@ nav{margin-top:0;padding-top:15px;border-top:1px solid var(--lab-line)}
 #pic{min-width:0;grid-template-columns:minmax(0,1fr)}
 #controls{grid-template-columns:minmax(0,1fr)}
 #controls .row{column-gap:8px}
+#cutPos{display:block;margin-bottom:6px}
+#seamTrace .btns{margin-top:7px}
 #controls button{max-width:100%}
 #act{font-weight:650}
 .question{border-color:var(--lab-coral)}
@@ -119,10 +121,121 @@ let viewH=385;
 function report(head,txt,caption){$('meters').innerHTML='<strong>'+head+'</strong>'+txt;$('cap').innerHTML=caption}
 function scene(title,refs,heading,lead,init,controls,art,q,a){scenes.push({title,refs,heading,lead,init,controls,art,q,a})}
 const surfaces=()=>[tr('Лента на Мьобиус','Möbius band'),tr('Тор','Torus'),tr('Бутилка на Клайн','Klein bottle')];
-scene(['Разрези','Cuts'],'03–11', ['Какво остава след разреза?','What remains after a cut?'],['Съединете еднаквите стрелки, като спазвате посоките. Изберете разрез и проверете кои ръбове вече са свободни.','Match equal arrows in their indicated directions. Pick a cut and check which edges become free.'],{obj:0,cut:0,lap:0},
-()=>opt('obj',tr('Повърхност','Surface'),surfaces())+choose('cut',[tr('Слепи','Glue'),tr('Разрежи','Cut'),tr('Разгъни','Unfold')])+
- '<div id="seamTrace">'+range('lap',tr('Път по новия ръб (cm)','Along the new edge (cm)'),0,48)+
- '<div class="btns">'+[0,24,48].map(d=>btn('lap',d+' cm',d)).join('')+'</div></div>',()=>{
+// The same half-twisted surface as the diagram on p. 35. The two
+// outer thirds meet across the seam. Cache the two fixed projections.
+const cutViews=[];
+function bandView(cut){
+ if(cutViews[cut])return cutViews[cut];
+ const pts=[],cells=[],N=112;
+ function pt(t,v,mid){
+  const u=t-.66, r=1+v*cos(t/2), z=v*sin(t/2)-(cut&&mid ? .102:0);
+  const a=r*cos(u),b=r*sin(u)*sin(.365)-z*cos(.365);
+  const p=[a*cos(.08)-b*sin(.08),a*sin(.08)+b*cos(.08),r*sin(u)*cos(.365)+z*sin(.365)];
+  pts.push(p);return p
+ }
+ const w=cut ? .113:.145,step=cut ? .49:2*w;
+ for(const k of [-1,0,1]){
+  const mid=k===0,lo=step*k-w,hi=step*k+w;
+  for(let i=0;i<N;i++){
+   const t=tau*i/N,u=tau*(i+1)/N;
+   const a=pt(t,lo,mid),b=pt(u,lo,mid),e=pt(t,hi,mid),f=pt(u,hi,mid);
+   const [p,q,r]=b.map((v,j)=>v-a[j]),[x,y,z]=e.map((v,j)=>v-a[j]);
+   const nx=q*z-r*y,ny=r*x-p*z,nz=p*y-q*x,depth=(a[2]+b[2]+e[2]+f[2])/4;
+   const g=Math.min(1,Math.max(.02,.12+.73*abs(-.31*nx-.75*ny+.56*nz)/hypot(nx,ny,nz)+.11*depth));
+   const rgb=mid?[175+77*g,69+112*g,20+56*g]:[6+76*g*g,74+112*g,81+93*g];
+   cells.push({depth,a,b,e,f,fill:'rgb('+rgb.map(Math.round).join(',')+')',k,i});
+  }
+ }
+ const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]),x0=Math.min(...xs),y0=Math.min(...ys);
+ const sx=287/(Math.max(...xs)-x0),sy=(cut?151:137)/(Math.max(...ys)-y0);
+ const height=sy*(Math.max(...ys)-y0);
+ const project=p=>(342+(p[0]-x0)*sx).toFixed(1)+' '+(189+(p[1]-y0)*sy-height/2).toFixed(1);
+ let svg='<g stroke-linejoin="round" stroke-width=".95">';
+ for(const cell of cells.sort((a,b)=>a.depth-b.depth)){
+  const {a,b,e,f,k,i,fill}=cell;
+  const [A,B,E,F]=[a,b,e,f].map(project);
+  svg+='<path d="M'+A+'L'+B+' '+F+' '+E+'Z" fill="'+fill+'" stroke="'+fill+'"/>';
+  if(cut)svg+='<path d="M'+A+'L'+B+'M'+E+'L'+F+'" stroke="'+(k?'#0f464e':'#78360a')+'"/>';
+  else if(!k&&i%4<2)svg+='<path d="M'+A+'L'+B+'M'+E+'L'+F+'" stroke="white" stroke-width="2.5"/>';
+ }
+ return cutViews[cut]=svg+'</g>';
+}
+
+function drawThirdCut(){
+ const c=s.cut,d=s.lap,orange='#a55417',x=47,y=116,w=223,h=48;
+ T(158,55,tr('Лента 30 × 3 cm','Strip, 30 × 3 cm'));
+ T(486,55,[tr('След слепване','After gluing'),tr('Две зацепени ленти','Two linked bands'),tr('Разгънати ивици','Unfolded strips')][c]);
+ for(let j=0;j<3;j++){
+  const top=y+j*h;
+  add('<rect x="'+x+'" y="'+top+'" width="'+w+'" height="'+h+'" fill="'+(j===1?'#ffe1b3':'#ccece6')+'"/>');
+  T(x+w/2,top+6+h/2,'1 cm',j===1?orange:'#145b57');
+ }
+ for(const i of [0,1]){
+  const X=x+i*w;
+  L(X,y,X,y+3*h,ink,2.4);L(x,y+i*3*h,x+w,y+i*3*h,ink,2.4);
+  A(X,y+(i?0:3*h),X,y+(i?3*h:0),ink,2.8);
+ }
+ for(let j=0;j<2;j++){
+  const Y=y+h*(1+j),progress=Math.min(1,Math.max(0,d/30-j));
+  L(x,Y,x+w,Y,vio,2.6,'7 6');
+  if(progress)L(x,Y,x+w*progress,Y,vio,4);
+  A(x+76,Y,x+96,Y,vio,2.4);A(x+160,Y,x+180,Y,vio,2.4);
+  for(const k of [0,1]){
+   C(x+k*w,Y,4,vio,vio);
+   T(x+k*w+(k?17:-17),Y+6,k===j?'A':'B',vio);
+  }
+ }
+ const row=d<30?0:1;
+ C(x+w*(d-30*row)/30,y+h*(1+row),8,ink,'#ffde69',3);
+ if(d===30||d===60)C(x,y+h*(d===30?2:1),8,ink,'#ffde69',3);
+ A(301,188,333,188);
+ T(159,303,'A → B → A',vio);
+ if(c!==2){
+  add(bandView(c));
+  T(486,303,c?tr('1 ръб + 2 ръба','1 edge + 2 edges'):tr('Един ръб','One edge'),ink);
+ }else{
+  // End arrows describe the seam, not a second physical cut.
+  for(const mid of [true,false]){
+   const X=mid?420:354,W=mid?130:260,Y=mid?107:232;
+   const color=mid?orange:teal;
+   add('<rect x="'+X+'" y="'+Y+'" width="'+W+'" height="46" stroke="'+color+'" stroke-width="2" fill="'+(mid?'#ffe1b3':'#ccece6')+'"/>');
+   A(X,Y+46,X,Y,color,3.8);A(X+W,Y+(mid?0:46),X+W,Y+(mid?46:0),color,3.8);
+   if(!mid)L(X+W/2,Y,X+W/2,Y+46,color,2,'4 4');
+   T(485,Y-14,mid?'30 × 1 cm':'60 × 1 cm',color);
+   T(485,Y+72,mid?tr('С обръщане','Reversed ends'):tr('Без обръщане','Matching ends'),color);
+  }
+ }
+ const trace=d===0?tr('Начало в A','Start at A'):d===30?tr('След 30 cm: B','After 30 cm: B'):d===60?tr('След 60 cm: отново в A','After 60 cm: back at A'):(d<30?'A → B':'B → A')+'  ·  '+d+' cm';
+ T(320,358,trace,vio);
+ const result=tr('Свързани части: 2<br>Гранични окръжности: 3','Connected pieces: 2<br>Boundary circles: 3');
+ const bands=tr('Оранжева: лента на Мьобиус, 30 × 1 cm. Зелена: двустранна лента, 60 × 1 cm.',
+                'Orange: a Möbius band, 30 × 1 cm. Green: a two-sided band, 60 × 1 cm.');
+ report(c?tr('Две зацепени ленти','Two linked bands'):tr('Една лента на Мьобиус','One Möbius band'),
+  (c?result:tr('Свързани части: 1<br>Гранични окръжности: 1','Connected pieces: 1<br>Boundary circles: 1'))+'<br>'+trace,
+  !c?tr('Преместете маркера на 30 cm, а после на 60 cm. При шева двете точки с еднаква буква съвпадат. Двата пунктира показват един непрекъснат разрез.',
+        'Move the marker to 30 cm, then to 60 cm. Points with the same letter coincide at the seam. The two dashed lines form one continuous cut.'):
+  c===1?bands+' '+tr('Изберете „Разгъни“, за да видите кои краища се съединяват.','Choose “Unfold” to see which ends meet.'):
+  tr('Стрелките показват как се съединяват краищата. Обърнете долната ивица и я поставете след горната. Двете заедно образуват зелената лента.',
+     'The arrows show how the ends meet. Flip the bottom strip and place it after the top one. Together they form the green band.'));
+}
+
+const thirdCut=()=>id===0 && s.obj===0 && s.third===1;
+function cutControls(){
+ const third=thirdCut(), length=third?30:24;
+ const options=opt('obj',tr('Повърхност','Surface'),surfaces());
+ const position=s.obj===0?'<div role="group" aria-labelledby="cutPos"><b id="cutPos">'+tr('Къде да режем?','Where to cut?')+'</b>'+
+   choose('third',[tr('По средата','Along the middle'),tr('На ⅓ от ширината','At ⅓ of the width')])+'</div>':'';
+ const stages=choose('cut',[tr('Слепи','Glue'),tr('Разрежи','Cut'),tr('Разгъни','Unfold')]);
+ const trace=range('lap',third?tr('По линията на разреза (cm)','Along the cut line (cm)'):tr('Път по новия ръб (cm)','Along the new edge (cm)'),0,2*length);
+ return options+position+stages+'<div id="seamTrace">'+trace+'<div class="btns">'+
+    [0,length,2*length].map(d=>btn('lap',d+' cm',d)).join('')+'</div></div>';
+}
+scene(['Разрези','Cuts'],'03–11', ['Какво остава след разреза?','What remains after a cut?'],()=>thirdCut()?
+ ['Завъртете единия край на лента 30 × 3 cm на половин оборот и слепете късите страни. Започнете от A, на 1 cm от ръба. След колко обиколки ще се върнете в A?',
+  'Give a 30 × 3 cm strip a half-twist and join the short ends. Start at A, 1 cm from the edge. How many laps will bring you back to A?']:
+ ['Съединете еднаквите стрелки, като спазвате посоките. Изберете разрез и проверете кои ръбове вече са свободни.','Match equal arrows in their indicated directions. Pick a cut and check which edges become free.'],{obj:0,third:0,cut:0,lap:0},
+cutControls,()=>{
+if(thirdCut()){drawThirdCut();return}
 let m=s.obj===0,k=s.obj===2,c=s.cut;
 function sq(x,y,w,h,top=soft,bottom=soft,left=soft,right=soft,rev=0){
  P([[x,y],[x+w,y],[x+w,y+h],[x,y+h]],soft,1,pale,true);
@@ -163,8 +276,11 @@ report(after,status+trace,m?
     'Cut a 24 cm strip along its centre line. Each point of that line has two points above it after cutting. Move the marker from 0 to 24 cm: the seam takes us from 0⁺ to 0⁻. Only at 48 cm do we return to 0⁺. The new boundary covers the core twice. To unfold, flip the lower half and place it after the upper one.'):
  tr('Квадратът тук е завъртян на четвърт оборот спрямо модела на бутилката на Клайн в §11. Шевът C е вляво и вдясно. При бутилката на Клайн тези страни се слепват с обръщане, при тора — без обръщане. „Разрежи“ отваря C, а „Разгъни“ отваря и останалия шев.',
     'This square is rotated a quarter turn relative to the Klein bottle in §11. The left and right sides form seam C. They are identified with reversal for the Klein bottle and directly for the torus. “Cut” opens C and “Unfold” opens the remaining seam as well.'))
-},['Кое слепване се различава при тора и бутилката на Клайн? Какво остава, ако отворим точно този шев?',
+},()=>thirdCut()?['Защо от три ивици на чертежа се получават две ленти?','Why do the three strips in the diagram give just two bands?']:
+  ['Кое слепване се различава при тора и бутилката на Клайн? Какво остава, ако отворим точно този шев?',
    'Which gluing rule differs between the torus and the Klein bottle? What happens if we release just that seam?'],
+  ()=>thirdCut()?['Шевът свързва средната ивица със самата нея с обръщане. Тя остава лента на Мьобиус с един ръб. Горната ивица продължава в долната, а долната — в горната. След две обръщания посоката се запазва. Така се получава една двустранна лента с два ръба.',
+   'The seam joins the middle strip to itself with a reversal, so it remains a Möbius band with one boundary circle. The top strip continues into the bottom strip and back into the top. Two reversals restore the original orientation, giving one two-sided band with two boundary circles.']:
   ['След разрез по C остава само прякото слепване. И в двата случая получаваме цилиндър. В §11 кривата D е друга: разрезът по нея разделя бутилката на Клайн на две ленти на Мьобиус.',
    'Cutting along C leaves only the direct identification, giving a cylinder in both cases. The curve D in §11 is different: cutting the Klein bottle along D gives two Möbius bands.']);
 
@@ -1703,10 +1819,10 @@ function refresh(){
 function render(){
  let z=scenes[id];draw='';click=null;viewH=id===5?450:id===8&&s.v?486:385;z.art();
  if(id===23)$('controls').querySelector('[data-key=shrink]').disabled=!!s.del;
- if(id===0)$('seamTrace').hidden=s.obj!==0||s.cut===0;
+ if(id===0)$('seamTrace').hidden=s.obj!==0||(!thirdCut()&&s.cut===0);
  $('pic').classList.toggle('tap',!!click);
  $('pic').innerHTML='<svg viewBox="0 0 640 '+viewH+'" role="img" aria-label="'+bi(z.heading)+'">'+draw+'</svg>';
- if(id===6||id>=14)$('pic').firstElementChild.setAttribute('aria-describedby','meters');
+ if(id===0||id===6||id>=14)$('pic').firstElementChild.setAttribute('aria-describedby',id===0?'meters cap':'meters');
  for(let e of document.querySelectorAll('output')){
    const k=e.id.slice(3),exact=id===5&&k==='a'&&s.a===Math.SQRT2;
    e.textContent=exact?'√2':(id===5&&k==='a'&&s.a===17/12?'17/12':fmt(s[k]));
@@ -1730,12 +1846,12 @@ const embedded=new URLSearchParams(location.search||'').get('embed')==='1';
 document.documentElement.classList?.toggle('labEmbed',embedded);
 let lastMessage='';
 function studyLinks(pages){
-  const n=id+1, locale=en?'en':'bg', num=parseInt(pages[id],10);
+  const n=id+1, locale=en?'en':'bg', third=thirdCut(), num=third?35:parseInt(pages[id],10);
   const door=$('modelDoor'),section=[3,27,20,79,79,248,50,10,245,27,7,50,2,35,12,8,35,27,48,50,4,12,79,8][id];
   door.href='index.html#'+locale+'/visual/'+section;
   door.innerHTML=tr('<b>16 нагледни модела →</b><span>Разрязвайте, слепвайте и проследявайте точки върху повърхности.</span>','<b>16 interactive models →</b><span>Cut, glue and trace points on surfaces.</span>');
   $('mapLabel').textContent=tr('Към картата','Study map');
-  $('bookLabel').textContent=tr('Учебник','Textbook');
+  $('bookLabel').textContent=tr('Учебник','Textbook')+(id===0?tr(' · с. ',' · p. ')+num:'');
   $('glossaryLabel').textContent=tr('Речник','Dictionary');
   $('toMap').href='index.html#'+locale+'/experiment/'+n;
   $('readBook').href='Topology_in_Action_Expanded_'+locale.toUpperCase()+'.pdf#page='+num;
@@ -1747,7 +1863,7 @@ function studyLinks(pages){
   $('links').setAttribute('aria-label',tr('Учебни материали','Study resources'));
   $('nav').setAttribute('aria-label',tr('Опити','Experiments'));
   $('lang').setAttribute('lang',en?'bg':'en');
-  const key=n+'-'+locale;
+  const key=n+'-'+locale+(third?'-third':'');
   if(!embedded||!window.parent||window.parent===window||key===lastMessage)return;
   // HTTP(S): only notify a parent at our own origin. Local copies have opaque
   // origins, so only a direct top-level parent receives the public route.
@@ -1755,12 +1871,12 @@ function studyLinks(pages){
      (location.protocol==='file:'&&window.parent===window.top?'*':null);
   if(!target||target==='null')return;
   lastMessage=key;
-  window.parent.postMessage({type:'topology-lab',id:n,lang:locale},target);
+  window.parent.postMessage({type:'topology-lab',id:n,lang:locale,third},target);
 }
 function show(reset=true){
  document.documentElement.lang=en?'en':'bg';let z=scenes[id];if(reset)s={...z.init};
  const pages=["563–565", "566–569", "570–572", "573–577", "578–582", "583–587", "588–589", "590–591", "244–245", "301", "375", "409", "11", "85", "619–621", "622–623", "625", "626–628", "629–631", "632–634", "635–637", "638–640", "641–643", "644–646"];
- const refs=(id<8?'§'+(281+id)+'   ·   §§'+z.refs:'§'+z.refs)+(pages[id]?'  ·  '+tr('с. ',pages[id].includes('–')?'pp. ':'p. ')+pages[id]:'');
+ const refs=thirdCut()?'§9  ·  '+tr('с. 35','p. 35'):(id<8?'§'+(281+id)+'   ·   §§'+z.refs:'§'+z.refs)+(pages[id]?'  ·  '+tr('с. ',pages[id].includes('–')?'pp. ':'p. ')+pages[id]:'');
  for(let [k,v] of Object.entries({brand:tr('Топологията в действие','Topology in Action'),author:tr('Лъчезар Томов  ·  Лаборатория X','Latchezar Tomov  ·  Laboratory X'),lang:en?'Български':'English',tag:tr('Опит ','Experiment ')+(id+1)+'   /   '+refs,title:bi(z.heading),act:tr('Променете','Explore'),reset:tr('Отначало','Reset'),hint:tr('Покажи обяснението','Show the explanation'),foot:tr('Всички опити работят без интернет. Числата и схемите се получават от зададените параметри.','The experiments work offline. All values and diagrams are generated from the settings.')}))$(k).textContent=v;
  studyLinks(pages);
  document.title=bi(z.title)+' · '+$('brand').textContent;
@@ -1770,7 +1886,7 @@ function show(reset=true){
  $('next').setAttribute('aria-label',tr('Следващ опит','Next experiment'));
  $('prev').setAttribute('aria-label',tr('Предишен опит','Previous experiment'));
  $('details').open=false;refresh();
- try{history.replaceState(null,'','#'+(id+1)+(en?'-en':'-bg'))}catch{}
+ try{history.replaceState(null,'','#'+(id+1)+(en?'-en':'-bg')+(!embedded&&thirdCut()?'-third':''))}catch{}
 }
 $('nav').onclick=e=>{let b=e.target.closest('button');if(b){id=+b.dataset.id;show();$('nav').querySelector('.sel').focus({preventScroll:true})}};
 $('pick').onchange=e=>{id=+e.target.value;show()};
@@ -1790,7 +1906,12 @@ $('controls').oninput=e=>{
   const raw=e.target.value;s.word=raw.replace(/[^abAB]/g,'').slice(0,12);s.warn=+(s.word!==raw);s.past='';
   if(s.warn)e.target.value=s.word;render();return
  }
- let k=e.target.dataset.key;if(k){if(id===5&&k==='a'&&e.target.step==='any')e.target.step='.01';s[k]=+e.target.value;render()}
+ let k=e.target.dataset.key;
+ if(id===0&&k==='obj'){
+  s={...scenes[0].init,obj:+e.target.value};show(false);
+  $('controls').querySelector('[data-key="obj"]').focus({preventScroll:true});return
+ }
+ if(k){if(id===5&&k==='a'&&e.target.step==='any')e.target.step='.01';s[k]=+e.target.value;render()}
 };
 $('controls').onclick=e=>{
  let b=e.target.closest('button');if(!b)return;
@@ -1798,7 +1919,11 @@ $('controls').onclick=e=>{
  let {k,v,p,bit,set,op}=b.dataset;
  if(k==='chain'&&!hasChain(+v))return;
  const ix=Array.from($('controls').querySelectorAll('button')).indexOf(b);
- if(id===13&&b.dataset.swap){s.t=180-s.t;s.u=(s.u+180)%360;refresh()}
+ if(id===0&&k==='third'){
+  if(s.third===+v)return;
+  s.third=+v;s.cut=0;s.lap=0;show(false)
+ }
+ else if(id===13&&b.dataset.swap){s.t=180-s.t;s.u=(s.u+180)%360;refresh()}
  else if(id===5&&b.dataset.step){
    const q=100*s.a,dir=+b.dataset.step;
    s.a=Math.max(0,Math.min(210,dir>0?Math.floor(q+1e-8)+1:Math.ceil(q-1e-8)-1))/100;
@@ -1813,13 +1938,17 @@ $('controls').onclick=e=>{
  if(e.detail===0)$('controls').querySelectorAll('button')[ix]?.focus({preventScroll:true})
 };
 window.addEventListener('hashchange',()=>{
- const m=location.hash.match(/^#(\d{1,2})(?:-(en|bg))?$/);
+ const m=location.hash.match(/^#(\d{1,2})(?:-(en|bg))?(-third)?$/);
  if(!m||+m[1]<1||+m[1]>scenes.length)return;
  const changed=+m[1]-1!==id, nextLang=m[2]?m[2]==='en':en;
- if(!changed&&nextLang===en)return;
- id=+m[1]-1;en=nextLang;show(changed);
+ const modeChange=!embedded&&+m[1]===1&&!!m[3]!==thirdCut();
+ if(!changed&&nextLang===en&&!modeChange)return;
+ id=+m[1]-1;en=nextLang;
+ if(modeChange){s={...scenes[0].init,third:+!!m[3]};show(false)}else show(changed);
 });
-$('lang').onclick=()=>{en=!en;show(false)};$('reset').onclick=()=>show();show();
+$('lang').onclick=()=>{en=!en;show(false)};$('reset').onclick=()=>show();
+if(id===0&&location.hash.endsWith('-third')){s={...scenes[0].init,third:1};show(false)}
+else show();
 
 if (embedded && window.parent!==window && window.ResizeObserver) {
  const view=document.querySelector("main");
