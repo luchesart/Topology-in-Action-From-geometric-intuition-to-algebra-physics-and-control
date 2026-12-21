@@ -90,13 +90,13 @@ html.labEmbed,html.labEmbed body{background:transparent}
   .labEmbed #pic svg text{font-size:17px}
 }
 @media(max-width:519px){.labEmbed main{padding:8px 4px}.labEmbed aside{padding:12px}.labEmbed .lead{font-size:14px}}
-</style>
+.modeldoor{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;text-decoration:none;color:#164b4d;padding:11px 15px;background:#e6f3ef;border-radius:10px;font-size:14px;margin:6px 0 12px}.modeldoor b{color:#08665d}.modeldoor:hover{background:#d8eee8}.labEmbed .modeldoor{display:none}@media(max-width:670px){.modeldoor{gap:4px;padding:10px 12px}.modeldoor span{font-size:13px}}</style>
 <header><div class="brand"><svg viewBox="0 0 50 50" fill="none" stroke-width="4"><ellipse cx="19" cy="24" rx="12" ry="20" transform="rotate(-35 19 24)" stroke="#187e7d"/><ellipse cx="31" cy="25" rx="12" ry="20" transform="rotate(35 31 25)" stroke="#dc753d"/><path d="M22 13 Q26 16 31 24" stroke="#187e7d"/></svg><div><div id="brand"></div><div class="sub" id="author"></div></div></div><div id="links" role="navigation">
   <a id="toMap" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg><span id="mapLabel"></span></a>
   <a id="readBook" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-3-2-7-2-10-1v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1v14"/></svg><span id="bookLabel"></span></a>
   <a id="openGlossary" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 18V5c0-1 .9-2 2-2h12v14H7a2 2 0 0 0 0 4h12M9 7h6m-6 4h4"/></svg><span id="glossaryLabel"></span></a>
 </div><button id="lang"></button></header>
-<main><nav id="nav"></nav><div id="compact"><button id="prev">←</button><select id="pick"></select><button id="next">→</button></div><div class="tag" id="tag"></div><h1 id="title"></h1><p class="lead" id="lead"></p><div class="work"><div class="view"><div id="pic"></div><div id="cap"></div></div><aside><div class="pair"><b id="act"></b><button id="reset"></button></div><div id="controls"></div><div id="meters" aria-live="polite"></div></aside></div><div class="question"><div id="task"></div><details id="details"><summary id="hint"></summary><div id="solve"></div></details></div><footer id="foot"></footer></main>
+<main><a class="modeldoor" id="modelDoor"></a><nav id="nav"></nav><div id="compact"><button id="prev">←</button><select id="pick"></select><button id="next">→</button></div><div class="tag" id="tag"></div><h1 id="title"></h1><p class="lead" id="lead"></p><div class="work"><div class="view"><div id="pic"></div><div id="cap"></div></div><aside><div class="pair"><b id="act"></b><button id="reset"></button></div><div id="controls"></div><div id="meters" aria-live="polite"></div></aside></div><div class="question"><div id="task"></div><details id="details"><summary id="hint"></summary><div id="solve"></div></details></div><footer id="foot"></footer></main>
 <script>"use strict";
 const $=s=>document.getElementById(s),pi=Math.PI,tau=2*pi,{sin,cos,sqrt,abs,hypot}=Math,
  ink='#193f51',teal='#15847f',gold='#d57035',blue='#3b64ab',vio='#8054a0',soft='#aac4c7',pale='#e3f3ef';
@@ -1731,6 +1731,9 @@ document.documentElement.classList?.toggle('labEmbed',embedded);
 let lastMessage='';
 function studyLinks(pages){
   const n=id+1, locale=en?'en':'bg', num=parseInt(pages[id],10);
+  const door=$('modelDoor'),section=[3,27,20,79,79,248,50,10,245,27,7,50,2,35,12,8,35,27,48,50,4,12,79,8][id];
+  door.href='index.html#'+locale+'/visual/'+section;
+  door.innerHTML=tr('<b>16 нагледни модела →</b><span>Разрязвайте, слепвайте и проследявайте точки върху повърхности.</span>','<b>16 interactive models →</b><span>Cut, glue and trace points on surfaces.</span>');
   $('mapLabel').textContent=tr('Към картата','Study map');
   $('bookLabel').textContent=tr('Учебник','Textbook');
   $('glossaryLabel').textContent=tr('Речник','Dictionary');
