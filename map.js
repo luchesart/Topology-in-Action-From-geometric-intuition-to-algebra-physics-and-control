@@ -1036,14 +1036,16 @@ function top(){
  document.documentElement.lang=lang;
  document.title=title+' · '+loc(view==='path'?PATHS[a-1]:view==='section'?sec(a):view==='visual'?models.get(a):exp(a));
  const [m,k]=read('last','1-1').split('-'),i=cap(m,PATHS.length),j=cap(k,PATHS[i-1].steps.length);
- const tab=(v,link,img,bg,en)=>`<a href="${link}" ${view===v?'aria-current="page"':''}>${icon(img,18)}${t(bg,en)}</a>`;
+ const tab=(v,link,img,bg,en)=>`<a data-view="${v}" href="${link}" ${view===v?'aria-current="page"':''}>${icon(img,18)}${t(bg,en)}</a>`;
  topbar.innerHTML=`<a class="brand" href="${hash('path',1,1)}"><img width="45" height="43" src="knot.svg" alt=""><div><strong>${title}</strong><small>${t('Лъчезар Томов','Latchezar Tomov')}</small></div></a>
  <nav>${tab('path',hash('path',i,j),'map','Карта','Study map')}${tab('visual',hash('visual',view==='visual'?a:view==='path'&&models.has(PATHS[a-1].steps[b-1].sec)&&!PATHS[a-1].steps[b-1].exp?PATHS[a-1].steps[b-1].sec:read('visual','3')),'light','Модели','Models')}${tab('experiment',hash('experiment',view==='experiment'?a:1),'lab','Опити','Lab')}${tab('section',hash('section',view==='section'?a:1),'book','Учебник','Textbook')}${tab('dict','dictionary.html#'+lang,'dict','Речник','Dictionary')}</nav>
  <div class="tools"><button id="share" aria-label="${t('Копирай връзка','Copy link')}" title="${t('Копирай връзка','Copy link')}">${icon('link',20)}</button><button id="search" aria-label="${t('Търсене','Search')}" title="${t('Търсене','Search')} (/)">${icon('search',21)}</button>
  <div class="switch">${['bg','en'].map(l=>`<a aria-pressed="${l===lang}" href="${hash(view,a,b,l)}" lang="${l}">${l==='bg'?'БГ':'EN'}</a>`).join('')}</div></div>`;
  $('#search').onclick=search;
  $('#share').onclick=async e=>{
-  const link=location.protocol==='file:'?hash():location.href.split('#')[0]+hash();
+  const variant=labVariant(activeLab());
+  const route=hash()+(variant?'/'+variant:'');
+  const link=location.protocol==='file:'?route:location.href.split('#')[0]+route;
   const el=e.currentTarget,previous=el.innerHTML;
   try{await navigator.clipboard.writeText(link);el.innerHTML=icon('check');setTimeout(()=>{el.innerHTML=previous},1800)}
   catch{prompt(t('Копирайте адреса','Copy this address'),link)}
@@ -1072,9 +1074,29 @@ function cutTarget(key){
  if(/^klein-blue(-1)?$/.test(key))return [281,565];
  return null;
 }
+// The suffix contains only slider positions: k+5, 20(c+1.6), r%, d%, s%.
+function labTarget(n,key){
+ if(typeof key!=='string')return null;
+ if(n===1)return cutTarget(key);
+ if(n!==2)return null;
+ const m=/^(crossing|shrink|snapshots|laps)(?:-v(\d{1,2})-(\d{1,2})-(\d{1,3})-(\d{1,3})-(\d{1,3}))?$/.exec(key||'crossing');
+ if(!m)return null;
+ if(m[2]!=null){
+  const [k,c,r,d,s]=m.slice(2).map(Number);
+  if(k>10||c>64||r>100||d>100||s>100||r%5||d%5)return null;
+ }
+ return [282,{crossing:566,shrink:567,snapshots:568,laps:569}[m[1]]];
+}
+function activeLab(){
+ return view==='path'?PATHS[a-1].steps[b-1].exp:view==='experiment'?a:null;
+}
+function labVariant(n){
+ const key=location.hash.split('/')[view==='experiment'?3:4];
+ return key&&labTarget(n,key)?key:'';
+}
 function player(n){
- const variant=location.hash.split('/')[view==='experiment'?3:4];
- const suffix=n===1&&variant&&cutTarget(variant)?'-'+variant:'';
+ const variant=labVariant(n);
+ const suffix=variant?'-'+variant:'';
  return `<div class="labtop"><span>${icon('lab')}${t('Опит','Experiment')} ${num(n)} · ${loc(exp(n))}</span>${open('lab.html#'+n+'-'+lang+suffix,t('Отделен прозорец','Open lab')+icon('out',16))}</div><iframe title="${loc(exp(n))}" id="lab" src="lab.html?embed=1#${n}-${lang}${suffix}"></iframe>`
 }
 function connect(){
@@ -1085,7 +1107,7 @@ function connect(){
  }catch{}};
 }
 function route(){
- const p=PATHS[a-1],s=p.steps[b-1],lesson=sec(s.sec),n=s.exp,activity=n?exp(n):lesson,pp=activity.start,
+ const p=PATHS[a-1],s=p.steps[b-1],lesson=sec(s.sec),n=s.exp,activity=n?exp(n):lesson,pp=labTarget(n,labVariant(n))?.[1]??activity.start,
  key=a+'-'+b,marked=done.has(key),last=b===p.steps.length,next=last?hash('path',a%8+1,1):hash('path',a,b+1),
  prev=b>1?hash('path',a,b-1):a>1?hash('path',a-1,PATHS[a-2].steps.length):null;
  const visualId=n?null:s.sec;
@@ -1119,11 +1141,11 @@ function pathFor(predicate){
  return `<a class="return" href="${hash('path',i+1,b+1)}">${icon('map')}${loc(PATHS[i])} · ${t('стъпка','step')} ${b+1} ${icon('right',15)}</a>`
 }
 function laboratory(){
- const item=exp(a);
+ const item=exp(a),variant=labVariant(a),pp=labTarget(a,variant)?.[1]??item.start;
  root.innerHTML=`<aside class="paths catalog"><div class="asidetitle">${t('Числена лаборатория','Numerical lab')}<span>24</span></div>
  <div class="listing">${E.map(e=>`<a href="${hash('experiment',e.id)}" ${e.id===a?'aria-current="true"':''}><span>${num(e.id)}</span>${loc(e)}</a>`).join('')}</div></aside>
  <section class="lesson" tabindex="-1" id="content"><div class="pathhead"><div class="kicker">${t('Опит','Experiment')} ${num(a)}<i></i>§${num(item.sections[0])}</div>
- ${open(pdf(item.start),icon('book')+t('Учебник','Textbook')+' · '+pgSpan(item)+icon('out',16),'booklink')}</div>
+ ${open(pdf(pp),icon('book')+t('Учебник','Textbook')+' · '+(variant||a===2?page(pp):pgSpan(item))+icon('out',16),'booklink')}</div>
  <h1>${loc(item)}</h1>
  ${pathFor(s=>s.exp===a)}
  <div class="inlab">${player(a)}</div>
@@ -1202,28 +1224,37 @@ function render(){
  if(!same)window.scrollTo(0,0);
 }
 document.addEventListener('keydown',e=>{if(e.key==='/'&&!dialog.open&&!e.ctrlKey&&!e.metaKey&&!e.altKey){e.preventDefault();search()}});
-// The embedded lab owns the cut selection. Limit page changes to
-// experiment 1 and the route step that embeds it.
-function cutReference(data){
- const {third}=data,variant=data.variant??(third?'third':'');
- if(typeof variant!=='string'||!cutTarget(variant))return;
+// Only an active experiment can change the reading and the shared route.
+function labReference(data){
+ const {id}=data,third=id===1&&data.third;
+ if(activeLab()!==id)return;
+ const variant=id===2?(data.variant||'crossing'):(data.variant??(third?'third':''));
+ const target=labTarget(id,variant);
+ if(!target)return;
  const step=view==='path'?PATHS[a-1].steps[b-1]:null;
- if((step?step.exp:view==='experiment'?a:null)!==1)return;
- const item=exp(1),[chapter,n]=cutTarget(variant);
+ const item=exp(id),[chapter,n]=target;
  const suffix=variant?'/'+variant:'';
  const current=hash()+suffix;
  if(location.hash!==current){try{history.replaceState(null,'',current)}catch{}}
  for(const el of document.querySelectorAll('.switch a[lang]'))el.href=hash(view,a,b,el.lang)+suffix;
- const other=root.querySelector('.return');
- if(!step&&other)other.href=hash('path',1,2)+suffix;
+ // Both the top tabs and the lesson's own return link carry the selection.
+ const i=PATHS.findIndex(p=>p.steps.some(s=>s.exp===id));
+ if(i>=0){
+  const j=PATHS[i].steps.findIndex(s=>s.exp===id);
+  const back=hash('path',i+1,j+1)+suffix;
+  topbar.querySelector('nav [data-view="path"]').href=back;
+  const other=root.querySelector('.return');
+  if(!step&&other)other.href=back;
+ }
+ topbar.querySelector('nav [data-view="experiment"]').href=hash('experiment',id)+suffix;
  const link=root.querySelector('.booklink'),launch=root.querySelector('.labtop a');
  if(!link||!launch)return;
- launch.href='lab.html#1-'+lang+(variant?'-'+variant:'');
+ launch.href='lab.html#'+id+'-'+lang+(variant?'-'+variant:'');
  link.href=pdf(n);
  const label=t('Учебник','Textbook')+' · '+(step||variant?page(n):pgSpan(item));
  link.innerHTML=icon('book')+(step?'<span>'+label+'</span>':label)+icon('out',step?17:16);
  if(!step){
-  root.querySelector('.pathhead .kicker').innerHTML=t('Опит','Experiment')+' 01<i></i>§'+num(chapter);
+  root.querySelector('.pathhead .kicker').innerHTML=t('Опит','Experiment')+' '+num(id)+'<i></i>§'+num(chapter);
   return;
  }
  const ref=root.querySelector('.ref .xref');
@@ -1246,8 +1277,9 @@ window.addEventListener('message',e=>{
  if(!frame||e.source!==frame.contentWindow)return;
  // A local file can report an opaque origin. Web embeds must be same-origin.
  if(e.origin!==location.origin&&!(location.protocol==='file:'&&e.origin==='null'))return;
- if(e.data?.type==='topology-lab'&&e.data.id===1&&e.data.lang===lang&&typeof e.data.third==='boolean'){
-  cutReference(e.data);return
+ if(e.data?.type==='topology-lab'&&e.data.lang===lang){
+  if(e.data.id===2||(e.data.id===1&&typeof e.data.third==='boolean'))labReference(e.data);
+  return
  }
  if(e.data?.type!=='topology-height')return;
  const size=e.data.height;if(Number.isInteger(size)&&size>200&&size<8000)frame.style.height=size+'px';

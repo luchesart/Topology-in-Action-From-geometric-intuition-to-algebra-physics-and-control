@@ -103,17 +103,67 @@ html.labEmbed,html.labEmbed body{background:transparent}
   .labEmbed #pic svg text{font-size:17px}
 }
 @media(max-width:519px){.labEmbed main{padding:8px 4px}.labEmbed aside{padding:12px}.labEmbed .lead{font-size:14px}}
-.modeldoor{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;text-decoration:none;color:#164b4d;padding:11px 15px;background:#e6f3ef;border-radius:10px;font-size:14px;margin:6px 0 12px}.modeldoor b{color:#08665d}.modeldoor:hover{background:#d8eee8}.labEmbed .modeldoor{display:none}@media(max-width:670px){.modeldoor{gap:4px;padding:10px 12px}.modeldoor span{font-size:13px}}</style>
+.modeldoor{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;text-decoration:none;color:#164b4d;padding:11px 15px;background:#e6f3ef;border-radius:10px;font-size:14px;margin:6px 0 12px}.modeldoor b{color:#08665d}.modeldoor:hover{background:#d8eee8}.labEmbed .modeldoor{display:none}@media(max-width:670px){.modeldoor{gap:4px;padding:10px 12px}.modeldoor span{font-size:13px}}
+#loopMenu:not([hidden]){display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:12px 0}
+#loopMenu button{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;text-align:left;gap:3px 8px;padding:10px 12px;font-size:14px;font-weight:650;line-height:1.28}
+#loopMenu small{white-space:nowrap;opacity:.85;font-size:12px;font-weight:500}
+#loopMenu button[aria-pressed=true],.winding button[aria-pressed=true]{background:#16485a;color:white;border-color:#16485a}
+#loopMenu button[aria-pressed=true]:hover,.winding button[aria-pressed=true]:hover{background:#16485a}
+.winding #pic svg{max-height:none}
+.winding #pic svg text{font-size:20px;font-weight:550;font-variant-numeric:tabular-nums}
+.winding #pic{flex:1}
+.winding #meters{font-variant-numeric:tabular-nums;line-height:1.52}
+#loopDeck{padding:0 16px 13px;font-size:14px}
+.wTime{display:grid;align-items:center;gap:6px 12px;grid-template-columns:auto minmax(0,1fr);padding:11px 12px 9px;background:#edf6f4;border-radius:11px}
+.wTime label{display:grid;gap:2px;line-height:1.2}
+.wTime input{margin:0;height:20px}
+#wPlay,#wShrink{color:white;background:#066d68;font-weight:650;font-size:14px;border:0;min-width:85px;min-height:42px}
+#wPlay:hover,#wShrink:enabled:hover{background:#0d5658}
+.wStops{display:flex;gap:5px;grid-column:2}
+.wStops button{background:transparent;border-color:transparent;font-size:13px;font-variant-numeric:tabular-nums;flex:1;line-height:1.35;padding:5px 2px}
+.wBar,.wMini{display:flex;justify-content:space-between;gap:8px;align-items:stretch}
+.wBar{margin:14px 0 7px;flex-wrap:wrap;gap:3px;color:#24545b}
+.wBar span{font-size:13px;color:#546e77}
+.wMini button{flex:1;display:grid;grid-template-columns:minmax(0,1fr);min-width:0;place-items:center;padding:3px 2px 6px;font-size:14px}
+.wMini button svg{max-height:78px}
+.wMini button[aria-pressed=true],.wMini button[aria-pressed=true]:hover{box-shadow:inset 0 0 0 1px #0f756e;border-color:#0f756e;color:#095c58;background:#e8f6f2}
+.winding #controls{gap:11px}
+.wGroup b{display:block;color:#24545b;margin-bottom:5px;font-weight:600}
+.winding .btns button{line-height:1.3;padding:7px}
+.winding #cap{min-height:106px}
+.winding #meters strong{font-family:inherit}
+@media(max-width:820px){
+ #loopMenu:not([hidden]){grid-template-columns:repeat(2,minmax(0,1fr))}
+ #loopMenu button{font-size:13px;padding:7px 8px;min-height:43px}
+ .winding #pic svg text{font-size:21px}
+ .winding #controls{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .winding #controls>.wGroup,.winding #controls>.btns{grid-column:1/-1}
+ .winding #controls label{font-size:13px}
+}
+@media(max-width:530px){
+ #loopDeck{padding:0 9px 10px}.wMini{gap:4px}.wMini button{font-size:12px}
+ .wTime{column-gap:9px;padding:8px}.wStops{grid-column:1/-1}.wStops button{padding:7px 2px}
+ .wBar,.wBar span{font-size:12px}
+ .winding #pic svg text{font-size:22px}
+ #loopMenu small{font-size:11px}
+ .winding #controls .pair{display:block}.winding output{margin-left:5px}
+}
+
+#wLegend:not([hidden]){display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 15px;padding:12px 16px 3px;font-size:14px;line-height:1.35}
+#wLegend span:before{display:inline-block;content:'';margin-right:5px;width:.7em;height:.7em;background:var(--dot);border-radius:50%}
+#wLegend b{margin-left:auto;font-size:16px}
+@media(max-width:530px){#wLegend:not([hidden]){font-size:12px;padding:10px 9px 3px;column-gap:9px}#wLegend b{font-size:13px}}
+</style>
 <header><div class="brand"><svg viewBox="0 0 50 50" fill="none" stroke-width="4"><ellipse cx="19" cy="24" rx="12" ry="20" transform="rotate(-35 19 24)" stroke="#187e7d"/><ellipse cx="31" cy="25" rx="12" ry="20" transform="rotate(35 31 25)" stroke="#dc753d"/><path d="M22 13 Q26 16 31 24" stroke="#187e7d"/></svg><div><div id="brand"></div><div class="sub" id="author"></div></div></div><div id="links" role="navigation">
   <a id="toMap" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg><span id="mapLabel"></span></a>
   <a id="readBook" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-3-2-7-2-10-1v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1v14"/></svg><span id="bookLabel"></span></a>
   <a id="openGlossary" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 18V5c0-1 .9-2 2-2h12v14H7a2 2 0 0 0 0 4h12M9 7h6m-6 4h4"/></svg><span id="glossaryLabel"></span></a>
 </div><button id="lang"></button></header>
-<main><a class="modeldoor" id="modelDoor"></a><nav id="nav"></nav><div id="compact"><button id="prev">←</button><select id="pick"></select><button id="next">→</button></div><div class="tag" id="tag"></div><h1 id="title"></h1><p class="lead" id="lead"></p><div class="work"><div class="view"><div id="pic"></div><div id="cap"></div></div><aside><div class="pair"><b id="act"></b><button id="reset"></button></div><div id="controls"></div><div id="meters" aria-live="polite"></div></aside></div><div class="question"><div id="task"></div><details id="details"><summary id="hint"></summary><div id="solve"></div></details></div><footer id="foot"></footer></main>
+<main><a class="modeldoor" id="modelDoor"></a><nav id="nav"></nav><div id="compact"><button id="prev">←</button><select id="pick"></select><button id="next">→</button></div><div class="tag" id="tag"></div><h1 id="title"></h1><div id="loopMenu" role="group" hidden></div><p class="lead" id="lead"></p><div class="work"><div class="view"><div id="wLegend" hidden></div><div id="pic"></div><div id="loopDeck" hidden></div><div id="cap"></div></div><aside><div class="pair"><b id="act"></b><button id="reset"></button></div><div id="controls"></div><div id="meters" aria-live="polite"></div></aside></div><div class="question"><div id="task"></div><details id="details"><summary id="hint"></summary><div id="solve"></div></details></div><footer id="foot"></footer></main>
 <script>"use strict";
 const $=s=>document.getElementById(s),pi=Math.PI,tau=2*pi,{sin,cos,sqrt,abs,hypot}=Math,
  ink='#193f51',teal='#15847f',gold='#d57035',blue='#3b64ab',vio='#8054a0',soft='#aac4c7',pale='#e3f3ef';
-let en=location.hash.includes("en"),id=Math.max(0,Math.min(23,parseInt(location.hash.slice(1)) -1 ||0)),s={},draw='',click=null;
+let en=location.hash.split("-")[1]==="en",id=Math.max(0,Math.min(23,parseInt(location.hash.slice(1)) -1 ||0)),s={},draw='',click=null;
 const tr=(a,b)=>en?b:a, fmt=(x,n=2)=>Number(x.toFixed(n)).toString().replace('.',tr(',','.')).replace(/^-/, '−'),rng=n=>Array.from({length:n},(_,i)=>i),add=g=>draw+=g;
 function L(x,y,X,Y,c=ink,w=2,d=''){add(`<line x1="${x}" y1="${y}" x2="${X}" y2="${Y}" stroke="${c}" stroke-width="${w}" stroke-dasharray="${d}" stroke-linecap="round"/>`)}
 function A(x,y,X,Y,c=ink,w=2.6){L(x,y,X,Y,c,w);let a=Math.atan2(Y-y,X-x);for(let b of [-.42,.42])L(X,Y,X-10*cos(a+b),Y-10*sin(a+b),c,w)}
@@ -671,93 +721,300 @@ report(after,status+trace,
   ['След разрез по C остава само прякото слепване. И в двата случая получаваме цилиндър. В §11 кривата D е друга: разрезът по нея разделя бутилката на Клайн на две ленти на Мьобиус.',
    'Cutting along C leaves only the direct identification, giving a cylinder in both cases. The curve D in §11 is different: cutting the Klein bottle along D gives two Möbius bands.']);
 
-scene(['Примки','Loops'],'26–29',['Може ли примката да се свие?','Can the loop shrink?'],['Премествайте центъра на примката спрямо забранената червена точка. Сравнете плавната деформация със свиването.','Move the centre relative to the forbidden red point. Compare a smooth deformation with shrinking.'],{n:1,x:0,r:100,d:0,t:25},
-()=>range('n',tr('Обороти k','Turns k'),-3,3)+range('x',tr('Център c','Centre c'),-1.6,1.6,.05)+range('r',tr('Радиус (%)','Radius (%)'),0,100,5)+range('d',tr('Деформация (%)','Deformation (%)'),0,100,5)+
- range('t',tr('Изминало време s (%)','Elapsed time s (%)'),0,100)+
- '<div class="btns">'+[1,-1,2].map(n=>'<button data-set="x:0,r:5,n:'+n+',d:0,t:25">'+(n>0?'+':'')+fmt(n)+' · 5%</button>').join('')+'</div>'+
- '<div class="btns"><button data-set="x:0.5,r:100,n:2,d:0">+2</button><button data-set="x:0.5,r:100,n:-2,d:0">−2</button></div><div>'+tr('Сравнете при d = 1','Compare at d = 1')+'<div class="btns">'+[100,50,30].map(r=>'<button data-set="x:0.5,n:2,d:100,t:25,r:'+r+'">'+r+'%</button>').join('')+'</div></div>'+
- '<div>'+tr('Четвърт от времето: +2 при c = 0,5','Quarter time: +2 at c = 0.5')+'<div class="btns">'+[45,50,55].map(r=>'<button data-set="x:0.5,r:'+r+',n:2,d:0,t:25">'+r+'%</button>').join('')+'</div></div>',()=>{
- let {n,x,r,d,t=25}=s;r/=100;d/=100;
- const small=r>0&&r<=.25, move=!!(n&&r), time=t/100;
- const local=u=>{let a=tau*u*n;return [cos(a),sin(a)*(1+.58*d*cos(3*a))]};
- const red='#ad3d35';
- // Reserve a disjoint disk for each noncoincident marker and for the origin.
- function markers(G,ox,oy,compact=false,origin=true){
-   const [px,py]=G(time),[sx,sy]=G(0);
-   const dp=hypot(px-ox,py-oy),ds=hypot(sx-ox,sy-oy);
-   const limit=d=>d<1e-8?Infinity:.36*d;
-   const safe=Math.min(limit(dp),limit(ds),7);
-   C(sx,sy,Math.min(5,ds<1e-8?safe:limit(ds)),blue,blue,0);
-   if(move){
-     if(!compact){
-       // When a tangent arrow would hide the origin, place it farther along the curve.
-       let b=time;
-       if(dp<24){
-         for(let j=1;j<=16;j++){
-           const [u,v]=G(time+j/(32*abs(n)));
-           if(hypot(u-ox,v-oy)>24&&hypot(u-px,v-py)>22){b=time+j/(32*abs(n));break}
-         }
-       }
-       const [u,v]=G(b),[ax,ay]=G(b-.0001),[bx,by]=G(b+.0001),angle=Math.atan2(by-ay,bx-ax);
-       if(hypot(u-ox,v-oy)>24)A(u-13*cos(angle),v-13*sin(angle),u+15*cos(angle),v+15*sin(angle),gold,2.7);
-     }
-     const size=Math.min(compact?1.75:5.25,limit(dp));
-     C(px,py,.87*size,'white',gold,.26*size);
+// Experiment 2 · §282. Time s and the deformation parameters are independent.
+const winding=(()=>{
+ const sea='#08736b', sun='#c45719', red='#b63342', night='#173e53', sky='#3565ad';
+ const step=(n,x,r,d,t)=>({n,x,r,d,t});
+ const lessons=[
+  {slug:'crossing',init:step(2,.5,55,0,25),extra:502,
+   name:['През нулата','Crossing zero'],read:['Нишка и навиване','The thread model'],
+   lead:['Изберете последователно радиуси 55%, 50% и 45%. Представете си опъната нишка от червената точка O до молива. Кога нишката губи посоката си?',
+   'Try radii of 55%, 50% and 45% in turn. Imagine a taut thread from the red point O to the pencil. When does the thread lose its direction?'],
+   q:['Моливът прави два оборота при c = 0,5. Как се променя навиването около O, ако намалим радиуса от 55% на 45%?',
+   'The pencil makes two turns with c = 0.5. How does winding about O change as the radius drops from 55% to 45%?'],
+   a:['При 55% нишката прави два пълни оборота. При 50% моливът минава през O на ¼ и ¾ от времето. Тогава нишката няма посока и числото на навиване не е определено за цялата примка. При 45% нишката само се люлее и w = 0. Смяната от +2 на −2 обръща посоката на обхода, без да променя следата.',
+   'At 55% the thread makes two full turns. At 50% the pencil hits O one quarter and three quarters of the way through. The thread has no direction at these instants, so winding is undefined for the whole loop. At 45% the thread only swings back and forth and w = 0. Switching from +2 to −2 reverses the traversal without changing the trace.']},
+  {slug:'shrink',init:step(2,.5,100,100,25),extra:64,
+   name:['Свиване','Contraction'],read:['Защо w се запазва','Why w is invariant'],
+   lead:['Натиснете „Свий“ при радиус 100%. После опитайте от 30%. Сравнете деформираната примка с окръжността в пунктир. Можем ли да избегнем O, като първо променим формата?',
+   'Press “Shrink” at radius 100%, then try again from 30%. Compare the deformed loop with the dashed circle. Can changing the shape first help us avoid O?'],
+   q:['Защо при c = 0,5 можем да свием примката с радиус 30% до точка, а тази с радиус 100% и два оборота не можем?',
+   'With c = 0.5 and two turns, why can we contract the loop of radius 30% to a point but not the loop of radius 100%?'],
+   a:['При свиване от 30% всяка точка остава вдясно от O, защото x ≥ 0,5 − 0,3 = 0,2. При свиване от 100% срещаме O на 50%: деформацията променя само височината и запазва пресечните точки с хоризонталната ос. А друго свиване? Първоначалната примка има w = 2. При непрекъсната деформация, която избягва O, това цяло число не се променя. За постоянна примка извън O то е 0.',
+   'Starting at 30%, every point stays to the right of O since x ≥ 0.5 − 0.3 = 0.2. Starting at 100%, we hit O at 50%: the deformation changes only the height and preserves the horizontal intercepts. Could another contraction work? The initial winding is 2. This integer cannot change during a continuous deformation avoiding O. A constant loop away from O has winding 0.']},
+  {slug:'snapshots',init:step(1,0,5,0,25),extra:507,
+   name:['Снимки','Snapshots'],read:['Скрити обороти','Hidden turns'],
+   lead:['Пуснете четирите молива едновременно. Сравнете +1 и +5 при 25%, 50% и 75% от времето. Спрете между две снимки, например при 10%. Какво са пропуснали снимките?',
+   'Start the four pencils together. Compare +1 and +5 at 25%, 50% and 75% of the time. Pause between two snapshots, say at 10%. What did the snapshots miss?'],
+   q:['Как е възможно един и пет оборота да дават еднакви снимки през всяка четвърт от времето?',
+   'How can one turn and five turns give identical snapshots at every quarter of the total time?'],
+   a:['Докато единият молив изминава четвърт оборот, другият прави един цял оборот и още четвърт. При s = j/4 разликата е точно j цели оборота. Дори с началната и крайната снимка не ги различаваме. При s = 10% първият е изминал една десета от оборота, а вторият вече е срещу началната точка.',
+   'While one pencil travels a quarter turn, the other makes a full turn plus a quarter. At s = j/4 the difference is exactly j full turns. Even including the first and last snapshots cannot distinguish them. At s = 10% one pencil has made a tenth of a turn while the other is already opposite its starting point.']},
+  {slug:'laps',init:step(2,.5,25,0,100),extra:265,
+   name:['Обиколки и навиване','Laps and winding'],read:['Примка и навиване','Loops and winding'],
+   lead:['При k = 2 сравнете трите контура. Пребройте обиколките на молива и пълните завъртания на нишката около O. После при радиус 50% оставете молива неподвижен.',
+   'With k = 2, compare the three curves. Count the laps made by the pencil and the full turns of the thread about O. Then keep the pencil still at radius 50%.'],
+   q:['При c = r = 0,5 началната точка е (1, 0). Защо при k = 0 имаме w = 0, а при k = 2 числото на навиване не е определено?',
+   'When c = r = 0.5 the start is (1, 0). Why is w = 0 for k = 0 but undefined for k = 2?'],
+   a:['При k = 0 образът на примката е само точката (1, 0). Нишката не се върти. При k = 2 моливът обхожда цялата окръжност и минава през O. Дори да го спрем на безопасно място, числото на навиване се отнася до целия път.',
+   'For k = 0 the image is just the point (1, 0). The thread does not rotate. For k = 2 the pencil traces the entire circle and hits O. Even if we pause at a safe point, winding refers to the whole path.']}
+ ];
+ const lesson=()=>lessons[s.mode], init=mode=>({mode,...lessons[mode].init});
+ const ref=()=>({sec:282,page:566+s.mode});
+ const sig=n=>(n>0?'+':'')+fmt(n);
+ const equal=(a,b)=>Object.keys(b).every(k=>Math.abs(a[k]-b[k])<1e-8);
+ function route(){
+  const m=lesson(),{n,x,r,d,t}=s;
+  return m.slug+(equal(s,m.init)?'':'-v'+[n+5,Math.round(20*x)+32,r,d,t].join('-'))
+ }
+ function decode(key){
+  const [slug,code,...extra]=key.split('-v'),mode=lessons.findIndex(m=>m.slug===slug);
+  if(mode<0||extra.length)return null;
+  if(code===undefined)return init(mode);
+  if(!/^\d{1,2}-\d{1,2}-\d{1,3}-\d{1,3}-\d{1,3}$/.test(code))return null;
+  const [n,x,r,d,t]=code.split('-').map(Number);
+  if(n>10||x>64||r>100||r%5||d>100||d%5||t>100)return null;
+  return {mode,...step(n-5,(x-32)/20,r,d,t)}
+ }
+ // The slider lattice makes the test for passing through O exact.
+ function measure(v){
+  const k=v.n,c=Math.round(v.x*100),r=v.r,d=v.d/100;
+  const moves=!!(k&&r),hits=moves?abs(c)===r:c+r===0;
+  const inside=moves&&abs(c)<r;
+  const a=tau*k*v.t/100,turn=abs(k)*v.t;
+  const xy=u=>[(c+r*cos(u))/100,r*sin(u)*(1+.58*d*cos(3*u))/100];
+  const [x,y]=xy(a),at=hypot(x,y)<1e-9;
+  // Inside: z and e^(ia) are never antipodal. Outside: x keeps its sign.
+  const swept=hits?null:!moves?0:inside?
+    (a+Math.atan2(y*cos(a)-x*sin(a),x*cos(a)+y*sin(a)))/tau:Math.atan(y/x)/tau;
+  return {x,y,a,xy,at,inside,hits,moves,swept,w:hits?null:inside?k:0,
+    laps:moves?Math.floor(turn/100):0,part:moves?(turn%100)/100:0}
+ }
+ function presets(){
+  switch(s.mode){
+   case 0:return [55,50,45].map(r=>step(2,.5,r,0,s.t));
+   case 1:return [100,50,30].map(r=>step(2,.5,r,100,s.t));
+   case 2:return [1,-1,2,5].map(k=>step(k,0,5,0,s.t));
+   case 3:return [25,50,75].map(r=>step(2,.5,r,0,s.t))
+  }
+ }
+ const pageLabel=p=>tr('с. ','p. ')+p;
+ const book=(p,title)=>'<a target="_blank" rel="noopener" href="Topology_in_Action_Expanded_'+(en?'EN':'BG')+'.pdf#page='+p+'">'+title+' · '+pageLabel(p)+'<svg viewBox="0 0 16 16" aria-hidden="true" style="display:inline-block;width:1em;height:1em;vertical-align:-.15em;margin-left:.23em"><path d="M3 13 13 3M5 3h8v8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>';
+ const group=(title,body)=>'<div class="wGroup"><b>'+title+'</b><div class="btns">'+body+'</div></div>';
+ const pick=(v,name)=>'<button data-wset="'+Object.entries(v).map(([k,a])=>k+':'+a).join(',')+'">'+name+'</button>';
+ function controls(){
+  const m=s.mode;
+  const doubles=group(tr('Посока на обхода','Direction'),[2,-2].map(n=>pick(step(n,.5,100,0,25),sig(n))).join(''));
+  const quarter=group(tr('Четвърт от времето · d = 0','Quarter time · d = 0'),[45,50,55].map(r=>pick(step(2,.5,r,0,25),r+'%')).join(''));
+  let panel=[
+    doubles+group(tr('Начало при c = −0,5 и k = −2','Start at c = −0.5 and k = −2'),[60,50,40].map(r=>pick(step(-2,-.5,r,0,0),r+'%')).join('')),
+    '<div class="btns"><button id="wShrink">'+tr('Свий','Shrink')+'</button>'+pick({d:0},tr('Окръжност','Circle'))+pick({d:100},tr('Деформирай','Deform'))+'</div>'+quarter,
+    group(tr('Между снимките · +1 и +5','Between snapshots · +1 and +5'),[10,35,60].map(t=>pick({t},t+'%')).join(''))+quarter,
+    group(tr('При c = r = 0,5','At c = r = 0.5'),[0,2].map(n=>pick(step(n,.5,50,0,25),'k = '+sig(n))).join(''))
+  ][m];
+  return panel+range('n',tr('Обороти k','Turns k'),-5,5)+range('x',tr('Център c','Centre c'),-1.6,1.6,.05)+range('r',tr('Радиус (%)','Radius (%)'),0,100,5)+range('d',tr('Деформация (%)','Deformation (%)'),0,100,5)
+ }
+ function mount(){
+  const active=id===1;
+  document.querySelector('.work').classList.toggle('winding',active);
+  $('loopMenu').hidden=$('loopDeck').hidden=$('wLegend').hidden=!active;
+  $('loopMenu').innerHTML=$('loopDeck').innerHTML='';
+  if(!active)return;
+  $('wLegend').innerHTML='<span style="--dot:'+red+'">O</span><span style="--dot:'+sky+'">'+tr('Начало','Start')+'</span><span style="--dot:'+sun+'">'+tr('Молив','Pencil')+'</span><b id="wValue"></b>';
+  $('loopMenu').setAttribute('aria-label',tr('Изберете пример','Choose an example'));
+  $('loopMenu').innerHTML=lessons.map((m,i)=>'<button data-mode="'+i+'" aria-pressed="'+(s.mode===i)+'"><span>'+bi(m.name)+'</span><small>'+pageLabel(566+i)+'</small></button>').join('');
+  const title=[tr('При k = +2 и c = 0,5','At k = +2 and c = 0.5'),tr('Сравнете при d = 1','Compare at d = 1'),tr('Една следа · r = 5%','One trace · r = 5%'),tr('Две обиколки · c = 0,5','Two laps · c = 0.5')][s.mode];
+  $('loopDeck').innerHTML='<div class="wTime"><button id="wPlay">'+tr('Пусни','Play')+'</button>'+
+   range('t',tr('Време s (%)','Time s (%)'),0,100)+'<div class="wStops">'+[0,25,50,75,100].map(t=>pick({t},t+'%')).join('')+'</div></div>'+
+   '<div class="wBar"><b>'+title+'</b><span>'+tr('Изберете рисунка','Select a diagram')+'</span></div><div class="wMini">'+
+   presets().map((v,i)=>'<button data-card="'+i+'"><span></span><b>'+(s.mode===2?'k = '+sig(v.n):'r = '+v.r+'%')+'</b></button>').join('')+'</div>';
+  $('cap').innerHTML='<div id="wNote"></div><div class="tkLinks">'+book(566+s.mode,bi(lesson().name))+book(lesson().extra,bi(lesson().read))+'</div>';
+  $('loopDeck').oninput=e=>input(e.target);
+ }
+ function figure(v,box,mini){
+  const z=measure(v),[bx,by,width,height]=box;
+  const r=v.r/100,c=v.x,d=v.d/100;
+  // Keep the frame still across the comparison cards and while contracting.
+  const fixed=!mini&&v.mode===1,base=Math.max(r,[.55,1,.05,.75][s.mode]);
+  const reach=base*(1+.48*(fixed?1:d)),left=Math.min(0,c-base),right=Math.max(0,c+base);
+  const unit=Math.min(width/(right-left),height/(2*reach));
+  const ox=bx+(width-(right+left)*unit)/2,oy=by+height/2;
+  const map=([x,y])=>[ox+x*unit,oy-y*unit];
+  const F=a=>map(z.xy(a)),[px,py]=F(z.a),[sx,sy]=F(0);
+  if(!mini&&z.moves)click=(x,y)=>{
+   if(x>393||y>289)return;
+   const k=abs(v.n),lap=Math.min(k-1,z.laps);
+   let best=Infinity,t=s.t;
+   for(let j=0;j<=100;j++){
+    if(j*k<100*lap||j*k>100*(lap+1))continue;
+    const [u,w]=F(tau*v.n*j/100),dist=hypot(u-x,w-y);
+    if(dist<best-1e-6||abs(dist-best)<1e-6&&abs(j-s.t)<abs(t-s.t)){best=dist;t=j}
    }
-   if(!origin)return;
-   if(dp<1e-8||ds<1e-8){
-     // The pen, or the starting point, coincides with zero.
-     if(dp<1e-8||safe>=5) C(ox,oy,6.6,red,'none',1.8);
-     else C(ox,oy,.85*safe,red,'none',.3*safe)
-   }else C(ox,oy,Math.min(safe,6),red,red,0);
- }
- axes(320,190,154);let F=u=>{let a=tau*u*n;return [320+93*(x+r*cos(a)),190-93*r*sin(a)*(1+.58*d*cos(3*a))]};
- let cross=n?abs(abs(x)-r)<1e-8:abs(x+r)<1e-8;
- const gap=93*(n?abs(abs(x)-r):abs(x+r)),thin=gap<12&&!cross;
- // One trace may be traversed several times. Count laps, not winding.
- const hundredths=move?abs(n)*t:0, loops=Math.floor(hundredths/100);
- const part=(hundredths%100)/100, atZero=hypot(F(time)[0]-320,F(time)[1]-190)<1e-8;
- function stroke(G,w){
-   if(!move)return;
-   P(samples(v=>G(v/abs(n)),240),soft,Math.max(1.4,w*.63));
-   if(part)P(samples(v=>G(v*part/abs(n)),Math.ceil(240*part)),teal,w);
- }
- stroke(F,thin?2:3.8);
- markers(F,320,190,small);
- if(small){
-   viewH=626;
-   L(24,386,616,386,soft,1);
-   const G=u=>{const [a,b]=local(u);return [165+71*a,506-71*b]};
-   axes(165,506,102);stroke(G,3.8);
-   markers(G,165-71*x/r,506,false,abs(x/r)<1.36);
-   T(449,460,tr('Около центъра на примката','About the loop centre'));
-   T(449,506,'s = '+t+'%   ·   k = '+fmt(n));
-   T(449,552,tr('Радиусът е една единица','Radius as unit length'));
- }else if(move&&abs(sin(tau*time*n))<1e-8&&hypot(F(time)[0]-320,F(time)[1]-190)<15){
-   // The slider grids make the abscissa on this diameter an exact multiple of 0.05.
-   const left=cos(tau*time*n)<0,row=left?x-r:x+r,dx=Math.round(20*row);
-   viewH=536;L(24,395,616,395,soft,1);
-   T(320,427,(left?'x = c − r = ':'x = c + r = ')+fmt(dx/20),ink);
-   L(44,467,596,467,ink,1.3);
-   for(let i=-3;i<=3;i++){
-     const px=320+80*i;
-     L(px,459,px,475,ink,1.3);T(px,507,fmt(i/20),i?ink:red)
+   pause();s.t=t;render();sync()
+  };
+  const pen=mini?3.5:7;
+  if(!mini){
+   const grid=[.01,.02,.05,.1,.2,.5,1].find(i=>unit*i>=30)||1;
+   for(let j=-15;j<=15;j++){
+    const dx=ox+j*grid*unit,dy=oy+j*grid*unit;
+    if(dx>=bx-10&&dx<=bx+width+10)L(dx,by-8,dx,by+height+8,'#e6efee',1);
+    if(dy>=by-8&&dy<=by+height+8)L(bx-10,dy,bx+width+10,dy,'#e6efee',1);
    }
-   C(320,467,11,red,'white',3);C(320+80*dx,467,6,gold,gold,0);
+   L(ox,by-8,ox,by+height+8,'#b3c9cc',1.8);
+   L(bx-10,oy,bx+width+10,oy,'#9cbcbf',1.8);
+   if(fixed&&d&&z.moves)C(ox+c*unit,oy,r*unit,'#8e9ca9','none',2,'6 6');
+  }else L(bx-5,oy,bx+width+5,oy,'#cee0df',1);
+  if(z.moves){
+   P(samples(u=>F(tau*u),mini?80:200),mini?'#79a8a6':'#8cb9b6',mini?2:3,'#ecf8f680',true);
+   const p=z.part||(z.laps?1:0);
+   if(p)P(samples(u=>F(Math.sign(v.n)*tau*p*u),Math.max(4,Math.ceil(p*(mini?65:180)))),sea,mini?2.8:5);
+   if(!mini&&unit*r>23){
+    // Put the tangent away from the pencil, the origin and the start.
+    for(const f of [.12,.68,.38,.84]){
+     const a=z.a+Math.sign(v.n)*tau*f,[u,w]=F(a);
+     if(Math.min(hypot(u-px,w-py),hypot(u-ox,w-oy),hypot(u-sx,w-sy))<24)continue;
+     const [j,k]=F(a+.001*Math.sign(v.n)),angle=Math.atan2(k-w,j-u);
+     A(u-11*cos(angle),w-11*sin(angle),u+11*cos(angle),w+11*sin(angle),sea,3);break
+    }
+   }
+  }
+  const safe=(dist,size)=>dist<1e-7?size:Math.min(size,dist*.4);
+  const a=hypot(px-ox,py-oy),b=hypot(sx-ox,sy-oy);
+  const edge=(x,y,n,color)=>C(x,y,n,'white',color,Math.min(n*.24,1.5));
+  if(!z.at)L(ox,oy,px,py,night,mini?1.5:2.6);
+  if(!mini&&z.moves&&c!==0&&abs(c)*unit>14&&hypot(px-ox-c*unit,py-oy)>17){
+   const X=ox+c*unit;L(X,oy-5,X,oy+5,night,1.8);L(X-5,oy,X+5,oy,night,1.8);
+  }
+  if(b<1e-7||a<1e-7){
+    const R=safe(Math.max(a,b),pen*1.72);
+    C(ox,oy,R,red,'none',mini?1.8:3)
+  }else edge(ox,oy,safe(Math.min(a,b),pen),red);
+  if(hypot(px-sx,py-sy)<1e-7){
+   C(sx,sy,safe(b,pen*1.14),sky,'white',mini?1.5:2.5);
+   edge(px,py,safe(a,pen*.8),sun)
+  }else{
+   edge(sx,sy,safe(b,pen),sky);
+   edge(px,py,safe(a,pen*1.08),sun)
+  }
+  return z
  }
- T(320,28,'0','#ad3d35');T(320,372,'c = '+fmt(x)+'    •    r = '+fmt(r),ink);
- const pathStatus=cross?tr('За тази примка w не е определено: тя минава през нулата.','Winding is undefined for the whole loop: it passes through zero.'):
- tr('Положителната посока е обратно на часовниковата стрелка.','Counterclockwise winding is positive.');
- const now=tr('Сега: ','Now: ')+(atZero?'γ(s) = 0':'γ(s) ≠ 0');
- const laps=tr('Завършени обиколки на контура: ','Completed laps of the curve: ')+loops;
- report(cross?tr('Забранено пресичане','Forbidden crossing'):'w = '+(abs(x)<r?n:0),
-   [pathStatus,now,laps].join('<br>'),
-   tr('Синьо: начало. Оранжево: движение. Бледият контур е цялата следа. Плътната зелена дъга показва изминатото от текущата обиколка. След всяка обиколка дъгата започва отначало. При k = 2 сравнете 25%, 50% и 100% от времето. После преместете центъра извън кръга с радиус r около нулата: обиколките се запазват, но w = 0.',
-      'Blue: start. Orange: motion. The pale outline is the full trace; the solid green arc shows progress on this lap. The arc resets after each lap. With k = 2 compare 25%, 50% and 100% of the time. Then move the centre farther than r from zero: the lap count is unchanged but w = 0.'))
-},['Задайте k = 2 и c = 0,5. Свивайте примката. Кога навиването престава да е определено? Има ли значение къде е моливът?',
-   'Set k = 2 and c = 0.5. Shrink the loop. When does its winding become undefined? Does the pen position matter?'],
-  ['При r = 50% и k = 2 имаме γ(0) = (1, 0), но γ(1/4) = 0. При всяко положение на молива w е неопределено за тази примка. При r = 45% получаваме w = 0. Свиването преминава през нулата и затова не е хомотопия в пробитата равнина. Върнете r = 50%, но задайте k = 0: сега примката е постоянна в (1, 0) и w = 0.',
-   'At r = 50% with k = 2, γ(0) = (1, 0) but γ(1/4) = 0. Winding is undefined for this loop at every pen setting. At r = 45% we get w = 0. Passing through zero rules out a homotopy in the punctured plane. Return to r = 50% but set k = 0: now the loop is constant at (1, 0) and w = 0.']);
+ function dial(z){
+  const X=511,Y=146,R=76;
+  add('<rect x="402" y="12" width="222" height="307" rx="18" fill="#f1f7f6"/>');
+  T(X,47,tr('Нишка от O','Thread from O'),night);
+  C(X,Y,R,'#c6ddda','white',2);
+  for(let i=0;i<24;i++){
+   const a=tau*i/24,g=i%6===0;
+   L(X+(R-(g?9:4))*cos(a),Y-(R-(g?9:4))*sin(a),X+R*cos(a),Y-R*sin(a),g?night:'#9dbfbd',g?2.3:1.3);
+  }
+  if(!z.at){
+   const u=Math.atan2(z.y,z.x),x=X+(R-15)*cos(u),y=Y-(R-15)*sin(u);
+   A(X,Y,x,y,night,4);C(x,y,5,sun,sun,1)
+  }else{
+   L(X-16,Y-16,X+16,Y+16,red,4);L(X-16,Y+16,X+16,Y-16,red,4)
+  }
+  C(X,Y,6,'white',red,1.5);
+  T(X,258,z.hits?(z.at?tr('Няма посока','No direction'):tr('Посока сега','Direction now')):tr('Обороти дотук','Turns so far'),z.hits?red:night);
+  T(X,299,z.hits?tr('Път през O','Path hits O'):'Δθ / 2π = '+fmt(z.swept,3),z.hits?red:sea)
+ }
+ function minis(){
+  const main=draw;
+  presets().forEach((v,i)=>{
+   const card=$('loopDeck').querySelector('[data-card="'+i+'"]');
+   draw='';figure(v,[12,7,106,65],true);
+   card.firstElementChild.innerHTML='<svg viewBox="0 0 130 79" aria-hidden="true">'+draw+'</svg>';
+   card.setAttribute('aria-pressed',equal(s,v))
+  });
+  draw=main
+ }
+ const unpack=b=>Object.fromEntries(b.dataset.wset.split(',').map(p=>{const [key,x]=p.split(':');return [key,+x]}));
+ function paint(){
+  viewH=337;
+  const z=figure(s,[27,26,345,244],false);dial(z);
+  T(199,310,'γ(s) = ('+fmt(z.x,3)+'; '+fmt(z.y,3)+')',z.at?red:night);
+  minis();
+  const color=z.hits?red:sea;
+  const fixed=!z.moves;
+  const reason=z.hits?(z.at?tr('Моливът е в O.','The pencil is at O.'):tr('Моливът сега е извън O, но пътят минава през O.','The pencil is away from O now, but the path passes through O.')):
+   fixed?tr('Моливът стои на място извън O.','The pencil stays still away from O.'):
+   z.inside?tr('O е вътре в контура.','O lies inside the curve.'):tr('O остава извън контура.','O lies outside the curve.');
+  const label=z.hits?tr('w не е определено','w is undefined'):'w = '+sig(z.w);
+  $('wValue').textContent=label;$('wValue').style.color=color;
+  const laps=tr('Завършени обиколки: ','Completed laps: ')+z.laps+' / '+(z.moves?abs(s.n):0);
+  const meter='<strong style="color:'+color+'">'+label+'</strong>'+laps+'<br>'+reason;
+  if($('meters').innerHTML!==meter)$('meters').innerHTML=meter;
+  const note=[
+   tr('Докоснете контура, за да преместите молива. Зелената дъга показва изминатия път в текущата обиколка. Тук положителната посока е обратна на часовниковата стрелка.','Tap the curve to move the pencil. The green arc traces the current lap. Here counterclockwise turns are positive.'),
+   z.hits?tr('Стоп: примката среща O. Изберете 30% за втория опит.','Stop: the loop meets O. Choose 30% for the second attempt.'):
+   s.r===0?tr('Примката вече е една точка. Нишката е неподвижна.','The loop is now a single point. The thread is still.'):
+   tr('„Пусни“ движи молива. „Свий“ намалява радиуса и спира, ако примката срещне O. Процентите за радиуса и за времето са независими.','“Play” moves the pencil. “Shrink” reduces the radius and stops if the loop hits O. Radius and time are independent percentages.'),
+   s.t%25===0?tr('На четвъртините моливите +1 и +5 съвпадат. Преместете времето с една стъпка.','At quarter times the +1 and +5 pencils coincide. Move time by one step.'):
+   tr('Между снимките +1 и +5 се различават. Долните рисунки показват едни и същи моменти при различни скорости.','Between snapshots +1 and +5 differ. The diagrams show the same instants at different speeds.'),
+   tr('Завършените обиколки зависят от момента на наблюдение. Навиването w се отнася до целия път. При k = 0 чертаем само една точка.','The lap counter depends on when you look. Winding w describes the whole path. For k = 0 the trace is a single point.')
+  ][s.mode];
+  $('wNote').textContent=note;
+  for(const el of document.querySelectorAll('.winding [data-wset]'))el.setAttribute('aria-pressed',equal(s,unpack(el)));
+  for(const el of document.querySelectorAll('.winding input[data-key]'))if(+el.value!==s[el.dataset.key])el.value=s[el.dataset.key];
+  if($('wShrink'))$('wShrink').disabled=s.r===0||z.hits;
+ }
+ let frame=0,running='',pending=0;
+ function pause(){
+  cancelAnimationFrame(frame);frame=0;running='';
+  if($('wPlay'))$('wPlay').textContent=tr('Пусни','Play');
+  if($('wShrink'))$('wShrink').textContent=tr('Свий','Shrink');
+  $('meters').setAttribute('aria-live','polite')
+ }
+ function sync(){
+  clearTimeout(pending);
+  if(id!==1)return;
+  studyLinks();
+  if(!embedded)try{history.replaceState(null,'','#2-'+(en?'en':'bg')+'-'+route())}catch{}
+ }
+ function animate(kind){
+  const was=running;pause();
+  if(kind===was){sync();return}
+  running=kind;
+  const shrink=kind==='r';
+  if(!shrink&&s.t===100)s.t=0;
+  $(shrink?'wShrink':'wPlay').textContent=tr('Пауза','Pause');
+  $('meters').setAttribute('aria-live','off');
+  const start=performance.now(),from=s[kind],duration=Math.max(4400,1850*abs(s.n));
+  function tick(now){
+   if(id!==1||running!==kind)return;
+   const elapsed=Math.max(0,now-start);
+   // Never skip the forbidden radius, even if a background tab stalls.
+   const value=shrink?Math.max(0,s.r-5,from-5*Math.floor(elapsed/210)):Math.min(100,from+Math.floor(elapsed*100/duration));
+   const done=shrink?(value===0||measure({...s,r:value}).hits):value===100;
+   if(done)pause();
+   if(value!==s[kind]||done||now-start<20){s[kind]=value;render()}
+   if(done)sync();else frame=requestAnimationFrame(tick)
+  }
+  render();frame=requestAnimationFrame(tick)
+ }
+ function input(el){
+  pause();s[el.dataset.key]=+el.value;render();
+  clearTimeout(pending);pending=setTimeout(sync,80)
+ }
+ function chooseButton(b){
+  if(b.id==='wPlay'||b.id==='wShrink'){animate(b.id==='wPlay'?'t':'r');return}
+  pause();
+  if(b.dataset.mode!==undefined){
+   s=init(+b.dataset.mode);show(false);
+   $('loopMenu').querySelector('[aria-pressed=true]').focus({preventScroll:true});return
+  }
+  if(b.dataset.card!==undefined)Object.assign(s,presets()[+b.dataset.card]);
+  if(b.dataset.wset)Object.assign(s,unpack(b));
+  render();sync()
+ }
+ for(const el of [$('loopMenu'),$('loopDeck')]){
+  el.onclick=e=>{const b=e.target.closest('button');if(b)chooseButton(b)}
+ }
+ document.addEventListener('visibilitychange',()=>{if(document.hidden&&running){pause();sync()}});
+ window.addEventListener('pagehide',pause);
+ return {init,lesson,route,decode,ref,controls,paint,mount,chooseButton,pause,input,sync}
+})();
+scene(['Примки','Loops'],'26–29',['Може ли примката да се свие?','Can the loop shrink?'],
+ ()=>winding.lesson().lead,winding.init(0),winding.controls,winding.paint,()=>winding.lesson().q,()=>winding.lesson().a);
 // T039: both panes use the same fitted unit in common-scale mode.
 scene(['Ядро и образ','Kernel and image'],'14–22',['Къде отива равнината?','Where does the plane go?'],['Вляво е единичният квадрат с два базисни вектора. Вдясно е образът му. Вижте кога целият квадрат се сплесква.','The unit square and two basis vectors are on the left. Their images are on the right. Watch the entire square flatten.'],{a:1,b:1,c:0,d:0,common:0},
 ()=>['a','b','c','d'].map((k,i)=>range(k,['a₁₁','a₁₂','a₂₁','a₂₂'][i],-2,2,.25)).join('')+`<div class="btns"><button data-p="1,0,0,1">I</button><button data-p="2,0,0,2">2I</button><button data-p="0,0,0,0">0</button><button data-p="1,2,0.5,1">${tr('Ранг 1','Rank 1')}</button></div>`+
@@ -2210,7 +2467,7 @@ function render(){
  $('pic').classList.toggle('tkArt',cutLab.active());
  $('pic').classList.toggle('tap',!!click);
  $('pic').innerHTML='<svg viewBox="0 0 640 '+viewH+'" role="img" aria-label="'+bi(z.heading)+'">'+draw+'</svg>';
- if(id===0||id===6||id>=14)$('pic').firstElementChild.setAttribute('aria-describedby',id===0?'meters cap':'meters');
+ if(id<=1||id===6||id>=14)$('pic').firstElementChild.setAttribute('aria-describedby',id<=1?'meters cap':'meters');
  for(let e of document.querySelectorAll('output')){
    const k=e.id.slice(3),exact=id===5&&k==='a'&&s.a===Math.SQRT2;
    e.textContent=exact?'√2':(id===5&&k==='a'&&s.a===17/12?'17/12':fmt(s[k]));
@@ -2233,15 +2490,17 @@ const glossarySections=[3,27,22,206,100,249,51,175,27,139,173,192,1,35,302,303,3
 const embedded=new URLSearchParams(location.search||'').get('embed')==='1';
 document.documentElement.classList?.toggle('labEmbed',embedded);
 let lastMessage='';
+function variantRoute(){return id===1?winding.route():cutLab.route()}
+function selectedRef(){return id===1?winding.ref():cutLab.ref()}
 function studyLinks(pages){
-  const n=id+1, locale=en?'en':'bg', third=thirdCut(), selected=cutLab.ref(), num=selected?selected.page:parseInt(pages[id],10);
+  const n=id+1, locale=en?'en':'bg', third=thirdCut(), selected=selectedRef(), num=selected?selected.page:parseInt(pages[id],10);
   const door=$('modelDoor'),section=cutLab.active()?(s.obj===1?10:11):[3,27,20,79,79,248,50,10,245,27,7,50,2,35,12,8,35,27,48,50,4,12,79,8][id];
   door.href='index.html#'+locale+'/visual/'+section;
   door.innerHTML=tr('<b>16 нагледни модела →</b><span>Разрязвайте, слепвайте и проследявайте точки върху повърхности.</span>','<b>16 interactive models →</b><span>Cut, glue and trace points on surfaces.</span>');
   $('mapLabel').textContent=tr('Към картата','Study map');
-  $('bookLabel').textContent=tr('Учебник','Textbook')+(id===0?tr(' · с. ',' · p. ')+num:'');
+  $('bookLabel').textContent=tr('Учебник','Textbook')+(id<=1?tr(' · с. ',' · p. ')+num:'');
   $('glossaryLabel').textContent=tr('Речник','Dictionary');
-  $('toMap').href='index.html#'+locale+'/experiment/'+n+(cutLab.route()?'/'+cutLab.route():'');
+  $('toMap').href='index.html#'+locale+'/experiment/'+n+(variantRoute()?'/'+variantRoute():'');
   $('readBook').href='Topology_in_Action_Expanded_'+locale.toUpperCase()+'.pdf#page='+num;
   $('openGlossary').href='dictionary.html#'+glossarySections[id]+'-'+locale;
   $('readBook').title=tr('Учебник · с. ','Textbook · p. ')+num+' ↗';
@@ -2251,7 +2510,7 @@ function studyLinks(pages){
   $('links').setAttribute('aria-label',tr('Учебни материали','Study resources'));
   $('nav').setAttribute('aria-label',tr('Опити','Experiments'));
   $('lang').setAttribute('lang',en?'bg':'en');
-  const variant=cutLab.route(),key=n+'-'+locale+(variant?'-'+variant:'');
+  const variant=variantRoute(),key=n+'-'+locale+(variant?'-'+variant:'');
   if(!embedded||!window.parent||window.parent===window||key===lastMessage)return;
   // HTTP(S): only notify a parent at our own origin. Local copies have opaque
   // origins, so only a direct top-level parent receives the public route.
@@ -2259,14 +2518,14 @@ function studyLinks(pages){
      (location.protocol==='file:'&&window.parent===window.top?'*':null);
   if(!target||target==='null')return;
   lastMessage=key;
-  const task=cutLab.active()?{question:bi(scenes[0].q),solution:bi(scenes[0].a)}:{};
+  const task=(id===1||cutLab.active())?{question:bi(scenes[id].q),solution:bi(scenes[id].a)}:{};
   window.parent.postMessage({type:'topology-lab',id:n,lang:locale,third,variant,...task},target);
 }
 function show(reset=true){
- cutLab.pause();
+ cutLab.pause();winding.pause();
  document.documentElement.lang=en?'en':'bg';let z=scenes[id];if(reset)s={...z.init};
  const pages=["563–565", "566–569", "570–572", "573–577", "578–582", "583–587", "588–589", "590–591", "244–245", "301", "375", "409", "11", "85", "619–621", "622–623", "625", "626–628", "629–631", "632–634", "635–637", "638–640", "641–643", "644–646"];
- const selected=cutLab.ref();
+ const selected=selectedRef();
  const refs=selected?'§'+selected.sec+'  ·  '+tr('с. ','p. ')+selected.page:(id<8?'§'+(281+id)+'   ·   §§'+z.refs:'§'+z.refs)+(pages[id]?'  ·  '+tr('с. ',pages[id].includes('–')?'pp. ':'p. ')+pages[id]:'');
  for(let [k,v] of Object.entries({brand:tr('Топологията в действие','Topology in Action'),author:tr('Лъчезар Томов  ·  Лаборатория X','Latchezar Tomov  ·  Laboratory X'),lang:en?'Български':'English',tag:tr('Опит ','Experiment ')+(id+1)+'   /   '+refs,title:bi(z.heading),act:tr('Променете','Explore'),reset:tr('Отначало','Reset'),hint:tr('Покажи обяснението','Show the explanation'),foot:tr('Всички опити работят без интернет. Числата и схемите се получават от зададените параметри.','The experiments work offline. All values and diagrams are generated from the settings.')}))$(k).textContent=v;
  studyLinks(pages);
@@ -2276,8 +2535,8 @@ function show(reset=true){
  $('pick').setAttribute('aria-label',tr('Изберете опит','Choose an experiment'));
  $('next').setAttribute('aria-label',tr('Следващ опит','Next experiment'));
  $('prev').setAttribute('aria-label',tr('Предишен опит','Previous experiment'));
- $('details').open=false;refresh();
- try{history.replaceState(null,'','#'+(id+1)+(en?'-en':'-bg')+(!embedded&&cutLab.route()?'-'+cutLab.route():''))}catch{}
+ $('details').open=false;winding.mount();refresh();
+ try{history.replaceState(null,'','#'+(id+1)+(en?'-en':'-bg')+(!embedded&&variantRoute()?'-'+variantRoute():''))}catch{}
 }
 $('nav').onclick=e=>{let b=e.target.closest('button');if(b){id=+b.dataset.id;show();$('nav').querySelector('.sel').focus({preventScroll:true})}};
 $('pick').onchange=e=>{id=+e.target.value;show()};
@@ -2293,6 +2552,7 @@ $('controls').onkeydown=e=>{
  e.target.step='.01';e.target.value=s.a;render()
 };
 $('controls').oninput=e=>{
+ if(id===1){winding.input(e.target);return}
  if(e.target.id==='letters'){
   const raw=e.target.value;s.word=raw.replace(/[^abAB]/g,'').slice(0,12);s.warn=+(s.word!==raw);s.past='';
   if(s.warn)e.target.value=s.word;render();return
@@ -2308,6 +2568,7 @@ $('controls').oninput=e=>{
 $('controls').onclick=e=>{
  let b=e.target.closest('button');if(!b)return;
  if(b.disabled)return;
+ if(id===1){winding.chooseButton(b);return}
  let {k,v,p,bit,set,op}=b.dataset;
  if(k==='chain'&&!hasChain(+v))return;
  const ix=Array.from($('controls').querySelectorAll('button')).indexOf(b);
@@ -2343,16 +2604,28 @@ window.addEventListener('hashchange',()=>{
  const m=location.hash.match(/^#(\d{1,2})(?:-(en|bg))?(?:-([a-z0-9-]+))?$/);
  if(!m||+m[1]<1||+m[1]>scenes.length)return;
  const changed=+m[1]-1!==id, nextLang=m[2]?m[2]==='en':en;
- const key=m[3]||'',choice=key?cutLab.decode(key):{};
+ const key=m[3]||'';
+ if(+m[1]===2){
+  const cfg=winding.decode(key||'crossing');
+  if(!cfg)return;
+  const replace=changed||(!embedded||key)&&winding.route()!==(key||'crossing');
+  if(!replace&&nextLang===en)return;
+  id=1;en=nextLang;if(replace)s=cfg;show(false);return
+ }
+ const choice=key?cutLab.decode(key):{};
  if(key&&(+m[1]!==1||!choice))return;
  const modeChange=+m[1]===1&&(!embedded||key)&&key!==cutLab.route();
  if(!changed&&nextLang===en&&!modeChange)return;
  id=+m[1]-1;en=nextLang;
  if(modeChange){s={...scenes[0].init,...choice};show(false)}else show(changed);
 });
-$('lang').onclick=()=>{en=!en;show(false)};$('reset').onclick=()=>show();
+$('lang').onclick=()=>{en=!en;show(false)};$('reset').onclick=()=>{
+ if(id===1){s=winding.init(s.mode);show(false)}else show()
+};
 const initialCut=id===0&&cutLab.decode(location.hash.replace(/^#1-(en|bg)-/,''));
-if(initialCut){s={...scenes[0].init,...initialCut};show(false)}
+const initialLoop=id===1&&winding.decode(location.hash.replace(/^#2-(en|bg)-/,''));
+if(initialLoop){s=initialLoop;show(false)}
+else if(initialCut){s={...scenes[0].init,...initialCut};show(false)}
 else show();
 
 if (embedded && window.parent!==window && window.ResizeObserver) {
