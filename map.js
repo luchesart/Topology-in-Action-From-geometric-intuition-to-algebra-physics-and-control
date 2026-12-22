@@ -1063,8 +1063,19 @@ function side(){
  }).join('')}</div>
  <div class="overall"><span>${t('Завършени стъпки','Steps complete')}</span><b>${done.size} / ${all}</b><progress value="${done.size}" max="${all}"></progress></div></aside>`
 }
+// Allow only known routes. PDF names, sections and page numbers are local.
+function cutTarget(key){
+ if(key==='')return [281,563];
+ if(key==='third')return [9,35];
+ if(/^(torus|klein-c)-2$/.test(key)||/^(torus|disk)(-1)?$/.test(key))return [10,36];
+ if(/^klein-[cd](-1)?$/.test(key))return [11,37];
+ if(/^klein-blue(-1)?$/.test(key))return [281,565];
+ return null;
+}
 function player(n){
- return `<div class="labtop"><span>${icon('lab')}${t('Опит','Experiment')} ${num(n)} · ${loc(exp(n))}</span>${open('lab.html#'+n+'-'+lang,t('Отделен прозорец','Open lab')+icon('out',16))}</div><iframe title="${loc(exp(n))}" id="lab" src="lab.html?embed=1#${n}-${lang}"></iframe>`
+ const variant=location.hash.split('/')[view==='experiment'?3:4];
+ const suffix=n===1&&variant&&cutTarget(variant)?'-'+variant:'';
+ return `<div class="labtop"><span>${icon('lab')}${t('Опит','Experiment')} ${num(n)} · ${loc(exp(n))}</span>${open('lab.html#'+n+'-'+lang+suffix,t('Отделен прозорец','Open lab')+icon('out',16))}</div><iframe title="${loc(exp(n))}" id="lab" src="lab.html?embed=1#${n}-${lang}${suffix}"></iframe>`
 }
 function connect(){
  if(!root.isConnected)return;const f=$('#lab');if(!f)return;
@@ -1193,15 +1204,23 @@ function render(){
 document.addEventListener('keydown',e=>{if(e.key==='/'&&!dialog.open&&!e.ctrlKey&&!e.metaKey&&!e.altKey){e.preventDefault();search()}});
 // The embedded lab owns the cut selection. Limit page changes to
 // experiment 1 and the route step that embeds it.
-function cutReference(third){
+function cutReference(data){
+ const {third}=data,variant=data.variant??(third?'third':'');
+ if(typeof variant!=='string'||!cutTarget(variant))return;
  const step=view==='path'?PATHS[a-1].steps[b-1]:null;
  if((step?step.exp:view==='experiment'?a:null)!==1)return;
- const item=exp(1),chapter=third?9:item.sections[0],n=third?35:item.start;
+ const item=exp(1),[chapter,n]=cutTarget(variant);
+ const suffix=variant?'/'+variant:'';
+ const current=hash()+suffix;
+ if(location.hash!==current){try{history.replaceState(null,'',current)}catch{}}
+ for(const el of document.querySelectorAll('.switch a[lang]'))el.href=hash(view,a,b,el.lang)+suffix;
+ const other=root.querySelector('.return');
+ if(!step&&other)other.href=hash('path',1,2)+suffix;
  const link=root.querySelector('.booklink'),launch=root.querySelector('.labtop a');
  if(!link||!launch)return;
- launch.href='lab.html#1-'+lang+(third?'-third':'');
+ launch.href='lab.html#1-'+lang+(variant?'-'+variant:'');
  link.href=pdf(n);
- const label=t('Учебник','Textbook')+' · '+(step||third?page(n):pgSpan(item));
+ const label=t('Учебник','Textbook')+' · '+(step||variant?page(n):pgSpan(item));
  link.innerHTML=icon('book')+(step?'<span>'+label+'</span>':label)+icon('out',step?17:16);
  if(!step){
   root.querySelector('.pathhead .kicker').innerHTML=t('Опит','Experiment')+' 01<i></i>§'+num(chapter);
@@ -1210,6 +1229,11 @@ function cutReference(third){
  const ref=root.querySelector('.ref .xref');
  ref.href=hash('section',chapter);
  ref.textContent='§'+num(chapter)+' · '+sec(chapter)[lang];
+ if(variant&&!third&&typeof data.question==='string'&&typeof data.solution==='string'){
+  root.querySelector('.prompt h2').textContent=data.question;
+  root.querySelector('#answer p').textContent=data.solution;
+  return
+ }
  root.querySelector('.prompt h2').textContent=third?t(
   'Разрежете лентата на ⅓ от ширината. Къде стигате след 30 cm и след 60 cm? Защо двете крайни ивици образуват една лента?',
   'Cut at ⅓ of the width. Where are you after 30 cm and after 60 cm? Why do the two outer strips form one band?'):step[lang];
@@ -1223,7 +1247,7 @@ window.addEventListener('message',e=>{
  // A local file can report an opaque origin. Web embeds must be same-origin.
  if(e.origin!==location.origin&&!(location.protocol==='file:'&&e.origin==='null'))return;
  if(e.data?.type==='topology-lab'&&e.data.id===1&&e.data.lang===lang&&typeof e.data.third==='boolean'){
-  cutReference(e.data.third);return
+  cutReference(e.data);return
  }
  if(e.data?.type!=='topology-height')return;
  const size=e.data.height;if(Number.isInteger(size)&&size>200&&size<8000)frame.style.height=size+'px';

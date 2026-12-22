@@ -47,6 +47,17 @@ nav{margin-top:0;padding-top:15px;border-top:1px solid var(--lab-line)}
 #pic{min-width:0;grid-template-columns:minmax(0,1fr)}
 #controls{grid-template-columns:minmax(0,1fr)}
 #controls .row{column-gap:8px}
+.tkChoice b{display:block;margin-bottom:6px;color:#24545b}
+.tkChoice .btns button,.tkWalk .btns button{padding:8px 9px;min-height:38px;line-height:1.28}
+.tkWalk .btns{margin-top:7px}
+#tkPlay{background:var(--lab-fog);border-color:#96bcb3;color:#0a605b;font-weight:650;min-width:72px}
+.tkLinks{display:flex;gap:7px 17px;flex-wrap:wrap;margin-top:10px;font-size:13px;font-weight:650}
+.tkLinks a{color:var(--lab-sea);text-underline-offset:3px}
+.tkLinks a:focus-visible{outline:2px solid #d48751;outline-offset:3px}
+#pic.tkArt svg text{font-size:18px;font-weight:550}
+#pic.tkArt svg{max-height:none}
+#pic.tkArt svg text[fill="#086962"]{font-size:17px}
+@media(max-width:520px){#pic.tkArt svg text{font-size:20px}#pic.tkArt svg text[fill="#086962"]{font-size:18px}}
 #cutPos{display:block;margin-bottom:6px}
 #seamTrace .btns{margin-top:7px}
 #controls button{max-width:100%}
@@ -220,9 +231,392 @@ function drawThirdCut(){
 }
 
 const thirdCut=()=>id===0 && s.obj===0 && s.third===1;
+// Experiment 1. The square is rotated by a quarter turn relative to §11.
+// The horizontal sides match directly; the vertical sides reverse only on K.
+const cutLab=(()=>{
+ const paper='#d5f0e9',sand='#ffe1b9',amber='#bb5518',sea='#086962',plum='#823998',pink='#b33355';
+ const modes={
+  torus:{obj:1,kind:0,page:36,sec:10},
+  disk:{obj:1,kind:1,page:36,sec:10},
+  'klein-c':{obj:2,kind:0,page:37,sec:11},
+  'klein-d':{obj:2,kind:1,page:37,sec:11},
+  'klein-blue':{obj:2,kind:2,page:565,sec:281}
+ };
+ const active=()=>id===0&&s.obj>0;
+ function mode(){
+  if(!active())return thirdCut()?'third':'';
+  return Object.keys(modes).find(k=>modes[k].obj===s.obj&&modes[k].kind===s.kind)
+ }
+ function route(){
+  const m=mode();
+  return m&&active()&&s.cut?m+'-'+s.cut:m
+ }
+ function decode(key){
+  if(key==='third')return {third:1};
+  const match=key.match(/^([a-z-]+?)(?:-([12]))?$/);
+  if(!match||!Object.hasOwn(modes,match[1]))return null;
+  const {obj,kind}=modes[match[1]],cut=+(match[2]||0);
+  return cut===2&&kind?null:{obj,kind,cut}
+ }
+ const ref=()=>active()?(s.cut===2?modes.torus:modes[mode()]):thirdCut()?{sec:9,page:35}:null;
+ const book=(n,label)=>'<a target="_blank" rel="noopener" href="Topology_in_Action_Expanded_'+(en?'EN':'BG')+'.pdf#page='+n+'">'+label+tr(' · с. ',' · p. ')+n+'<svg viewBox="0 0 16 16" aria-hidden="true" style="display:inline-block;width:1em;height:1em;vertical-align:-.15em;margin-left:.23em"><path d="M3 13 13 3M5 3h8v8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>';
+ function controls(){
+  const K=s.obj===2;
+  const group=(title,body)=>'<div class="tkChoice" role="group" aria-label="'+title+'"><b>'+title+'</b>'+body+'</div>';
+  const names=K?[tr('Шев C','Seam C'),tr('Крива D','Curve D'),tr('Син шев','Blue seam')]:[tr('Меридиан','Meridian'),tr('Малка окръжност','Small circle')];
+  const steps=[tr('Преди','Before'),tr('Разрежи','Cut')];
+  if(!s.kind)steps.push(tr('Втори разрез','Second cut'));
+  return group(tr('Къде да режем?','Where to cut?'),choose('kind',names))+
+   group(tr('Етап','Stage'),choose('cut',steps))+
+   '<div class="tkWalk">'+range('walk',s.cut?tr('По границата (%)','Trace the boundary (%)'):tr('По линията на разреза (%)','Trace the cut line (%)'),0,100)+
+   '<div class="btns"><button type="button" id="tkPlay">'+tr('Пусни','Play')+'</button>'+
+   [0,50,100].map(v=>btn('walk',v+'%',v)).join('')+'</div></div>'
+ }
+ function lesson(){
+  if(s.cut===2)return [
+   ['Първият разрез даде цилиндър. Сега отворете и синия шев от единия му ръб до другия. Проследете целия контур.',
+    'The first cut gave a cylinder. Now open the blue seam from one rim to the other. Trace the entire outline.'],
+   ['Защо след втория разрез четирите страни образуват само една гранична окръжност?',
+    'Why do the four sides form just one boundary circle after the second cut?'],
+   ['Новият разрез свързва двата ръба на цилиндъра. Тръгнете от единия ъгъл и завийте при всеки следващ. Обикаляте четирите страни, преди да се върнете в началото. Правоъгълникът е хомеоморфен на диск.',
+    'The new cut joins the two rims of the cylinder. Start at a corner and turn at each successive corner. You follow all four sides before returning to the start. The rectangle is homeomorphic to a disk.']];
+  switch(mode()){
+   case 'torus':return [
+    ['Меридианът обикаля тръбата на тора напряко. Проследете го, разрежете по него и вижте кои страни на квадрата остават слепени.',
+     'A meridian goes around the cross-section of the tube. Trace it, cut along it and see which sides of the square remain joined.'],
+    ['Може ли да стигнете от единия бряг на разреза до другия, без да пресичате разреза?',
+     'Can you get from one bank of the cut to the other without crossing the cut?'],
+    ['Да. В квадрата тръгнете от левия ръб направо към десния. Сините страни са още слепени. Получавате един цилиндър с два ръба. За сравнение разрежете цял тор по малка окръжност.',
+     'Yes. Walk straight across the square from the left edge to the right. The blue edges are still joined. This gives one cylinder with two rims. For comparison, cut an intact torus along a small circle.']];
+   case 'disk':return [
+    ['Започнете от цял тор. Сега ножицата огражда малък диск, без да обикаля тръбата. Сравнете с разреза по меридиан.',
+     'Start with an intact torus. This time the scissors go around a small disk, not around the tube. Compare this cut with the meridian.'],
+    ['И тук се получават две гранични окръжности. Как да разберете дали са на едно и също парче?',
+     'There are two boundary circles here too. How can you tell whether they are on the same piece?'],
+    ['Разрезът отделя целия диск. Единият ръб принадлежи на диска, а другият остава на тора, от който е изрязана вътрешността на диска. Между тях вече няма път по повърхността.',
+     'The cut separates the entire disk. One rim belongs to the disk, the other to the torus with the interior of that disk removed. No path along the surface now connects the two rims.']];
+   case 'klein-c':return [
+    ['Шевът C е вертикален в опита и хоризонтален на с. 37. Проследете една точка върху него. Защо двете ѝ изображения се движат в противоположни посоки?',
+     'Seam C is vertical in the experiment and horizontal on p. 37. Trace a point on it. Why do its two images move in opposite directions?'],
+    ['Какво остава от бутилката на Клайн, когато отворите шева с обръщане?',
+     'What remains of the Klein bottle when you open the reversing seam?'],
+    ['Отваряме C и оставяме слепени само сините страни. Техните стрелки сочат в една посока. Получава се цилиндър, както при разреза на тора по меридиан.',
+     'Opening C leaves only the blue sides joined. Their arrows point the same way. The result is a cylinder, just as when we cut a torus along a meridian.']];
+   case 'klein-d':return [
+    ['Започнете от цялата бутилка на Клайн. Проследете D от P до Q. При шева продължете от другото Q. Кога ще се върнете в P?',
+     'Start with the intact Klein bottle. Follow D from P to Q. At the seam, continue from the other Q. When will you return to P?'],
+    ['Защо един разрез по D дава две ленти на Мьобиус, въпреки че на чертежа виждате три ивици?',
+     'Why does one cut along D give two Möbius bands when the diagram shows three strips?'],
+    ['Шевът с обръщане затваря средната ивица A със завъртане на половин оборот. Двете крайни ивици B вече са съединени по сините страни. Техните краища също се слепват с обръщане. Всяка лента има един ръб.',
+     'The reversing seam closes the middle strip A with a half-twist. The two outer strips B are already joined along the blue sides. Their ends also meet with a reversal. Each band has one boundary circle.']];
+   default:return [
+    ['Започнете от цялата бутилка на Клайн и отворете само синия шев. Оранжевите стрелки показват кое слепване се запазва.',
+     'Start with the intact Klein bottle and open only the blue seam. The orange arrows show which gluing remains.'],
+    ['Защо разрезът по синия шев дава една лента на Мьобиус, а разрезът по D — две?',
+     'Why does cutting along the blue seam give one Möbius band, while cutting along D gives two?'],
+    ['Двете сини страни представят един шев. Когато ги освободим, целият правоъгълник остава свързан чрез слепването с обръщане. Двата сини отрязъка вече са части от един ръб. Кривата D минава през вътрешността и отделя средната ивица от крайните.',
+     'The two blue sides represent one seam. Once released, the whole rectangle stays connected by the reversing gluing. Both blue segments now belong to a single boundary circle. Curve D runs through the interior and separates the middle strip from the outer strips.']];
+  }
+ }
+ // All moving points are parametrized by the same progress variable.
+ // A trace may consist of several arcs, separated only on the paper model.
+ const pt=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];
+ const path=(f,u=1,n=90)=>rng(n+1).map(i=>f(i*u/n));
+ const line=(a,b,c=ink,w=3,d='')=>L(...a,...b,c,w,d);
+ function edge(a,b,color,glued=false){
+  line(a,b,color,3.8);
+  if(glued){
+   const u=pt(a,b,.42),v=pt(a,b,.58);
+   A(...u,...v,color,4);
+  }
+ }
+ const rect=(x,y,w,h,fill)=>add('<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+fill+'"/>');
+ let tracks=[];
+ const track=(f,start=0,end=1,color=plum)=>tracks.push({f,start,end,color});
+ const run=(a,b,...rest)=>track(t=>pt(a,b,t),...rest);
+ function trace(){
+  const p=s.walk/100,markers=[];
+  for(const {f,start,end,color} of tracks){
+   const u=Math.min(1,Math.max(0,(p-start)/(end-start)));
+   if(u>0){
+    const pts=path(f,u,Math.max(2,Math.ceil(u*75)));
+    P(pts,'#ffffff',6.5);P(pts,color,3.9)
+   }
+   if(p>=start&&p<=end)markers.push(f(u));
+  }
+  for(const p of markers){C(...p,9,'white',ink,2);C(...p,5,ink,'#ffe273',0)}
+ }
+ function contour(points){
+  for(let i=0;i<4;i++){
+   const a=points[i],b=points[(i+1)%4];
+   edge(a,b,i%2?plum:blue);
+   run(a,b,i/4,(i+1)/4,i%2?plum:blue);
+  }
+ }
+ function splitD(cx){
+  // Separate the two copies of D. The two outer strips still meet
+  // along their blue edges; the orange seam swaps upper and lower.
+  const l=cx-94,r=cx+94;
+  for(const [y,h,letter] of [[71,47,'B'],[140,94,'A'],[256,47,'B']]){
+   const mid=letter==='A';
+   rect(l,y,188,h,mid?paper:sand);
+   T(cx,y+h/2+6,letter,mid?sea:amber);
+   for(const x of [l,r]){
+    const start=x===l?y:y+h,end=x===l?y+h:y;
+    line([x,start],[x,end],amber,3.8);
+    A(x,.5*(start+end)+(x===l?-7:7),x,.5*(start+end)+(x===l?7:-7),amber,3.6)
+   }
+  }
+  for(const y of [71,303])edge([l,y],[r,y],blue,true);
+  for(const [y,i] of [[118,0],[140,0],[234,1],[256,1]]){
+   const a=[l,y],b=[r,y];line(a,b,plum,3.1);run(a,b,i/2,(i+1)/2);
+  }
+  for(let i=0;i<2;i++){
+   T(l-20,135+116*i,i?'Q':'P',plum);
+   T(r+20,135+116*i,i?'P':'Q',plum)
+  }
+ }
+ function square(cx,turn=false){
+  const k=mode(),D=k==='klein-d',disk=k==='disk',rev=s.obj===2;
+  if(D&&s.cut){splitD(cx);return}
+  const f=(i,j)=>turn?[cx+188*(j-.5),187-188*(i-.5)]:[cx+188*(i-.5),187+188*(j-.5)];
+  const corners=[f(0,0),f(1,0),f(1,1),f(0,1)];
+  rect(cx-94,93,188,188,D?sand:paper);
+  if(s.cut===2){contour(corners);return}
+  if(D)P([f(0,.25),f(1,.25),f(1,.75),f(0,.75)],'none',0,paper,true);
+  const isC=!s.kind,isBlue=k==='klein-blue';
+  for(let i=0;i<2;i++){
+   const a=f(i,rev?i:0),b=f(i,rev?1-i:1),u=f(0,i),v=f(1,i);
+   edge(a,b,isC&&s.cut?plum:amber,!isC||!s.cut);
+   edge(u,v,blue,!isBlue||!s.cut);
+   if(isC){
+    if(!s.cut)line(f(i ? .962:.038,0),f(i ? .962:.038,1),plum,2.4,'6 6');
+    run(a,b);
+    if(rev)T(...offset(f(i,.5),turn?[0,i?-13:26]:[i?21:-21,6]),'C',plum)
+   }
+   if(isBlue){
+    if(!s.cut)line(f(0,i ? .962:.038),f(1,i ? .962:.038),plum,2.4,'6 6');
+    if(s.cut)run(u,v,i/2,(i+1)/2,blue);
+    else run(u,v,0,1,blue)
+   }
+   if(D){
+    const j=i ? .75:.25;
+    const a=f(0,j),b=f(1,j);
+    line(a,b,plum,3.2,'7 5');
+    run(a,b,i/2,(i+1)/2);
+    for(let n=0;n<2;n++){
+     const p=f(n,j);
+     C(...p,4,plum,plum);
+     T(...offset(p,turn?[0,n?-14:27]:[n?20:-20,6]),n===i?'P':'Q',plum)
+    }
+   }
+  }
+  if(D){
+   for(const j of [.125,.5,.875])T(...offset(f(.5,j),[0,6]),j===.5?'A':'B',j===.5?sea:amber);
+  }else if(disk){
+   C(cx,187,45,plum,s.cut?'white':sand,3,s.cut?'':'7 5');
+   track(t=>[cx+45*sin(tau*t),187-45*cos(tau*t)]);
+  }else if(!s.cut)T(cx,194,rev?'K':'T²',sea);
+  if(s.cut===1&&isC){
+   line(f(0,.5),f(1,.5),blue,2.6,'6 6');
+   T(cx,171,tr('Втори разрез','Second cut'),blue)
+  }
+ }
+ function offset(a,b){return [a[0]+b[0],a[1]+b[1]]}
+ function cylinder(){
+  // Axis horizontal. Different rims do not meet. The dashed blue
+  // segment joins the rims and becomes the second cut.
+  add('<defs><linearGradient id="tkRoll" x2="0" y2="1"><stop stop-color="#237d7b"/><stop offset=".29" stop-color="#b6e4d7"/><stop offset=".6" stop-color="#58b3a4"/><stop offset="1" stop-color="#126062"/></linearGradient></defs>');
+  const x=388,y=187,dx=180,rx=29,ry=79;
+  const rim=(i,t)=>[x+i*dx+rx*cos(tau*t),y+ry*sin(tau*t)];
+  el(x,y,rx,ry,plum,'url(#tkRoll)',3);
+  rect(x,y-ry,dx,2*ry,'url(#tkRoll)');
+  add('<path d="M388 108 A29 79 0 0 1 388 266" stroke="'+plum+'" stroke-width="2" stroke-dasharray="6 5" fill="none"/>');
+  el(x+dx,y,rx,ry,plum,'#14505a',3);
+
+  line([x-rx,y],[x+dx-rx,y],blue,3.8,'8 5');
+  for(const i of [0,1]){
+   track(t=>rim(i,i&&s.obj===2?1-t:t));
+   T(x+dx*i,82,i?'2':'1',plum)
+  }
+ }
+ function flat(){
+  const corners=[[362,117],[605,117],[605,257],[362,257]];
+  rect(362,117,243,140,paper);contour(corners);
+  for(const [i,p] of corners.entries())T(p[0],p[1]+(i<2?-15:28),['A','B','C','D'][i],ink);
+  T(483,194,'A → B → C → D → A',sea);
+ }
+ // Depth-sort small facets once. Traces are redrawn independently.
+ const surfaces3D=new Map();
+ function mesh(key,f,n,m,warm){
+  if(!surfaces3D.has(key)){
+   const pts=rng(n+1).map(i=>rng(m+1).map(j=>f(i/n,j/m)));
+   const cells=[];
+   for(let i=0;i<n;i++)for(let j=0;j<m;j++){
+    const a=pts[i][j],b=pts[i+1][j],c=pts[i+1][j+1],d=pts[i][j+1];
+    const [x,y,z]=b.map((v,k)=>v-a[k]),[r,q,h]=d.map((v,k)=>v-a[k]);
+    const l=y*h-z*q,u=z*r-x*h,v=x*q-y*r;
+    const light=abs(-.31*l-.79*u+.52*v)/hypot(l,u,v);
+    const color='hsl('+(warm?'29,82%,':'174,51%,')+(25+46*light).toFixed(1)+'%)';
+    const poly=[a,b,c,d].map(p=>p[0].toFixed(2)+','+p[1].toFixed(2)).join(' ');
+    cells.push([a[2]+b[2]+c[2]+d[2],'<polygon points="'+poly+'" fill="'+color+'" stroke="'+color+'"/>']);
+   }
+   surfaces3D.set(key,'<g stroke-width="1" stroke-linejoin="round">'+cells.sort((a,b)=>a[0]-b[0]).map(q=>q[1]).join('')+'</g>');
+  }
+  add(surfaces3D.get(key))
+ }
+ function torus(disk){
+  const k=.58,h=sqrt(1-k*k),cx=478,cy=s.cut?151:186;
+  function t(a,v){
+   const r=98+34*cos(v),z=34*sin(v),y=-r*cos(a);
+   return [cx+r*sin(a),cy+y*k-h*z,y*h+k*z]
+  }
+  mesh('t'+s.cut,(i,j)=>t(i*tau,j*tau),62,24,false);
+  const F=disk?
+   q=>t(pi-.211*sin(tau*q),.79+.65*cos(tau*q)).slice(0,2):
+   q=>t(2.28,tau*q).slice(0,2);
+  if(!disk){
+   // A narrow section crosses the hidden side of the tube.
+   const angle=Math.atan2(-h*cos(2.28),k);
+   const front=q=>t(2.28,pi*q-angle).slice(0,2);
+   P(path(F),ink,2.4,'none',false);
+   P(path(front),'white',6);P(path(front),plum,3.8);
+   track(F);
+  }else{
+   P(path(F),plum,3.2,s.cut?'#143f49':sand,true);track(F);
+   if(s.cut){
+    const patch=q=>[478+31*sin(tau*q),281-23*cos(tau*q)];
+    P(path(patch),plum,3,sand,true);track(patch);
+    T(530,286,tr('диск','disk'),amber,'start')
+   }
+  }
+ }
+ function mobius(cx,cy,R,w,warm,tag){
+  const k=.48,h=sqrt(1-k*k);
+  function point(t,v){
+   const a=t-.72,r=R+v*cos(t/2),z=v*sin(t/2),y=r*sin(a);
+   return [cx+r*cos(a),cy+k*y-h*z,h*y+k*z]
+  }
+  mesh('m'+cy,(i,j)=>point(tau*i,w*(2*j-1)),96,3,warm);
+  // One edge takes two trips around the core of a Möbius band.
+  const boundary=u=>point(2*tau*u,-w).slice(0,2);
+  P(path(boundary,1,152),tag?plum:blue,1.9,'none',false);
+  track(boundary,0,1,tag?plum:blue);
+  if(tag)T(cx,cy+6,tag,warm?amber:sea)
+ }
+ function figures(){
+  const m=mode(),K=s.obj===2,c=s.cut;
+  const title=(x,t)=>T(x,40,t,ink);
+  const label=(x,t)=>T(x,343,t,sea);
+  const left=153,right=478;
+  tracks=[];
+  title(left,c===2?tr('Два отворени шева','Both seams open'):tr('Квадратен модел','Square model'));
+  square(left);
+  if(!c&&K){
+   T(315,176,'90°',ink);A(297,196,332,196,ink);
+   title(right,tr('Както на с. 37','As on p. 37'));
+   square(right,true);
+   const val=m==='klein-d'?'P → Q → P':m==='klein-c'?tr('Шев C','Seam C'):tr('Син шев','Blue seam');
+   label(left,tr('Опит №1','Experiment 1'));label(right,val);
+  }else{
+   A(294,187,328,187,ink);
+   if(c===2){
+    title(right,tr('Правоъгълник','Rectangle'));flat();
+    label(left,tr('Четири страни','Four sides'));label(right,tr('Един общ контур','One closed outline'));
+   }else if(!c||m==='disk'){
+    const disk=m==='disk';
+    title(right,c?tr('Тор с отвор и диск','Torus with a hole + disk'):tr('Тор','Torus'));
+    torus(disk);
+    label(left,disk?tr('Малка окръжност','Small circle'):tr('Един меридиан','One meridian'));
+    label(right,c?tr('По един ръб','One rim each'):tr('Една затворена крива','One closed curve'));
+   }else if(m==='klein-d'){
+    title(right,tr('Две ленти на Мьобиус','Two Möbius bands'));
+    mobius(right,125,86,19,false,'A');
+    mobius(right,255,86,19,true,'B');
+    label(left,'P → Q → P');label(right,tr('По един ръб','One rim each'));
+   }else if(m==='klein-blue'){
+    title(right,tr('Лента на Мьобиус','Möbius band'));
+    mobius(right,188,104,30,false,'');
+    label(left,tr('Две свободни страни','Two free sides'));label(right,tr('Един общ ръб','One shared rim'));
+   }else{
+    title(right,tr('Цилиндър','Cylinder'));cylinder();
+    label(left,tr('Сините страни съвпадат','Blue sides identified'));
+    label(right,tr('Два отделни ръба','Two distinct rims'));
+   }
+  }
+  add('<g id="tkTrace">');trace();add('</g>');
+ }
+ function info(){
+  const m=mode(),k=s.obj===2,c=s.cut;
+  const two=m==='klein-d'||m==='disk';
+  const pieces=c&&two?2:1,edges=!c?0:c===2||m==='klein-blue'?1:2;
+  const name=!c?surfaces()[s.obj]:c===2?tr('Правоъгълник','Rectangle'):
+    m==='disk'?tr('Диск и тор с отвор','A disk and a torus with a hole'):
+    m==='klein-d'?tr('Две ленти на Мьобиус','Two Möbius bands'):
+    m==='klein-blue'?surfaces()[0]:tr('Цилиндър','Cylinder');
+  const stats=tr('Свързани части: ','Connected pieces: ')+pieces+'<br>'+tr('Гранични окръжности: ','Boundary circles: ')+edges+
+   (pieces===2?tr(' (по една на парче)',' (one per piece)'):'');
+  let note;
+  if(c===2)note=tr('Тръгнете от A. При 50% сте в C. При 100% сте обходили целия контур. Четирите страни се срещат в ъглите.',
+    'Start at A. At 50% you reach C. At 100% you have traced the entire outline. The four sides meet at the corners.');
+  else if(!c)note=m==='klein-d'?tr('Първо минете по горния пунктир от P до Q. От другото Q продължете по долния до P. Това е една окръжност D. Двете ивици B са слепени по сините страни.',
+    'Trace the upper dashed segment from P to Q. From the other Q, follow the lower one to P. This is a single circle D. The two strips B meet along the blue sides.'):
+   m==='disk'?tr('Малката окръжност огражда оцветения диск върху тръбата. Предскажете къде ще остане дръжката след разреза.',
+    'The small circle encloses the shaded disk on the tube. Predict which piece will keep the handle.'):
+   m==='klein-blue'?tr('Двете сини стрелки са насочени еднакво. Двете жълти точки показват една точка от шева. Тук не режем по D.',
+    'The two blue arrows point the same way. The yellow dots mark one point on this seam. This is not a cut along D.'):
+   tr('Вляво двете точки представят една точка от шева. ','On the left, the two dots represent one point on the seam. ')+
+   (k?tr('При обръщането едната точка се движи нагоре, другата надолу.','The reversal makes one point move up as the other moves down.'):
+      tr('И двете се движат надолу. Вдясно виждате същия път около тръбата.','Both move down. The right view shows the same path around the tube.'));
+  else if(m==='disk')note=tr('Преместете двата маркера. Единият обикаля отвора на тора, другият — отделения диск. Между тях няма път по повърхността.',
+   'Move both markers. One follows the rim of the hole in the torus, the other the rim of the detached disk. No path on the surface joins them.');
+  else if(m==='klein-d')note=tr('Средната ивица A дава горната лента. Двете ивици B се съединяват по синия шев и дават долната. Двете точки на всеки отрязък показват двата бряга на разреза.',
+   'The middle strip A forms the upper band. The two strips B join along the blue seam to form the lower band. The pair of dots on each segment shows the two banks of the cut.');
+  else if(m==='klein-blue')note=tr('Остава слепването с обръщане. При 50% точката преминава от горния отрязък на долния. Едва при 100% се връща в началото.',
+   'The reversing gluing remains. At 50% the marker crosses from the upper edge to the lower one. Only at 100% does it return to the start.');
+  else note=tr('Всяка точка обикаля своя ръб. Двата ръба са на едно парче. „Втори разрез“ отваря цилиндъра по синия пунктир от единия ръб до другия.',
+   'Each marker follows its own rim. The two rims belong to one piece. “Second cut” opens the cylinder along the dashed blue arc from one rim to the other.');
+  const link=c===2?(k?book(37,tr('Първият разрез','First cut')):book(24,tr('Обратно до тор','Back to a torus'))):
+   k?m==='klein-blue'?book(37,tr('Сравнете с D','Compare with D')):book(565,tr('Завъртане на квадрата','Rotating the square')):
+   book(33,tr('Кога разрезът разделя?','When does a cut separate?'));
+  report(name,stats,note+'<div class="tkLinks">'+book(ref().page,tr('Учебник','Textbook'))+link+'</div>')
+ }
+ let frame=0;
+ function pause(){
+  cancelAnimationFrame(frame);frame=0;
+  if($('tkPlay'))$('tkPlay').textContent=tr('Пусни','Play')
+ }
+ function walk(p){
+  s.walk=p;
+  const input=$('controls').querySelector('[data-key="walk"]');
+  input.value=p;input.setAttribute('aria-valuetext',p+'%');$('outwalk').textContent=p;
+  for(const btn of $('controls').querySelectorAll('[data-k="walk"]')){
+   const yes=+btn.dataset.v===p;btn.classList.toggle('sel',yes);btn.setAttribute('aria-pressed',yes)
+  }
+  draw='';trace();$('tkTrace').innerHTML=draw
+ }
+ function play(){
+  if(frame){pause();return}
+  if(s.walk===100)walk(0);
+  const a=performance.now(),from=s.walk;
+  $('tkPlay').textContent=tr('Пауза','Pause');
+  const step=now=>{
+   if(!active()||!$('tkTrace')){pause();return}
+   const value=Math.min(100,from+Math.max(0,Math.floor((now-a)/57)));
+   if(s.walk!==value)walk(value);
+   if(value===100)pause();else frame=requestAnimationFrame(step);
+  };
+  frame=requestAnimationFrame(step)
+ }
+ window.addEventListener('pagehide',pause);
+ return {active,mode,route,decode,ref,controls,lesson,pause,play,walk,paint(){viewH=378;figures();info()}}
+})();
+
+
 function cutControls(){
  const third=thirdCut(), length=third?30:24;
  const options=opt('obj',tr('Повърхност','Surface'),surfaces());
+ if(cutLab.active())return options+cutLab.controls();
  const position=s.obj===0?'<div role="group" aria-labelledby="cutPos"><b id="cutPos">'+tr('Къде да режем?','Where to cut?')+'</b>'+
    choose('third',[tr('По средата','Along the middle'),tr('На ⅓ от ширината','At ⅓ of the width')])+'</div>':'';
  const stages=choose('cut',[tr('Слепи','Glue'),tr('Разрежи','Cut'),tr('Разгъни','Unfold')]);
@@ -230,34 +624,29 @@ function cutControls(){
  return options+position+stages+'<div id="seamTrace">'+trace+'<div class="btns">'+
     [0,length,2*length].map(d=>btn('lap',d+' cm',d)).join('')+'</div></div>';
 }
-scene(['Разрези','Cuts'],'03–11', ['Какво остава след разреза?','What remains after a cut?'],()=>thirdCut()?
+scene(['Разрези','Cuts'],'03–11', ['Какво остава след разреза?','What remains after a cut?'],()=>cutLab.active()?cutLab.lesson()[0]:thirdCut()?
  ['Завъртете единия край на лента 30 × 3 cm на половин оборот и слепете късите страни. Започнете от A, на 1 cm от ръба. След колко обиколки ще се върнете в A?',
   'Give a 30 × 3 cm strip a half-twist and join the short ends. Start at A, 1 cm from the edge. How many laps will bring you back to A?']:
- ['Съединете еднаквите стрелки, като спазвате посоките. Изберете разрез и проверете кои ръбове вече са свободни.','Match equal arrows in their indicated directions. Pick a cut and check which edges become free.'],{obj:0,third:0,cut:0,lap:0},
+ ['Съединете еднаквите стрелки, като спазвате посоките. Изберете разрез и проверете кои ръбове вече са свободни.','Match equal arrows in their indicated directions. Pick a cut and check which edges become free.'],{obj:0,third:0,cut:0,lap:0,kind:0,walk:0},
 cutControls,()=>{
 if(thirdCut()){drawThirdCut();return}
-let m=s.obj===0,k=s.obj===2,c=s.cut;
+if(cutLab.active()){cutLab.paint();return}
+const c=s.cut;
 function sq(x,y,w,h,top=soft,bottom=soft,left=soft,right=soft,rev=0){
  P([[x,y],[x+w,y],[x+w,y+h],[x,y+h]],soft,1,pale,true);
  for(let [a,b,z] of [[x,x+w,left],[x+w,x,right]]){L(a,y,a,y+h,z,4);if(z!==soft&&z!==gold){let d=rev&&a===x+w?-1:1;A(a,y+h/2-14*d,a,y+h/2+14*d,z,3)}}
  for(let [a,z] of [[y,top],[y+h,bottom]]){L(x,a,x+w,a,z,4);if(z!==soft&&z!==gold)A(x+w/2-15,a,x+w/2+15,a,z,3)}
 }
-sq(46,111,205,158,m?soft:blue,m?soft:blue,teal,teal,m||k);
-if(m)L(46,190,251,190,gold,3,'7 6');
-else{
- for(const x of [52,245])L(x,111,x,269,gold,3,'7 6');
- T(29,196,'C',gold);T(267,196,'C',gold)
-}
+sq(46,111,205,158,soft,soft,teal,teal,1);
+L(46,190,251,190,gold,3,'7 6');
 T(149,73,surfaces()[s.obj]);A(281,190,346,190,ink);T(315,167,['∼','✂','↗'][c]);
-if(!c){sq(391,111,205,158,m?soft:blue,m?soft:blue,teal,teal,m||k);T(493,73,tr('Отъждествяване','Identification'))}
-else if(m&&c===1){sq(386,85,220,82,soft,gold,teal,vio,1);sq(386,216,220,82,gold,soft,vio,teal,1);
+if(!c){sq(391,111,205,158,soft,soft,teal,teal,1);T(493,73,tr('Отъждествяване','Identification'))}
+else if(c===1){sq(386,85,220,82,soft,gold,teal,vio,1);sq(386,216,220,82,gold,soft,vio,teal,1);
  T(496,154,'0⁺',ink);T(496,241,'0⁻',ink);
  
  T(495,53,tr('Прехвърляне по шева','Across the seam'))}
-else if(m){sq(360,144,272,92,soft,gold,teal,teal);L(496,144,496,236,soft,2,'4 4');T(495,104,tr('Двойна дължина','Twice the length'))}
-else if(c===1){sq(393,111,204,158,blue,blue,gold,gold);T(495,73,tr('Без страничния шев','Side seam removed'))}
-else{sq(391,111,205,158,gold,gold,gold,gold);T(493,73,tr('И двата шева са отворени','Both seams open'))}
-if(m&&c){
+else{sq(360,144,272,92,soft,gold,teal,teal);L(496,144,496,236,soft,2,'4 4');T(495,104,tr('Двойна дължина','Twice the length'))}
+if(c){
  const half=s.lap>=24&&s.lap<48, u=(s.lap%24)/24;
  const point=(x,y)=>C(x,y,7,ink,'#fdde96',2.4);
  point(46+205*u,190);
@@ -266,20 +655,18 @@ if(m&&c){
  T(148,297,'0⁺ → 0⁻ → 0⁺',vio)
 }
 T(320,342,tr('Оранжево: линия на разреза или нов ръб','Orange: cut line or new boundary'),gold);
-let after=(!c?surfaces()[s.obj]:m?tr('Една дълга лента','One long band'):c===1?tr('Цилиндър','Cylinder'):tr('Правоъгълник','Rectangle'));
-const count=(!c?+m:m||c===1?2:1);
+const after=c?tr('Една дълга лента','One long band'):surfaces()[0];
+const count=c?2:1;
 const status=tr('Свързани части: 1. Гранични окръжности: ','Connected pieces: 1. Boundary circles: ')+count+'.';
-const trace=m&&c?'<br>'+s.lap+' cm → '+(s.lap>=24&&s.lap<48?'0⁻':'0⁺')+
+const trace=c?'<br>'+s.lap+' cm → '+(s.lap>=24&&s.lap<48?'0⁻':'0⁺')+
   '<br>'+tr('Нов ръб: една окръжност. Стар ръб: една окръжност.','One new boundary circle. One original boundary circle.'):'';
-report(after,status+trace,m?
+report(after,status+trace,
  tr('Разрежете лента с дължина 24 cm по средата. Над всяка точка на средната линия получаваме две точки. Преместете маркера от 0 до 24 cm: шевът ни прехвърля от 0⁺ на 0⁻. Едва при 48 cm се връщаме в 0⁺. Новият ръб покрива средната линия два пъти. При разгъването обърнете долната половина и я поставете след горната.',
-    'Cut a 24 cm strip along its centre line. Each point of that line has two points above it after cutting. Move the marker from 0 to 24 cm: the seam takes us from 0⁺ to 0⁻. Only at 48 cm do we return to 0⁺. The new boundary covers the core twice. To unfold, flip the lower half and place it after the upper one.'):
- tr('Квадратът тук е завъртян на четвърт оборот спрямо модела на бутилката на Клайн в §11. Шевът C е вляво и вдясно. При бутилката на Клайн тези страни се слепват с обръщане, при тора — без обръщане. „Разрежи“ отваря C, а „Разгъни“ отваря и останалия шев.',
-    'This square is rotated a quarter turn relative to the Klein bottle in §11. The left and right sides form seam C. They are identified with reversal for the Klein bottle and directly for the torus. “Cut” opens C and “Unfold” opens the remaining seam as well.'))
-},()=>thirdCut()?['Защо от три ивици на чертежа се получават две ленти?','Why do the three strips in the diagram give just two bands?']:
+    'Cut a 24 cm strip along its centre line. Each point of that line has two points above it after cutting. Move the marker from 0 to 24 cm: the seam takes us from 0⁺ to 0⁻. Only at 48 cm do we return to 0⁺. The new boundary covers the core twice. To unfold, flip the lower half and place it after the upper one.'))
+},()=>cutLab.active()?cutLab.lesson()[1]:thirdCut()?['Защо от три ивици на чертежа се получават две ленти?','Why do the three strips in the diagram give just two bands?']:
   ['Кое слепване се различава при тора и бутилката на Клайн? Какво остава, ако отворим точно този шев?',
    'Which gluing rule differs between the torus and the Klein bottle? What happens if we release just that seam?'],
-  ()=>thirdCut()?['Шевът свързва средната ивица със самата нея с обръщане. Тя остава лента на Мьобиус с един ръб. Горната ивица продължава в долната, а долната — в горната. След две обръщания посоката се запазва. Така се получава една двустранна лента с два ръба.',
+  ()=>cutLab.active()?cutLab.lesson()[2]:thirdCut()?['Шевът свързва средната ивица със самата нея с обръщане. Тя остава лента на Мьобиус с един ръб. Горната ивица продължава в долната, а долната — в горната. След две обръщания посоката се запазва. Така се получава една двустранна лента с два ръба.',
    'The seam joins the middle strip to itself with a reversal, so it remains a Möbius band with one boundary circle. The top strip continues into the bottom strip and back into the top. Two reversals restore the original orientation, giving one two-sided band with two boundary circles.']:
   ['След разрез по C остава само прякото слепване. И в двата случая получаваме цилиндър. В §11 кривата D е друга: разрезът по нея разделя бутилката на Клайн на две ленти на Мьобиус.',
    'Cutting along C leaves only the direct identification, giving a cylinder in both cases. The curve D in §11 is different: cutting the Klein bottle along D gives two Möbius bands.']);
@@ -1819,7 +2206,8 @@ function refresh(){
 function render(){
  let z=scenes[id];draw='';click=null;viewH=id===5?450:id===8&&s.v?486:385;z.art();
  if(id===23)$('controls').querySelector('[data-key=shrink]').disabled=!!s.del;
- if(id===0)$('seamTrace').hidden=s.obj!==0||(!thirdCut()&&s.cut===0);
+ if(id===0&&!cutLab.active())$('seamTrace').hidden=!thirdCut()&&s.cut===0;
+ $('pic').classList.toggle('tkArt',cutLab.active());
  $('pic').classList.toggle('tap',!!click);
  $('pic').innerHTML='<svg viewBox="0 0 640 '+viewH+'" role="img" aria-label="'+bi(z.heading)+'">'+draw+'</svg>';
  if(id===0||id===6||id>=14)$('pic').firstElementChild.setAttribute('aria-describedby',id===0?'meters cap':'meters');
@@ -1846,14 +2234,14 @@ const embedded=new URLSearchParams(location.search||'').get('embed')==='1';
 document.documentElement.classList?.toggle('labEmbed',embedded);
 let lastMessage='';
 function studyLinks(pages){
-  const n=id+1, locale=en?'en':'bg', third=thirdCut(), num=third?35:parseInt(pages[id],10);
-  const door=$('modelDoor'),section=[3,27,20,79,79,248,50,10,245,27,7,50,2,35,12,8,35,27,48,50,4,12,79,8][id];
+  const n=id+1, locale=en?'en':'bg', third=thirdCut(), selected=cutLab.ref(), num=selected?selected.page:parseInt(pages[id],10);
+  const door=$('modelDoor'),section=cutLab.active()?(s.obj===1?10:11):[3,27,20,79,79,248,50,10,245,27,7,50,2,35,12,8,35,27,48,50,4,12,79,8][id];
   door.href='index.html#'+locale+'/visual/'+section;
   door.innerHTML=tr('<b>16 нагледни модела →</b><span>Разрязвайте, слепвайте и проследявайте точки върху повърхности.</span>','<b>16 interactive models →</b><span>Cut, glue and trace points on surfaces.</span>');
   $('mapLabel').textContent=tr('Към картата','Study map');
   $('bookLabel').textContent=tr('Учебник','Textbook')+(id===0?tr(' · с. ',' · p. ')+num:'');
   $('glossaryLabel').textContent=tr('Речник','Dictionary');
-  $('toMap').href='index.html#'+locale+'/experiment/'+n;
+  $('toMap').href='index.html#'+locale+'/experiment/'+n+(cutLab.route()?'/'+cutLab.route():'');
   $('readBook').href='Topology_in_Action_Expanded_'+locale.toUpperCase()+'.pdf#page='+num;
   $('openGlossary').href='dictionary.html#'+glossarySections[id]+'-'+locale;
   $('readBook').title=tr('Учебник · с. ','Textbook · p. ')+num+' ↗';
@@ -1863,7 +2251,7 @@ function studyLinks(pages){
   $('links').setAttribute('aria-label',tr('Учебни материали','Study resources'));
   $('nav').setAttribute('aria-label',tr('Опити','Experiments'));
   $('lang').setAttribute('lang',en?'bg':'en');
-  const key=n+'-'+locale+(third?'-third':'');
+  const variant=cutLab.route(),key=n+'-'+locale+(variant?'-'+variant:'');
   if(!embedded||!window.parent||window.parent===window||key===lastMessage)return;
   // HTTP(S): only notify a parent at our own origin. Local copies have opaque
   // origins, so only a direct top-level parent receives the public route.
@@ -1871,12 +2259,15 @@ function studyLinks(pages){
      (location.protocol==='file:'&&window.parent===window.top?'*':null);
   if(!target||target==='null')return;
   lastMessage=key;
-  window.parent.postMessage({type:'topology-lab',id:n,lang:locale,third},target);
+  const task=cutLab.active()?{question:bi(scenes[0].q),solution:bi(scenes[0].a)}:{};
+  window.parent.postMessage({type:'topology-lab',id:n,lang:locale,third,variant,...task},target);
 }
 function show(reset=true){
+ cutLab.pause();
  document.documentElement.lang=en?'en':'bg';let z=scenes[id];if(reset)s={...z.init};
  const pages=["563–565", "566–569", "570–572", "573–577", "578–582", "583–587", "588–589", "590–591", "244–245", "301", "375", "409", "11", "85", "619–621", "622–623", "625", "626–628", "629–631", "632–634", "635–637", "638–640", "641–643", "644–646"];
- const refs=thirdCut()?'§9  ·  '+tr('с. 35','p. 35'):(id<8?'§'+(281+id)+'   ·   §§'+z.refs:'§'+z.refs)+(pages[id]?'  ·  '+tr('с. ',pages[id].includes('–')?'pp. ':'p. ')+pages[id]:'');
+ const selected=cutLab.ref();
+ const refs=selected?'§'+selected.sec+'  ·  '+tr('с. ','p. ')+selected.page:(id<8?'§'+(281+id)+'   ·   §§'+z.refs:'§'+z.refs)+(pages[id]?'  ·  '+tr('с. ',pages[id].includes('–')?'pp. ':'p. ')+pages[id]:'');
  for(let [k,v] of Object.entries({brand:tr('Топологията в действие','Topology in Action'),author:tr('Лъчезар Томов  ·  Лаборатория X','Latchezar Tomov  ·  Laboratory X'),lang:en?'Български':'English',tag:tr('Опит ','Experiment ')+(id+1)+'   /   '+refs,title:bi(z.heading),act:tr('Променете','Explore'),reset:tr('Отначало','Reset'),hint:tr('Покажи обяснението','Show the explanation'),foot:tr('Всички опити работят без интернет. Числата и схемите се получават от зададените параметри.','The experiments work offline. All values and diagrams are generated from the settings.')}))$(k).textContent=v;
  studyLinks(pages);
  document.title=bi(z.title)+' · '+$('brand').textContent;
@@ -1886,7 +2277,7 @@ function show(reset=true){
  $('next').setAttribute('aria-label',tr('Следващ опит','Next experiment'));
  $('prev').setAttribute('aria-label',tr('Предишен опит','Previous experiment'));
  $('details').open=false;refresh();
- try{history.replaceState(null,'','#'+(id+1)+(en?'-en':'-bg')+(!embedded&&thirdCut()?'-third':''))}catch{}
+ try{history.replaceState(null,'','#'+(id+1)+(en?'-en':'-bg')+(!embedded&&cutLab.route()?'-'+cutLab.route():''))}catch{}
 }
 $('nav').onclick=e=>{let b=e.target.closest('button');if(b){id=+b.dataset.id;show();$('nav').querySelector('.sel').focus({preventScroll:true})}};
 $('pick').onchange=e=>{id=+e.target.value;show()};
@@ -1907,6 +2298,7 @@ $('controls').oninput=e=>{
   if(s.warn)e.target.value=s.word;render();return
  }
  let k=e.target.dataset.key;
+ if(cutLab.active()&&k==='walk'){cutLab.pause();cutLab.walk(+e.target.value);return}
  if(id===0&&k==='obj'){
   s={...scenes[0].init,obj:+e.target.value};show(false);
   $('controls').querySelector('[data-key="obj"]').focus({preventScroll:true});return
@@ -1919,6 +2311,16 @@ $('controls').onclick=e=>{
  let {k,v,p,bit,set,op}=b.dataset;
  if(k==='chain'&&!hasChain(+v))return;
  const ix=Array.from($('controls').querySelectorAll('button')).indexOf(b);
+ if(cutLab.active()){
+  if(b.id==='tkPlay'){cutLab.play();return}
+  cutLab.pause();
+  if(k==='walk'){cutLab.walk(+v);return}
+  if(k==='kind'){s.kind=+v;s.cut=0}
+  if(k==='cut')s.cut=+v;
+  s.walk=0;show(false);
+  if(e.detail===0)$('controls').querySelector('[data-k="'+k+'"][data-v="'+v+'"]')?.focus({preventScroll:true});
+  return
+ }
  if(id===0&&k==='third'){
   if(s.third===+v)return;
   s.third=+v;s.cut=0;s.lap=0;show(false)
@@ -1938,16 +2340,19 @@ $('controls').onclick=e=>{
  if(e.detail===0)$('controls').querySelectorAll('button')[ix]?.focus({preventScroll:true})
 };
 window.addEventListener('hashchange',()=>{
- const m=location.hash.match(/^#(\d{1,2})(?:-(en|bg))?(-third)?$/);
+ const m=location.hash.match(/^#(\d{1,2})(?:-(en|bg))?(?:-([a-z0-9-]+))?$/);
  if(!m||+m[1]<1||+m[1]>scenes.length)return;
  const changed=+m[1]-1!==id, nextLang=m[2]?m[2]==='en':en;
- const modeChange=!embedded&&+m[1]===1&&!!m[3]!==thirdCut();
+ const key=m[3]||'',choice=key?cutLab.decode(key):{};
+ if(key&&(+m[1]!==1||!choice))return;
+ const modeChange=+m[1]===1&&(!embedded||key)&&key!==cutLab.route();
  if(!changed&&nextLang===en&&!modeChange)return;
  id=+m[1]-1;en=nextLang;
- if(modeChange){s={...scenes[0].init,third:+!!m[3]};show(false)}else show(changed);
+ if(modeChange){s={...scenes[0].init,...choice};show(false)}else show(changed);
 });
 $('lang').onclick=()=>{en=!en;show(false)};$('reset').onclick=()=>show();
-if(id===0&&location.hash.endsWith('-third')){s={...scenes[0].init,third:1};show(false)}
+const initialCut=id===0&&cutLab.decode(location.hash.replace(/^#1-(en|bg)-/,''));
+if(initialCut){s={...scenes[0].init,...initialCut};show(false)}
 else show();
 
 if (embedded && window.parent!==window && window.ResizeObserver) {
