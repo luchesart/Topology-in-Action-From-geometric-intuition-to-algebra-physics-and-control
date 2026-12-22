@@ -153,13 +153,61 @@ html.labEmbed,html.labEmbed body{background:transparent}
 #wLegend span:before{display:inline-block;content:'';margin-right:5px;width:.7em;height:.7em;background:var(--dot);border-radius:50%}
 #wLegend b{margin-left:auto;font-size:16px}
 @media(max-width:530px){#wLegend:not([hidden]){font-size:12px;padding:10px 9px 3px;column-gap:9px}#wLegend b{font-size:13px}}
+
+#mxMenu:not([hidden]){display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:12px 0}
+#mxMenu button{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;text-align:left;gap:3px 7px;padding:10px 12px;font-size:14px;font-weight:650;line-height:1.28}
+#mxMenu small{white-space:nowrap;opacity:.86;font-size:12px;font-weight:500}
+#mxMenu button[aria-pressed=true],.mxWork button[aria-pressed=true],#mxMenu button[aria-pressed=true]:hover,.mxWork button[aria-pressed=true]:hover{background:#16485a;color:white;border-color:#16485a}
+.mxWork #pic svg{max-height:none}
+.mxWork #pic svg text{font-size:20px;font-weight:550;font-variant-numeric:tabular-nums}
+.mxWork #pic{flex:1}
+.mxWork .mxGrab{cursor:grab;touch-action:none}
+.mxWork .mxGrab:active{cursor:grabbing}
+.mxWork #meters{font-variant-numeric:tabular-nums;line-height:1.52}
+#mxHead:not([hidden]),.mxMat,.mxStats{display:flex;align-items:center;justify-content:space-evenly;flex-wrap:wrap;gap:7px}
+#mxHead:not([hidden]){font-size:16px;line-height:1.3;padding:12px 14px;border-bottom:1px solid #d5e5e2;background:#f8fbfa;font-variant-numeric:tabular-nums}
+.mxNumbers{display:grid;grid-template-columns:auto auto;gap:2px 12px;text-align:center;padding:1px 9px;border-inline:2px solid #285460;position:relative;font-weight:650}
+.mxNumbers:before,.mxNumbers:after{content:'';position:absolute;inset:0 auto 0 0;width:5px;border-block:2px solid #285460}
+.mxNumbers:after{inset:0 0 0 auto}
+.mxNumbers span:nth-child(odd){color:#325fa6}.mxNumbers span:nth-child(even){color:#b14e17}
+.mxStats{gap:12px;flex:1;justify-content:space-evenly}
+.mxStats span{text-align:center;color:#426066;font-size:14px}
+.mxStats b{display:block;color:#076962;font-size:17px}
+#mxDeck{padding:0 14px 14px;display:grid;gap:10px;font-size:14px}
+#mxDeck[hidden]{display:none}
+.mxPoint{color:#65348f;font-weight:600;text-align:center;font-size:15px;line-height:1.45;font-variant-numeric:tabular-nums}
+.mxLine{display:grid;align-items:center;gap:6px 12px;grid-template-columns:auto minmax(0,1fr);padding:10px 12px;background:#edf6f4;border-radius:11px}
+.mxLine input{margin:0;height:20px}
+.mxWork .mxPlay{color:white;background:#066d68;font-weight:650;font-size:14px;border:0;min-width:85px;min-height:42px}
+.mxWork .mxPlay:enabled:hover{background:#0d5658}
+.mxWork .btns button{line-height:1.3;padding:8px;min-height:38px}
+.mxWork #controls{gap:13px}
+.mxGroup b{display:block;color:#24545b;margin-bottom:6px;font-weight:600}
+.mxEntries{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 18px}
+.mxEntries label:nth-child(odd) input{accent-color:#3564ab}
+.mxEntries label:nth-child(even) input{accent-color:#c25b22}
+.mxResult{border-left:3px solid #8054a0;padding:7px 12px;background:#f8f4fb;color:#693883;font-size:16px;font-weight:600}
+.mxWork .mxJump{color:#096662}
+@media(max-width:820px){
+ #mxMenu:not([hidden]){grid-template-columns:repeat(2,minmax(0,1fr))}
+ #mxMenu button{font-size:13px;padding:7px;min-height:42px}
+ .mxWork #pic svg text{font-size:21px}
+}
+@media(max-width:520px){
+ #mxHead:not([hidden]){font-size:13px;padding:8px 4px;gap:4px}
+ .mxNumbers{gap:2px 7px;padding:1px 6px}
+ .mxStats{gap:3px}.mxStats span{font-size:12px}.mxStats b{font-size:14px}
+ #mxDeck{padding:0 9px 10px}.mxPoint{font-size:13px}
+ .mxLine{padding:8px;gap:7px}.mxLine .pair{gap:4px;flex-wrap:wrap}
+ #mxMenu small{font-size:11px}
+}
 </style>
 <header><div class="brand"><svg viewBox="0 0 50 50" fill="none" stroke-width="4"><ellipse cx="19" cy="24" rx="12" ry="20" transform="rotate(-35 19 24)" stroke="#187e7d"/><ellipse cx="31" cy="25" rx="12" ry="20" transform="rotate(35 31 25)" stroke="#dc753d"/><path d="M22 13 Q26 16 31 24" stroke="#187e7d"/></svg><div><div id="brand"></div><div class="sub" id="author"></div></div></div><div id="links" role="navigation">
   <a id="toMap" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg><span id="mapLabel"></span></a>
   <a id="readBook" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-3-2-7-2-10-1v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1v14"/></svg><span id="bookLabel"></span></a>
   <a id="openGlossary" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 18V5c0-1 .9-2 2-2h12v14H7a2 2 0 0 0 0 4h12M9 7h6m-6 4h4"/></svg><span id="glossaryLabel"></span></a>
 </div><button id="lang"></button></header>
-<main><a class="modeldoor" id="modelDoor"></a><nav id="nav"></nav><div id="compact"><button id="prev">←</button><select id="pick"></select><button id="next">→</button></div><div class="tag" id="tag"></div><h1 id="title"></h1><div id="loopMenu" role="group" hidden></div><p class="lead" id="lead"></p><div class="work"><div class="view"><div id="wLegend" hidden></div><div id="pic"></div><div id="loopDeck" hidden></div><div id="cap"></div></div><aside><div class="pair"><b id="act"></b><button id="reset"></button></div><div id="controls"></div><div id="meters" aria-live="polite"></div></aside></div><div class="question"><div id="task"></div><details id="details"><summary id="hint"></summary><div id="solve"></div></details></div><footer id="foot"></footer></main>
+<main><a class="modeldoor" id="modelDoor"></a><nav id="nav"></nav><div id="compact"><button id="prev">←</button><select id="pick"></select><button id="next">→</button></div><div class="tag" id="tag"></div><h1 id="title"></h1><div id="mxMenu" role="group" hidden></div><div id="loopMenu" role="group" hidden></div><p class="lead" id="lead"></p><div class="work"><div class="view"><div id="mxHead" hidden></div><div id="wLegend" hidden></div><div id="pic"></div><div id="mxDeck" hidden></div><div id="loopDeck" hidden></div><div id="cap"></div></div><aside><div class="pair"><b id="act"></b><button id="reset"></button></div><div id="controls"></div><div id="meters" aria-live="polite"></div></aside></div><div class="question"><div id="task"></div><details id="details"><summary id="hint"></summary><div id="solve"></div></details></div><footer id="foot"></footer></main>
 <script>"use strict";
 const $=s=>document.getElementById(s),pi=Math.PI,tau=2*pi,{sin,cos,sqrt,abs,hypot}=Math,
  ink='#193f51',teal='#15847f',gold='#d57035',blue='#3b64ab',vio='#8054a0',soft='#aac4c7',pale='#e3f3ef';
@@ -1015,89 +1063,472 @@ const winding=(()=>{
 })();
 scene(['Примки','Loops'],'26–29',['Може ли примката да се свие?','Can the loop shrink?'],
  ()=>winding.lesson().lead,winding.init(0),winding.controls,winding.paint,()=>winding.lesson().q,()=>winding.lesson().a);
-// T039: both panes use the same fitted unit in common-scale mode.
-scene(['Ядро и образ','Kernel and image'],'14–22',['Къде отива равнината?','Where does the plane go?'],['Вляво е единичният квадрат с два базисни вектора. Вдясно е образът му. Вижте кога целият квадрат се сплесква.','The unit square and two basis vectors are on the left. Their images are on the right. Watch the entire square flatten.'],{a:1,b:1,c:0,d:0,common:0},
-()=>['a','b','c','d'].map((k,i)=>range(k,['a₁₁','a₁₂','a₂₁','a₂₂'][i],-2,2,.25)).join('')+`<div class="btns"><button data-p="1,0,0,1">I</button><button data-p="2,0,0,2">2I</button><button data-p="0,0,0,0">0</button><button data-p="1,2,0.5,1">${tr('Ранг 1','Rank 1')}</button></div>`+
- '<div class="btns"><button data-set="a:2,b:1.75,c:1.75,d:1.5,common:1">'+tr('Тънък образ','Thin image')+'</button><button data-set="a:2,b:2,c:1.75,d:1.75,common:1">'+tr('Равни колони','Equal columns')+'</button><button data-set="a:1,b:1,c:0,d:0.25,common:1">t = ¼</button></div><div>'+tr('Фиксираме първите три елемента: 1, 1, 0','Fix the first three entries: 1, 1, 0')+'<div class="btns">'+[1,0,-1].map(t=>'<button data-set="a:1,b:1,c:0,d:'+t+',common:1">t = '+fmt(t)+'</button>').join('')+'</div>'+
- choose('common',[tr('Автоматичен мащаб','Auto scale'),tr('Общ мащаб','Common scale')]),()=>{
-let {a,b,c,d,common}=s,D=a*d-b*c,rank=D?2:(a||b||c||d?1:0);
-const fit=127/Math.max(1,abs(a)+abs(b),abs(c)+abs(d)),H=common?Math.min(58,fit):58,R=common?H:fit;
-function frame(x,h){
- const n=Math.floor(131/h);
- for(let z=-n;z<=n;z++){L(x+z*h,59,x+z*h,321,'#e1e9e9',1);L(x-131,190+z*h,x+131,190+z*h,'#e1e9e9',1)}
- axes(x,190,139);
- L(x-h/2,348,x+h/2,348,ink,2);
- for(let i of [-1,1])L(x+i*h/2,343,x+i*h/2,353,ink,2);
- T(x+h/2+13,354,'1')
-}
-frame(151,H);frame(493,R);A(297,190,340,190);
-function box(x,h,m,n,p,q){
- let F=(u,v)=>[x+h*(u*m+v*n),190-h*(u*p+v*q)];
- P([[0,0],[1,0],[1,1],[0,1]].map(z=>F(...z)),teal,2,pale,true);
- for(let t of [.25,.5,.75]){L(...F(0,t),...F(1,t),teal,1);L(...F(t,0),...F(t,1),teal,1)}
- if(m||p)A(x,190,...F(1,0),blue,3);if(n||q)A(x,190,...F(0,1),gold,2.4);C(x,190,3,ink,ink);
-}
-// R190: the image of the whole plane differs from the image of the unit square.
-box(151,H,1,0,0,1);
-if(rank===1){
- let [u,v]=a||b?[-b,a]:[-d,c],m=hypot(u,v);
- L(151-133*u/m,190+133*v/m,151+133*u/m,190-133*v/m,vio,4);
- let [x,y]=a||c?[a,-c]:[b,-d];m=hypot(x,y);x/=m;y/=m;
- let along=(t,off=0)=>[493+t*x-off*y,190+t*y+off*x];
- let im1=R*(a*x-c*y),im2=R*(b*x-d*y),r=141/Math.max(abs(x),abs(y));
- let lo=Math.min(0,im1)+Math.min(0,im2),hi=Math.max(0,im1)+Math.max(0,im2);
- L(...along(-r),...along(r),teal,1.8,'6 5');
- L(...along(lo),...along(hi),teal,7);
- for(let t of [lo,hi])C(...along(t),3.7,teal,teal);
- // Offset the arrows to keep both columns legible even when they coincide.
- for(let [t,off,col] of [[im1,-17,blue],[im2,17,gold]]){
-   if(!t)continue;
-   L(...along(0),...along(0,off),col,1,'2 3');L(...along(t),...along(t,off),col,1,'2 3');
-   A(...along(0,off),...along(t,off),col,2.7)
+// §283: four views of a linear map.
+const matrixLab=(()=>{
+ const sea='#08736b', amber='#bc5317', red='#ac3545', plum='#743ba2', slate='#43636c';
+ const names=['square','orientation','fibres','thin'];
+ const data=[
+  {name:['Квадратът','The square'],page:570,more:50,read:['Ядро и образ','Kernel and image'],
+   lead:['Хванете синята или оранжевата дръжка вдясно. Всяка задава една колона на A. Пуснете точката P по диагонала на квадрата. Кога образът ѝ стои на място?',
+   'Drag either handle on the right. Each sets one column of A. Run P along the diagonal of the square. When does its image stay still?'],
+   q:['Сравнете I, 2I и A₀ при общ мащаб. Как се променя лицето? Защо при A₀ целият диагонал от (0, 1) до (1, 0) се събира в една точка?',
+   'Compare I, 2I and A₀ at a common scale. How does the area change? Why does A₀ send the entire diagonal from (0, 1) to (1, 0) to a single point?'],
+   a:['При I лицето е 1. При 2I и двете страни се удвояват и лицето става 4. При A₀ двете колони са (1, 0), така че A₀(x, y) = (x + y, 0). По този диагонал x + y = 1 и образът е винаги (1, 0). Целият квадрат става отсечка от (0, 0) до (2, 0) с лице 0, а цялата равнина се изобразява върху права.',
+   'The area is 1 for I. For 2I both side lengths double, so the area becomes 4. Both columns of A₀ are (1, 0), so A₀(x, y) = (x + y, 0). On this diagonal x + y = 1, so the image stays at (1, 0). The whole square becomes a segment from (0, 0) to (2, 0) of area zero. The plane maps onto a line.']},
+  {name:['Ориентация','Orientation'],page:570,more:324,read:['Знак и ориентация','Sign and orientation'],
+   lead:['Променяйте само t в Aₜ(x, y) = (x + y, ty). При преминаване през нулата следете оранжевия връх. После потърсете прообраза на (0, 1) при t = ¼ и при t = 1/1000.',
+   'Vary only t in Aₜ(x, y) = (x + y, ty). Watch the orange vertex as t passes through zero. Then find the preimage of (0, 1) at t = ¼ and t = 1/1000.'],
+   q:['При t = 1 и t = −1 лицето е едно и също. Какво се обръща? Може ли ориентацията да се смени непрекъснато, без рангът да спадне?',
+   'The areas at t = 1 and t = −1 are equal. What reverses? Can the orientation change continuously without a drop in rank?'],
+   a:['Втората колона преминава от едната страна на първата към другата. Детерминантата е t, а лицето е |t|. За да смени знака си, непрекъснатата детерминанта трябва да стане нула. Тогава рангът тук е 1. При всяко t ≠ 0 рангът е 2, но прообразът на (0, 1) е (−1/t, 1/t) и се отдалечава неограничено при t → 0.',
+   'The second column passes from one side of the first column to the other. The determinant is t and the area is |t|. To change sign continuously, the determinant must pass through zero. Here the rank then drops to 1. For every nonzero t the rank is 2, yet the preimage (−1/t, 1/t) of (0, 1) goes arbitrarily far away as t approaches zero.']},
+  {name:['Слоеве','Fibres'],page:571,more:50,read:['Слоеве в равнината','Fibres in the plane'],
+   lead:['Изберете u върху правата вдясно или върху графиката долу. Преместете P по оцветената отсечка. Всички нейни точки имат един образ (u, 0). Наричаме множеството от тези точки слой в квадрата.',
+   'Choose u on the line at right or on the graph below. Move P along the coloured segment. Its points all have the same image (u, 0). The set of all such points in the square is called a fibre.'],
+   q:['За кое u слоят в квадрата е най-дълъг? Защо при u = 0 остава само една точка, макар ядрото да е права?',
+   'Which u gives the longest fibre in the square? Why does u = 0 leave only one point even though the kernel is a line?'],
+   a:['От x + y = u и 0 ≤ x, y ≤ 1 получаваме max(0, u − 1) ≤ x ≤ min(1, u). Увеличим ли x с една стъпка, y намалява със същата стъпка. Дължината е √2 min(u, 2 − u) за 0 ≤ u ≤ 2. Най-дълъг е диагоналът при u = 1. При u = 0 правата y = −x среща квадрата само в (0, 0).',
+   'From x + y = u and 0 ≤ x, y ≤ 1 we obtain max(0, u − 1) ≤ x ≤ min(1, u). Each step in x is matched by an opposite step in y. The length is √2 min(u, 2 − u) for 0 ≤ u ≤ 2. The longest fibre is the diagonal at u = 1. At u = 0 the line y = −x meets the square only at (0, 0).']},
+  {name:['Тънък образ','Thin image'],page:572,more:330,read:['Ориентирано лице','Signed area'],
+   lead:['Сравнете трите матрици. Увеличете само височината на долната рисунка. В кои случаи образът е отсечка? Движете P по диагонала между (0, 1) и (1, 0) и следете образа му.',
+   'Compare the three matrices. Stretch only the height of the lower drawing. Which images are really segments? Move P along the diagonal between (0, 1) and (1, 0) and watch its image.'],
+   q:['Изберете „Равни колони“. В коя посока се движи P, без образът му да помръдне? А ако колоните са различни, задължително ли рангът е две?',
+   'Select “Equal columns”. In which direction can P move without moving its image? If the columns differ, must the rank be two?'],
+   a:['При B движението с вектор (1, −1) не променя образа, защото v − v = 0. При C колоните v и v/2 са различни, но успоредни: образът на квадрата пак е отсечка. Само при A височината е положителна: h = |det A|/‖v‖ = 1/(4√113). Дебелината на линията може да я скрие.',
+   'For B a step by (1, −1) leaves the image fixed because v − v = 0. For C the columns v and v/2 differ but are parallel, so the image of the square is still a segment. Only A has positive altitude: h = |det A|/‖v‖ = 1/(4√113). A thick stroke can hide it.']}
+ ];
+ const lesson=()=>data[s.mode], ref=()=>({sec:283,page:lesson().page});
+ const init=mode=>({mode,...[{a:1,b:1,c:0,d:0,common:1,p:50},{t:1,g:0},{u:1,p:50},{m:0,z:1,p:50}][mode]});
+ const encode=o=>[()=>[o.a,o.b,o.c,o.d].map(n=>4*n+8).concat(o.common,o.p),
+  ()=>[Math.round(o.t*1000)+1000,o.g],()=>[Math.round(o.u*100)+50,o.p],()=>[o.m,o.z,o.p]][o.mode]().join('-');
+ function route(){const v=encode(s);return names[s.mode]+(v===encode(init(s.mode))?'':'-v'+v)}
+ function decode(key){
+  const [name,code,...rest]=key.split('-v'),mode=names.indexOf(name);
+  if(mode<0||rest.length)return null;
+  if(code===undefined)return init(mode);
+  const a=code.split('-'),max=[[16,16,16,16,1,100],[2000,2],[300,100],[2,50,100]][mode];
+  if(a.length!==max.length||a.some((n,i)=>!/^\d{1,4}$/.test(n)||+n>max[i])||(mode===3&&+a[1]===0))return null;
+  const [i,j,k,l,b,p]=a.map(Number);
+  return {mode,...[{a:i/4-2,b:j/4-2,c:k/4-2,d:l/4-2,common:b,p},{t:(i-1000)/1000,g:j},{u:(i-50)/100,p:j},{m:i,z:j,p:k}][mode]}
  }
- C(493,190,3,ink,ink);
- if(a===1&&b===1&&!c&&!d){
-   for(let j=0;j<=2;j++){C(493+j*R,190,3,ink,ink);T(493+j*R,236,String(j))}
-   T(493,110,'im A = ℝ × {0}',teal);T(493,283,'A([0,1]²) = [0,2] × {0}',teal)
+ const f=x=>fmt(Math.abs(x)<1e-10?0:x,4),pair=(x,y)=>'('+f(x)+'; '+f(y)+')';
+ const clamp=(n,lo,hi)=>Math.max(lo,Math.min(n,hi));
+ const bases=[[1,0,0,1],[2,0,0,2],[1,1,0,0],[1,2,.5,1],[0,0,0,0]];
+ const thin=[[2,1.75,1.75,1.5],[2,2,1.75,1.75],[2,1,1.75,.875]];
+ const targets=[[0,1],[1,0],[0,0]];
+ const coefficients=()=>s.mode===0?[s.a,s.b,s.c,s.d]:s.mode===1?[1,1,0,s.t]:s.mode===2?bases[2]:thin[s.m];
+ function matrixText(m){
+  return '<span class="mxNumbers">'+m.map(n=>'<span>'+f(n)+'</span>').join('')+'</span>'
  }
-}else{
- if(!rank)P([[35,74],[267,74],[267,306],[35,306]],vio,2,'#825ca233',true);
- box(493,R,a,b,c,d)
+ const group=(title,body)=>'<div class="mxGroup"><b>'+title+'</b><div class="btns">'+body+'</div></div>';
+ const pick=(key,val,title)=>'<button data-mx="'+key+'" data-val="'+val+'">'+title+'</button>';
+ const row=(k,values,titles)=>values.map((n,i)=>pick(k,n,titles?titles[i]:f(n))).join('');
+ const play=(k,title)=>'<button class="mxPlay" data-play="'+k+'" data-title="'+title+'">'+title+'</button>';
+ const jump=(n,label)=>'<button class="mxJump" data-jump="'+n+'">'+label+' →</button>';
+ function controls(){
+  if(!s.mode)return group(tr('Матрица','Matrix'),row('preset',[0,1,2,3,4],['I','2I','A₀',tr('Ранг 1','Rank 1'),'0']))+
+   '<div class="mxEntries">'+['a','b','c','d'].map((k,i)=>range(k,['a₁₁','a₁₂','a₂₁','a₂₂'][i],-2,2,.25)).join('')+'</div>'+
+   group(tr('Мащаб на мрежите','Grid scale'),row('common',[1,0],[tr('Общ мащаб','Common scale'),tr('Автоматичен','Auto scale')]))+
+   '<div class="btns">'+jump(1,'t = ¼')+jump(3,tr('Тънък образ','Thin image'))+jump(4,tr('Равни колони','Equal columns'))+'</div>';
+  if(s.mode===1)return group(tr('Променете височината','Change the height'),row('t',[1,.25,.001,0,-.25,-1],['1','¼','1/1000','0','−¼','−1']))+
+   group(tr('Търсим прообраз в равнината на','Find a preimage in the plane of'),row('g',[0,1,2],targets.map(t=>pair(...t))))+
+   '<div class="mxResult" id="mxResult"></div>';
+  if(s.mode===2)return group(tr('Изберете u','Choose u'),row('u',[-.5,0,.5,1,1.5,2,2.5]))+
+   '<div class="btns">'+play('u',tr('Обходи слоевете','Scan the fibres'))+'</div><div class="mxResult" id="mxResult"></div>';
+  return group(tr('Сравнете колоните','Compare columns'),row('m',[0,1,2],['A · '+tr('Тънък образ','Thin image'),'B · '+tr('Равни колони','Equal columns'),'C · '+tr('Успоредни: v и v/2','Parallel: v and v/2')]))+
+   group(tr('Увеличение напречно на v','Magnification normal to v'),row('z',[1,10,50],['1×','10×','50×'])+play('z',tr('Увеличи','Zoom in')))+
+   '<div class="mxResult" id="mxResult"></div>'
+ }
+ const pageLabel=n=>tr('с. ','p. ')+n;
+ const book=(n,name)=>'<a target="_blank" rel="noopener" href="Topology_in_Action_Expanded_'+(en?'EN':'BG')+'.pdf#page='+n+'">'+name+' · '+pageLabel(n)+'<svg viewBox="0 0 16 16" aria-hidden="true" style="display:inline-block;width:1em;height:1em;vertical-align:-.15em;margin-left:.23em"><path d="M3 13 13 3M5 3h8v8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>';
+ function mount(){
+  const active=id===2;
+  document.querySelector('.work').classList.toggle('mxWork',active);
+  for(const name of ['mxMenu','mxHead','mxDeck']){$(name).hidden=!active;$(name).innerHTML=''}
+  if(!active)return;
+  $('mxMenu').setAttribute('aria-label',tr('Изберете пример','Choose an example'));
+  $('mxMenu').innerHTML=data.map((m,i)=>'<button data-modes="'+i+'" aria-pressed="'+(s.mode===i)+'"><span>'+bi(m.name)+'</span><small>'+pageLabel(m.page)+'</small></button>').join('');
+  const m=lesson(),moving=play('p',tr('Пусни P','Run P'));
+  const line=(button,slider)=>'<div class="mxLine">'+button+slider+'</div>';
+  $('mxDeck').innerHTML='<div class="mxPoint" id="mxPoint"></div>'+
+   (s.mode===1?line(play('t',tr('Промени t','Sweep t')),range('t','t = a₂₂',-1,1,.001)):
+    (s.mode===2?range('u',tr('Сбор u = x + y','Sum u = x + y'),-.5,2.5,.01):s.mode===3?range('z',tr('Увеличение (×)','Magnification (×)'),1,50):'')+
+     line(moving,range('p',s.mode===2?tr('По слоя (%)','Along the fibre (%)'):tr('По диагонала (%)','Along the diagonal (%)'),0,100)));
+  $('cap').innerHTML='<div id="mxNote"></div><div class="tkLinks">'+book(m.page,bi(m.name))+book(m.more,bi(m.read))+'</div>';
+ }
+ function sync(){
+  clearTimeout(timer);
+  if(id!==2)return;
+  studyLinks();
+  if(!embedded)try{history.replaceState(null,'','#3-'+(en?'en':'bg')+'-'+route())}catch{}
+ }
+ let anim='',frame=0,timer=0,grab=null,handles=[];
+ function stop(){
+  cancelAnimationFrame(frame);frame=0;anim='';
+  clearTimeout(timer);
+  for(const b of document.querySelectorAll('.mxPlay'))b.textContent=b.dataset.title;
+  $('meters').setAttribute('aria-live','polite')
+ }
+ function adjust(obj,delayed=false){
+  stop();Object.assign(s,obj);render();
+  if(delayed)timer=setTimeout(sync,85);else sync()
+ }
+ function animate(k){
+  const was=anim;stop();
+  if(was===k){sync();return}
+  anim=k;
+  const btn=document.querySelector('[data-play="'+k+'"]');
+  btn.textContent=tr('Пауза','Pause');
+  $('meters').setAttribute('aria-live','off');
+  const end={p:100,z:50,u:2,t:-1}[k];
+  if(k==='u'&&(s.u<0||s.u>=2))s.u=0;
+  if(s[k]===end)s[k]={p:0,z:1,t:1,u:0}[k];
+  const start=performance.now(),from=s[k],duration=k==='t'?5400:k==='u'?5900:3400;
+  const round=k==='t'?1000:k==='u'?100:1;
+  let held=false;
+  function tick(now){
+   if(id!==2||anim!==k)return;
+   const f=Math.max(0,(now-start)/duration);
+   let val=Math.round((from+(end-from)*Math.min(1,f))*round)/round;
+   // Hold the singular state, including on a slow device.
+   if(k==='t'&&from>0){
+    const zero=from/(from+1);
+    if(f>=zero&&!held){held=true;val=0}
+    else if(f>=zero)val=-Math.round(1000*clamp((f-zero-.16)/(1-zero),0,1))/1000;
+   }
+   const done=val===end;
+   if(done)stop();
+   if(s[k]!==val||done){s[k]=val;render()}
+   if(done)sync();else frame=requestAnimationFrame(tick)
+  }
+  render();frame=requestAnimationFrame(tick)
+ }
+ function dispatch(b){
+  if(!b||b.disabled)return;
+  const {modes,jump,mx,val,play}=b.dataset;
+  if(play){animate(play);return}
+  if(modes!=null||jump!=null){
+   const i=jump!=null?Math.min(3,+jump):+modes;
+   s=init(i);
+   if(jump==='1')s.t=.25;
+   if(jump==='4')s.m=1;
+   show(false);$('mxMenu').querySelector('[aria-pressed=true]').focus({preventScroll:true});return
+  }
+  if(mx==='preset'){
+   const [a,b,c,d]=bases[+val];adjust({a,b,c,d});return
+  }
+  if(mx)adjust({[mx]:+val})
+ }
+ function input(el){if(el.dataset.key)adjust({[el.dataset.key]:+el.value},true)}
+ $('mxDeck').oninput=e=>input(e.target);
+ for(const id of ['mxMenu','mxDeck'])$(id).onclick=e=>dispatch(e.target.closest('button'));
+ function pt(e){
+  const svg=$('pic').firstElementChild,p=svg.createSVGPoint();
+  p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse())
+ }
+ $('pic').addEventListener('pointerdown',e=>{
+  if(id!==2||s.mode!==0||e.button!==0||grab)return;
+  const {x,y}=pt(e);
+  const hits=handles.map(h=>({...h,dist:hypot(h.x-x,h.y-y)})).sort((a,b)=>a.dist-b.dist);
+  if(!hits.length||hits[0].dist>22)return;
+  const h=hits[0];stop();e.preventDefault();
+  grab={...h,startX:x,startY:y,id:e.pointerId};
+  $('pic').setPointerCapture(e.pointerId)
+ });
+ $('pic').addEventListener('pointermove',e=>{
+  if(!grab||e.pointerId!==grab.id||id!==2||s.mode!==0)return;
+  const {x,y}=pt(e),g=grab,q=v=>clamp(Math.round(v*4)/4,-2,2);
+  const a=q(g.u+(x-g.startX)/g.scale),c=q(g.v-(y-g.startY)/g.scale);
+  if(g.i===0){s.a=a;s.c=c}else{s.b=a;s.d=c}
+  render()
+ });
+ for(const evt of ['pointerup','pointercancel','lostpointercapture'])$('pic').addEventListener(evt,e=>{
+  if(grab?.id!==e.pointerId)return;
+  grab=null;if(id===2){render();sync()}
+ });
+ document.addEventListener('visibilitychange',()=>{if(document.hidden&&id===2){stop();sync()}});
+ window.addEventListener('pagehide',stop);
+ const marker=(x,y,r,col)=>C(x,y,r,'white',col,2);
+ const segment=(a,b,color,width,dash='')=>L(...a,...b,color,width,dash);
+ const coords=(x,y,k)=>v=>[x+k*v[0],y-k*v[1]];
+ function grid(X,Y,scale,width,height){
+  for(let i=-5;i<=5;i++){
+   const h=i*scale;
+   if(abs(h)<=width)L(X+h,Y-height,X+h,Y+height,'#dbe9e8',1.25);
+   if(abs(h)<=height)L(X-width,Y+h,X+width,Y+h,'#dbe9e8',1.25)
+  }
+  L(X-width,Y,X+width,Y,'#9bbabf',2);L(X,Y-height,X,Y+height,'#9bbabf',2)
+ }
+ function unit(x,y,h){
+  L(x-h/2,y,x+h/2,y,ink,2);
+  for(const sign of [-1,1])L(x+sign*h/2,y-5,x+sign*h/2,y+5,ink,2);
+  T(x+h/2+15,y+7,'1')
+ }
+ function shape(F,v,w,D){
+  const at=(a,b)=>F([a*v[0]+b*w[0],a*v[1]+b*w[1]]);
+  if(D){
+   P([at(0,0),at(1,0),at(1,1),at(0,1)],sea,2,D>0?'#d8f1eb':'#ffe6d8',true);
+   for(const a of [.25,.5,.75]){
+    segment(at(0,a),at(1,a),teal,1.3);
+    segment(at(a,0),at(a,1),teal,1.3)
+   }
+  }
+  for(const [V,col] of [[v,blue],[w,amber]])if(V[0]||V[1])A(...F([0,0]),...F(V),col,3.7);
+  marker(...at(0,0),4,ink);marker(...at(1,1),4.5,sea)
+ }
+ function squareArt(D,rank){
+  const {a,b,c,d,common}=s,v=[a,c],w=[b,d],q=s.p/100;
+  const X=153,Y=188,Z=487;
+  const fit=120/Math.max(1,abs(a)+abs(b),abs(c)+abs(d));
+  const H=common?Math.min(60,fit):60,K=common?H:fit;
+  const left=coords(X,Y,H),right=coords(Z,Y,K);
+  T(X,31,'dim ker A = '+(2-rank),plum);
+  T(Z,31,'dim im A = '+rank,sea);
+  grid(X,Y,H,134,132);grid(Z,Y,K,134,132);
+  A(298,Y,341,Y,ink,3);T(320,Y-17,'A');
+  if(!rank)add('<rect x="19" y="56" width="268" height="264" fill="#8440ac" fill-opacity=".13"/>');
+  shape(left,[1,0],[0,1],1);
+  if(rank===1){
+   const [u,h]=(a||b)?[-b,a]:[-d,c],m=127/Math.max(abs(u),abs(h));
+   L(X-m*u,Y+m*h,X+m*u,Y-m*h,plum,3.8);
+   const [i,j]=(a||c)?v:w,z=130/Math.max(abs(i),abs(j));
+   L(Z-z*i,Y+z*j,Z+z*i,Y-z*j,teal,2.5,'7 6');
+   const vertices=[[0,0],v,w,[a+b,c+d]].sort((p,q)=>(p[0]-q[0])*i+(p[1]-q[1])*j);
+   segment(right(vertices[0]),right(vertices[3]),sea,7);
+   for(const e of [vertices[0],vertices[3]])marker(...right(e),5,sea)
+  }else if(rank===2){
+   marker(X,Y,6,plum);shape(right,v,w,D)
+  }else marker(Z,Y,7,sea);
+  segment(left([0,1]),left([1,0]),plum,2.5,'5 4');
+  if(rank===2)segment(right(v),right(w),plum,2.5,'5 4');
+  marker(...left([q,1-q]),8,plum);
+  marker(...right([q*a+(1-q)*b,q*c+(1-q)*d]),8,plum);
+  // Separate coincident handles, retaining leaders to their true positions.
+  const gap=hypot(a-b,c-d)*K;
+  handles=[v,w].map(([u,h],i)=>{
+   const [px,py]=right([u,h]),color=i?amber:blue;
+   let x=px,y=py;
+   if(gap<39||!rank||hypot(u,h)*K<16){
+    y=clamp(py+(i?25:-25),54,325);
+    if(abs(y-py)<18)x+=px>Z?-23:23;
+    L(px,py,x,y,color,2,'4 3')
+   }
+   add('<g class="mxGrab"><circle cx="'+x+'" cy="'+y+'" r="20" fill="transparent"/>');
+   C(x,y,11,'white',color,2);C(x,y,4,'white','white',0);add('</g>');
+   return {x,y,u,v:h,scale:K,i}
+  });
+  unit(X,352,H);unit(Z,352,K);
+  T(320,392,'A(1; 1) = '+pair(a+b,c+d),sea)
+ }
+ function orientationArt(){
+  const {t}=s;
+  const x=75,y=166,k=109,F=coords(x,y,k),col=t<0?amber:sea;
+  T(184,30,'Aₜ(1; 1) = '+pair(2,t+0),ink);
+  for(const a of [-1,0,1,2,3]){
+   const X=x+a*k;if(X>=20&&X<=332)L(X,50,X,283,'#cfdddf',1.2);
+  }
+  for(const a of [-1,0,1])L(25,y+k*a,339,y+k*a,a?'#cfdddf':soft,1.8);
+  L(x,46,x,287,soft,2);L(x+k,y-k,x+k,y+k,amber,2,'5 5');
+  if(t===0)L(x,y,x+2*k,y,sea,7);
+  shape(F,[1,0],[1,t],t);
+  marker(...F([1,0]),7,blue);marker(...F([1,t]),8,amber);
+  const target=F(targets[s.g]);C(...target,12,plum,'none',3);
+  T(44,y-k+7,'1');T(44,y+k+7,'−1');
+  T(184,313,tr('Образ на квадрата','Image of the square'),col);
+  const cx=495,cy=165,r=98;
+  add('<rect x="353" y="12" width="275" height="312" rx="16" fill="#f1f7f6"/>');
+  T(cx,43,tr('Лице','Area')+' = |t|',ink);
+  for(const a of [-1,1])L(cx-r,cy+a*r,cx+r,cy+a*r,'#c7dad9',1.5,'4 4');
+  A(cx-r-13,cy,cx+r+16,cy,ink,1.8);
+  L(cx,cy+r+10,cx,cy-r-12,ink,1.8);
+  P([[cx-r,cy-r],[cx,cy],[cx+r,cy-r]],sea,4);
+  L(cx-r,cy+r,cx+r,cy-r,amber,2.4,'6 5');
+  for(const a of [-1,1])T(cx+a*r,cy+26,f(a));
+  L(cx+r*t,cy,cx+r*t,cy-r*t,amber,1.8,'3 4');
+  marker(cx+r*t,cy-r*t,7,amber);
+  C(cx+r*t,cy-r*abs(t),10,sea,'none',3);
+  T(cx,301,'det Aₜ = t = '+f(t),amber);
+  L(22,340,618,340,soft,1);
+  T(320,378,t>0?tr('Ориентацията се запазва','Orientation preserved'):t<0?tr('Ориентацията се обръща','Orientation reversed'):tr('При t = 0 остава отсечка','At t = 0 only a segment remains'),col);
+  click=(X,Y)=>{
+   if(X>=353&&Y<=324)adjust({t:clamp(Math.round(100*(X-cx)/r),-100,100)/100});
+   else if(X<353&&Y<300)adjust({t:clamp(Math.round(100*(y-Y)/k),-100,100)/100})
+  }
+ }
+ function fibreArt(){
+ // p parameterises the *clipped* line, not a second output coordinate.
+ const u=s.u,lo=Math.max(0,u-1),hi=Math.min(1,u),valid=lo<=hi,point=lo===hi;
+ const x=lo+(hi-lo)*s.p/100,y=u-x,red='#b33345';
+ const active=valid?(u<.75?blue:u>1.25?teal:gold):red;
+ const sq=(a,b)=>[60+150*a,204-150*b];
+ const imageX=t=>366+100*t,graphX=t=>140+180*t;
+ const graphY=t=>354-78*Math.min(t,2-t);
+ const mark=(a,b,r,col)=>C(a,b,r,'#fff',col,1.8);
+ const q=(a,b)=>'('+fmt(a,4)+'; '+fmt(b,4)+')';
+ T(138,29,valid?'P = '+q(x,y):tr('Няма точка P','No point P'),valid?ink:red);
+ T(464,29,(valid?'A₀P = ':tr('Цел: ','Target: '))+q(u,0),valid?ink:red);
+ P([sq(0,0),sq(1,0),sq(1,1),sq(0,1)],ink,2,'#eff7f5',true);
+ for(const a of [.25,.5,.75]){
+  L(...sq(0,a),...sq(1,a),'#d0e0df',1);L(...sq(a,0),...sq(a,1),'#d0e0df',1)
+ }
+ L(14,158,88,232,vio,3);
+ T(101,233,'ker A₀',vio,'start');
+ T(38,217,'0');T(38,61,'1');T(210,231,'1');
+ T(263,103,'A₀');A(229,120,296,120,ink,2.8);
+ T(466,75,'im A₀ = ℝ × {0}',teal);
+ L(306,120,628,120,teal,2.2,'6 6');
+ L(imageX(0),120,imageX(2),120,teal,6);
+ // Three reference fibres and their images have the colours of p. 571.
+ for(const [a,col,label] of [[0,ink,'0'],[.5,blue,'½'],[1,gold,'1'],[1.5,teal,'1½'],[2,ink,'2']]){
+  const left=Math.max(0,a-1),right=Math.min(1,a);
+  if(a>0&&a<2){
+   add('<g opacity=".5">');L(...sq(left,right),...sq(right,left),col,2.8);add('</g>')
+  }
+  mark(imageX(a),120,5,col);T(imageX(a),158,label,ink)
+ }
+ T(466,196,'A₀([0,1]²) = [0,2] × {0}',ink);
+ const status=!valid?tr('Няма прообраз в квадрата','No preimage in the square'):
+  point?tr('Един прообраз в квадрата','One preimage in the square'):
+  tr('Цяла отсечка → една точка','One segment → one point');
+ T(466,231,status,valid?ink:red);
+ if(valid){
+  if(!point)L(...sq(lo,hi),...sq(hi,lo),active,6);
+  mark(...sq(x,y),8,active);
+  C(imageX(u),120,10,active,'white',2.5);mark(imageX(u),120,7,active)
+ }else{
+  // The target still lies in the image of the whole plane.
+  C(imageX(u),120,8,red,'white',2.5)
+ }
+ L(15,249,625,249,'#c7dcd9',1.4);
+ const len=point?'0':u===1?'√2':fmt(hi-lo)+'√2';
+ T(507,281,valid?'ℓ(u) = '+len:tr('Празен слой','Empty fibre'),valid?ink:red);
+ P([[140,354],[320,276],[500,354]],'none',0,'#e4f3ef',true);
+ L(140,276,320,276,soft,1.5,'5 5');L(320,276,320,354,soft,1.5,'5 5');
+ T(122,283,'√2',ink,'end');
+ A(140,357,140,257,ink,1.8);A(35,354,611,354,ink,1.8);T(625,361,'u');
+ P([[140,354],[320,276],[500,354]],teal,3.8);
+ for(const t of [-.5,0,.5,1,1.5,2,2.5]){
+  L(graphX(t),351,graphX(t),361,ink,1.65);
+  T(graphX(t),387,fmt(t),ink)
+ }
+ for(const t of [0,1,2])mark(graphX(t),graphY(t),5,teal);
+ if(valid){
+  L(graphX(u),354,graphX(u),graphY(u),active,2,'4 4');
+  mark(graphX(u),graphY(u),7.5,active)
+ }else{
+  L(graphX(u),324,graphX(u),352,red,2,'4 4');
+  T(graphX(u),316,'∅',red)
+ }
+ click=(X,Y)=>{
+  const select=t=>adjust({u:Math.max(-50,Math.min(250,Math.round(t*100)))/100});
+  if(Y>=250){select((X-140)/180);return}
+  if(X>=296&&Y>=82&&Y<=168){select((X-366)/100);return}
+  if(X<51||X>219||Y<45||Y>213)return;
+  const a=Math.max(0,Math.min(1,(X-60)/150)),b=Math.max(0,Math.min(1,(204-Y)/150));
+  if(!valid){select(a+b);return}
+  if(!point)adjust({p:Math.max(0,Math.min(100,Math.round(100*((a-b+u)/2-lo)/(hi-lo))))})
+ }
 }
-if(rank===2)C(151,190,5,vio,vio);if(!rank)C(493,190,6,teal,teal);
-for(let [x,h] of [[151,H],[493,R]]){
- L(x+h,184,x+h,196,ink,1.8);L(x-6,190-h,x+6,190-h,ink,1.8)
-}
-T(151,34,'dim ker A = '+(2-rank),vio);T(493,34,'dim im A = '+rank,teal);T(320,377,`A = [ ${fmt(a)}   ${fmt(b)}  ;  ${fmt(c)}   ${fmt(d)} ]`);
-// W041. Use the signed normal coordinate, not the apparent thickness.
-let lens='';
-const length=hypot(a,c),alt=length?abs(D)/length:0;
-if(length&&((rank===2&&R*alt<2)||(a===b&&c===d))){
- viewH=537;
- L(24,394,616,394,soft,1);
- const height=116,base=461,step=alt?Math.pow(10,Math.floor(Math.log10(alt))):.01;
- const zoom=height/Math.max(alt,step), span=alt*zoom;
- T(158,424,tr('Напречно сечение','Normal section'));
- L(44,base,272,base,ink,1.6);
- for(let i=-1;i<=1;i++)L(158+i*step*zoom/2,base-6,158+i*step*zoom/2,base+6,ink,1.5);
- L(158-span/2,base,158+span/2,base,teal,6);
- C(158-span/2,base,5,blue,blue);
- C(158+span/2,base,alt?5:8,gold,alt?gold:'none',2);
- T(158,505,tr('Деление: ','Tick interval: ')+fmt(step/2,5));
- T(464,427,'h = |det A| / ‖Ae₁‖');
- T(464,466,'h '+(alt?'≈ '+fmt(alt,6):'= 0'),teal);
- T(464,505,'h × '+tr('мащаб','scale')+' '+(alt?'≈ '+fmt(alt*R,3):'= 0'));
- lens='<br>'+tr('Височина спрямо първата страна: ','Altitude relative to the first side: ')+(alt?'h ≈ '+fmt(alt,6):'h = 0');
- if(a===2&&b===1.75&&c===1.75&&d===1.5)lens+='<br>det A = −1/16<br>h = 1/(4√113)';
- lens+='<br>'+tr('Долу са проекциите на двата успоредни ръба върху обща нормала. Разстоянието горе се сравнява с дебелината на линията (2 единици).','The two parallel edges are projected onto a common normal below. Compare their separation above with a stroke width of 2 units.')
-}
-if(a===1&&b===1&&!c&&d!==0){
- lens='<br>A⁻¹(0, 1) '+(Number.isInteger(1/d)?'= ':'≈ ')+'('+fmt(-1/d,4)+'; '+fmt(1/d,4)+')';
- if(d===.25)lens+='<br>'+tr('На хартия заменете 1/4 с 1/1000. Получавате (−1000, 1000). Рангът е същият.','On paper, replace 1/4 by 1/1000. You get (−1000, 1000). The rank stays the same.')
-}
-const scaleInfo=common?tr('Единичните отсечки под двете мрежи са еднакво дълги.','The unit bars below the grids have the same length.'):tr('Мащабът вдясно се настройва автоматично. Сравнете единичните отсечки под двете мрежи.','The right pane scales automatically. Compare the unit bars below the grids.');
-report('det A = '+fmt(D,4),tr('Ранг','Rank')+' '+rank+'   ·   dim ker A + dim im A = 2<br>'+tr('Лице на образа','Image area')+' = |det A| = '+fmt(abs(D),4)+lens,(rank===1?tr('Лилаво: ядро. Зеленият пунктир показва образа на цялата равнина, а дебелата отсечка — образа на единичния квадрат. Двете стрелки за колоните са отместени, за да се виждат поотделно.','Purple: kernel. The dashed green line is the image of the entire plane; the thick segment is the image of the unit square. Column arrows are offset so both remain visible.'):tr('Лилаво: ядро. Зелено: образ на квадрата. Двата цвята на стрелките съответстват на двете колони.','Purple: kernel. Green: image of the square. The two arrow colours correspond to the columns.'))+' '+scaleInfo)
-},['Изберете общ мащаб и сменете I с 2I. Какво се удвоява и какво нараства четири пъти? Защо при втори ред, равен на половината от първия, образът е най-много права?','Choose a common scale and switch from I to 2I. What doubles and what quadruples? Why is the image at most a line if row two is half of row one?'],['Страната на квадрата нараства от 1 на 2, а лицето — от 1 на 4. При втори ред, равен на половината от първия, всеки резултат има вида (t, t/2). Ако първият ред също е нулев, остава само началото.','The side length goes from 1 to 2 and the area from 1 to 4. If row two is half of row one, every result is (t, t/2). If row one is also zero, only the origin remains.']);
+
+ function thinArt(M,D){
+  const [a,b,c,d]=M,base=hypot(a,c),proj=(a*b+c*d)/base,h=D/base;
+  const scale=93,x=69,L1=base*scale,L2=proj*scale;
+  function panel(y,z){
+   const X=x+L1,W=x+L2,E=X+L2,H=-h*z*scale;
+   L(33,y,607,y,'#b3c9cc',1.8,'6 5');
+   if(D)P([[x,y],[X,y],[E,y+H],[W,y+H]],sea,2.4,'#dbf2ed',true);
+   else L(x,y,E,y,sea,6);
+   L(x,y,X,y,blue,3.8);
+   L(W,y+H,E,y+H,amber,2.5);
+   marker(x,y,5,ink);marker(E,y+H,6,sea);
+   marker(X,y,7,blue);marker(W,y+H,7,amber);
+   T(x,y-15,'O');T(X,y-15,'v',blue);T(W,y+H+29,s.m===0?'w':s.m===1?'v':'v/2',amber);
+   T(E,y+H-16,['v + w','2v','3v/2'][s.m],sea);
+   const p=s.p/100;
+   C(X*p+W*(1-p),y+H*(1-p),10,plum,'none',3);
+   if(H>36){
+    L(E+14,y,E+14,y+H,ink,1.6);
+    for(const dy of [0,H])L(E+8,y+dy,E+20,y+dy,ink,1.6);
+    T(E+25,y+H/2+6,z+'h',ink,'start')
+   }
+  }
+  T(320,30,tr('Еднакъв мащаб по двете оси','Same scale on both axes'),ink);
+  panel(89,1);
+  L(19,145,621,145,soft,1);
+  T(320,178,tr('Напречно увеличение','Normal magnification')+' · '+s.z+'×',sea);
+  panel(225,s.z);
+  T(320,393,'h '+(h?'≈ '+fmt(-h,5):'= 0')+'     |     '+s.z+'h '+(h?'≈ '+fmt(-h*s.z,5):'= 0'),ink)
+ }
+ function paint(){
+  viewH=405;
+  const M=coefficients(),[a,b,c,d]=M,D=a*d-b*c,rank=D?2:M.some(Boolean)?1:0;
+  const idn=s.mode===1?'Aₜ':s.mode===2?'A₀':s.mode===3?'ABC'[s.m]:'A';
+  const zero=!D,values=[tr('Ранг','Rank'),tr('Лице','Area')];
+  $('mxHead').innerHTML='<div class="mxMat">'+idn+' = '+matrixText(M)+'</div><div class="mxStats"><span>det '+idn+'<b>'+f(D)+'</b></span><span>'+values[1]+'<b>'+f(abs(D))+'</b></span><span>'+values[0]+'<b>'+rank+'</b></span></div>';
+  $('pic').classList.toggle('mxHandles',!s.mode);
+  let note='',main='',details='',status='',result='';
+  if(!s.mode){
+   squareArt(D,rank);
+   main=rank===0?tr('Точка','Point'):rank===1?tr('Отсечка','Segment'):tr('Успоредник','Parallelogram');
+   details=rank===0?tr('Ядрото е цялата равнина. Всички точки отиват в (0, 0).','The kernel is the whole plane. Every point maps to (0, 0).'):
+    rank===1?tr('Лилавата права е ядрото. Зеленият пунктир е образът на равнината, а дебелата отсечка — на квадрата.','The purple line is the kernel. The dashed green line is the image of the plane; the thick segment is the image of the square.'):
+    tr('Ядрото е само (0, 0). Всяка точка в равнината има точно един прообраз.','Only (0, 0) lies in the kernel. Every point in the plane has exactly one preimage.');
+   note=tr('Дръжките показват краищата на колоните. Когато са близо, пунктирите сочат точните им места. ','The handles mark the column tips. When close together, dashed leaders show their exact positions. ')+
+    (s.common?tr('Единичните отсечки в двете мрежи са еднакво дълги.','Both grids have equal unit bars.'):tr('Сравнете единичните отсечки: мащабът вдясно се променя.','Compare the unit bars: the scale on the right adjusts automatically.'));
+   if(rank===2&&hypot(a,c)&&abs(D)/hypot(a,c)<.065)details+=' '+tr('При увеличение се вижда ненулевата височина.','Magnification reveals the nonzero altitude.')+' h ≈ '+fmt(abs(D)/hypot(a,c),5);
+  }else if(s.mode===1){
+   orientationArt();
+   const [u,v]=targets[s.g],y=v/s.t;
+   main=zero?tr('Рангът спада до 1','Rank drops to 1'):tr('Единствен прообраз','Unique preimage');
+   result=zero?(v?tr('Няма прообраз.','No preimage.'):tr('Цяла права: ','A whole line: ')+'x + y = '+u):
+    idn+'⁻¹'+pair(u,v)+(Math.abs(y*1e4-Math.round(y*1e4))<1e-7?' = ':' ≈ ')+pair(u-y,y);
+   details=zero?tr('При t = 0 втората координата на всеки образ е 0. Само точките от хоризонталната ос имат прообрази.','At t = 0 every output has second coordinate zero. Only points on the horizontal axis have preimages.'):
+    tr('От ty = v намираме y = v/t. После x = u − y.','Solve ty = v for y = v/t. Then x = u − y.')+
+    (s.g===0&&abs(s.t)===.001?tr(' При 1/1000 усилването е 250 пъти по-голямо, отколкото при ¼.','At 1/1000 the amplification is 250 times that at ¼.'):'');
+   status=tr('Лилавата окръжност показва избраната цел.','The purple ring marks the selected target.');
+   note=tr('Докоснете графиката вдясно, за да изберете t. Зелено: лицето |t|. Оранжево: детерминантата t. При t ≥ 0 двете графики съвпадат.',
+    'Tap the graph on the right to choose t. Green: area |t|. Orange: determinant t. For t ≥ 0 the two graphs coincide.');
+  }else if(s.mode===2){
+   fibreArt();
+   const lo=Math.max(0,s.u-1),hi=Math.min(1,s.u),len=hi-lo;
+   const valid=lo<=hi,one=lo===hi;
+   result=valid?(one?'P = '+pair(lo,s.u-lo):f(lo)+' ≤ x ≤ '+f(hi)+'<br>y = '+f(s.u)+' − x'):tr('В квадрата няма решение.','No solution in the square.');
+   main=!valid?tr('Празен слой','Empty fibre'):one?tr('Една точка','One point'):tr('Дължина','Length')+' = '+(s.u===1?'√2':'√2 · '+f(len))+' ≈ '+f(Math.SQRT2*len);
+   details=tr('В цялата равнина решенията образуват правата x + y = u. При u = 0 тя е ядрото. Тук вземаме само частта в квадрата.','In the plane the solutions form the line x + y = u. At u = 0 this is the kernel. Here we keep only the part inside the square.');
+   status=valid?(one?tr('Слоят е само един връх.','The fibre is a single corner.'):tr('P се движи, но A₀P остава на място.','P moves while A₀P stays still.')):tr('Точката е на правата, но извън отсечката.','The target lies on the line but outside the segment.');
+   note=tr('Докоснете квадрата, за да преместите P. Графиката показва дължината на слоя за всяка стойност на u от 0 до 2. Върхът ѝ съответства на диагонала.','Tap the square to move P. The graph shows the fibre length for each u from 0 to 2. Its peak corresponds to the diagonal.');
+   const input=$('mxDeck').querySelector('[data-key="p"]');
+   input.disabled=len<=0;
+   $('mxDeck').querySelector('[data-play="p"]').disabled=len<=0;
+  }else{
+   thinArt(M,D);
+   result=['det A = −1/16<br>h = 1/(4√113)','B(1; −1) = (0; 0)','C(1; −2) = (0; 0)'][s.m];
+   main=s.m?tr('Отсечка','Segment'):tr('Тънък успоредник','Thin parallelogram');
+   details=[tr('Образите на двата края на диагонала се различават с (¼, ¼). Височината е малка, но не е нула.','The images of the diagonal endpoints differ by (¼, ¼). The altitude is small but nonzero.'),
+    tr('И двете колони са v. По целия диагонал BP = v. Образът на квадрата е отсечката от O до 2v.','Both columns equal v. Along the whole diagonal BP = v. The square maps to the segment from O to 2v.'),
+    tr('Колоните са различни, но едната е половината от другата. Образът на P се движи от v/2 до v. Лицето остава 0.','The columns differ, but one is half the other. The image of P moves from v/2 to v. The area stays zero.')][s.m];
+   note=tr('Завъртаме чертежа така, че v да сочи надясно. Горе мащабът е еднакъв по двете оси. Долу разтягаме само напречно на v. Лилавият пръстен следи образа на P.',
+   'We rotate the diagram so that v points right. The top view uses equal scales. Below, only the direction perpendicular to v is stretched. The purple ring tracks the image of P.');
+  }
+  if(s.mode===0||s.mode===3){
+   const x=s.p/100,y=1-x;
+   status='P = '+pair(x,y)+'  →  '+idn+'P = '+pair(a*x+b*y,c*x+d*y)
+  }
+  $('mxPoint').textContent=status;
+  $('mxNote').textContent=note;
+  if($('mxResult'))$('mxResult').innerHTML=result;
+  const text='<strong>'+main+'</strong>'+details;
+  if($('meters').innerHTML!==text)$('meters').innerHTML=text;
+  for(const el of document.querySelectorAll('.mxWork [data-key]'))if(+el.value!==s[el.dataset.key])el.value=s[el.dataset.key];
+  for(const el of document.querySelectorAll('[data-mx]')){
+   const {mx,val}=el.dataset;
+   el.setAttribute('aria-pressed',mx==='preset'?bases[+val].every((v,i)=>v===M[i]):s[mx]===+val)
+  }
+ }
+ return {lesson,ref,init,decode,route,controls,paint,dispatch,input,mount,stop,sync}
+})();
+scene(['Ядро и образ','Kernel and image'],'14–22',['Къде отива равнината?','Where does the plane go?'],
+ ()=>matrixLab.lesson().lead,matrixLab.init(0),matrixLab.controls,matrixLab.paint,()=>matrixLab.lesson().q,()=>matrixLab.lesson().a);
 
 // W043. Write each projected fibre as p + a cos u + b sin u.
 // In a second ellipse's basis, substitution t=tan(u/2) and clearing
@@ -2467,10 +2898,10 @@ function render(){
  $('pic').classList.toggle('tkArt',cutLab.active());
  $('pic').classList.toggle('tap',!!click);
  $('pic').innerHTML='<svg viewBox="0 0 640 '+viewH+'" role="img" aria-label="'+bi(z.heading)+'">'+draw+'</svg>';
- if(id<=1||id===6||id>=14)$('pic').firstElementChild.setAttribute('aria-describedby',id<=1?'meters cap':'meters');
+ if(id<=2||id===6||id>=14)$('pic').firstElementChild.setAttribute('aria-describedby',id<=2?'meters cap':'meters');
  for(let e of document.querySelectorAll('output')){
    const k=e.id.slice(3),exact=id===5&&k==='a'&&s.a===Math.SQRT2;
-   e.textContent=exact?'√2':(id===5&&k==='a'&&s.a===17/12?'17/12':fmt(s[k]));
+   e.textContent=id===2?fmt(s[k],4):exact?'√2':(id===5&&k==='a'&&s.a===17/12?'17/12':fmt(s[k]));
    e.parentElement.parentElement.querySelector('input').setAttribute('aria-valuetext',e.textContent);
  }
  if(id===5){
@@ -2490,15 +2921,15 @@ const glossarySections=[3,27,22,206,100,249,51,175,27,139,173,192,1,35,302,303,3
 const embedded=new URLSearchParams(location.search||'').get('embed')==='1';
 document.documentElement.classList?.toggle('labEmbed',embedded);
 let lastMessage='';
-function variantRoute(){return id===1?winding.route():cutLab.route()}
-function selectedRef(){return id===1?winding.ref():cutLab.ref()}
+function variantRoute(){return id===2?matrixLab.route():id===1?winding.route():cutLab.route()}
+function selectedRef(){return id===2?matrixLab.ref():id===1?winding.ref():cutLab.ref()}
 function studyLinks(pages){
   const n=id+1, locale=en?'en':'bg', third=thirdCut(), selected=selectedRef(), num=selected?selected.page:parseInt(pages[id],10);
   const door=$('modelDoor'),section=cutLab.active()?(s.obj===1?10:11):[3,27,20,79,79,248,50,10,245,27,7,50,2,35,12,8,35,27,48,50,4,12,79,8][id];
   door.href='index.html#'+locale+'/visual/'+section;
   door.innerHTML=tr('<b>16 нагледни модела →</b><span>Разрязвайте, слепвайте и проследявайте точки върху повърхности.</span>','<b>16 interactive models →</b><span>Cut, glue and trace points on surfaces.</span>');
   $('mapLabel').textContent=tr('Към картата','Study map');
-  $('bookLabel').textContent=tr('Учебник','Textbook')+(id<=1?tr(' · с. ',' · p. ')+num:'');
+  $('bookLabel').textContent=tr('Учебник','Textbook')+(id<=2?tr(' · с. ',' · p. ')+num:'');
   $('glossaryLabel').textContent=tr('Речник','Dictionary');
   $('toMap').href='index.html#'+locale+'/experiment/'+n+(variantRoute()?'/'+variantRoute():'');
   $('readBook').href='Topology_in_Action_Expanded_'+locale.toUpperCase()+'.pdf#page='+num;
@@ -2518,11 +2949,11 @@ function studyLinks(pages){
      (location.protocol==='file:'&&window.parent===window.top?'*':null);
   if(!target||target==='null')return;
   lastMessage=key;
-  const task=(id===1||cutLab.active())?{question:bi(scenes[id].q),solution:bi(scenes[id].a)}:{};
+  const task=(id===1||id===2||cutLab.active())?{question:bi(scenes[id].q),solution:bi(scenes[id].a)}:{};
   window.parent.postMessage({type:'topology-lab',id:n,lang:locale,third,variant,...task},target);
 }
 function show(reset=true){
- cutLab.pause();winding.pause();
+ cutLab.pause();winding.pause();matrixLab.stop();
  document.documentElement.lang=en?'en':'bg';let z=scenes[id];if(reset)s={...z.init};
  const pages=["563–565", "566–569", "570–572", "573–577", "578–582", "583–587", "588–589", "590–591", "244–245", "301", "375", "409", "11", "85", "619–621", "622–623", "625", "626–628", "629–631", "632–634", "635–637", "638–640", "641–643", "644–646"];
  const selected=selectedRef();
@@ -2535,7 +2966,7 @@ function show(reset=true){
  $('pick').setAttribute('aria-label',tr('Изберете опит','Choose an experiment'));
  $('next').setAttribute('aria-label',tr('Следващ опит','Next experiment'));
  $('prev').setAttribute('aria-label',tr('Предишен опит','Previous experiment'));
- $('details').open=false;winding.mount();refresh();
+ $('details').open=false;winding.mount();matrixLab.mount();refresh();
  try{history.replaceState(null,'','#'+(id+1)+(en?'-en':'-bg')+(!embedded&&variantRoute()?'-'+variantRoute():''))}catch{}
 }
 $('nav').onclick=e=>{let b=e.target.closest('button');if(b){id=+b.dataset.id;show();$('nav').querySelector('.sel').focus({preventScroll:true})}};
@@ -2552,6 +2983,7 @@ $('controls').onkeydown=e=>{
  e.target.step='.01';e.target.value=s.a;render()
 };
 $('controls').oninput=e=>{
+ if(id===2){matrixLab.input(e.target);return}
  if(id===1){winding.input(e.target);return}
  if(e.target.id==='letters'){
   const raw=e.target.value;s.word=raw.replace(/[^abAB]/g,'').slice(0,12);s.warn=+(s.word!==raw);s.past='';
@@ -2568,6 +3000,7 @@ $('controls').oninput=e=>{
 $('controls').onclick=e=>{
  let b=e.target.closest('button');if(!b)return;
  if(b.disabled)return;
+ if(id===2){matrixLab.dispatch(b);return}
  if(id===1){winding.chooseButton(b);return}
  let {k,v,p,bit,set,op}=b.dataset;
  if(k==='chain'&&!hasChain(+v))return;
@@ -2605,6 +3038,13 @@ window.addEventListener('hashchange',()=>{
  if(!m||+m[1]<1||+m[1]>scenes.length)return;
  const changed=+m[1]-1!==id, nextLang=m[2]?m[2]==='en':en;
  const key=m[3]||'';
+ if(+m[1]===3){
+  const cfg=matrixLab.decode(key||'square');
+  if(!cfg)return;
+  const replace=changed||(!embedded||key)&&matrixLab.route()!==(key||'square');
+  if(!replace&&nextLang===en)return;
+  id=2;en=nextLang;if(replace)s=cfg;show(false);return
+ }
  if(+m[1]===2){
   const cfg=winding.decode(key||'crossing');
   if(!cfg)return;
@@ -2620,11 +3060,13 @@ window.addEventListener('hashchange',()=>{
  if(modeChange){s={...scenes[0].init,...choice};show(false)}else show(changed);
 });
 $('lang').onclick=()=>{en=!en;show(false)};$('reset').onclick=()=>{
- if(id===1){s=winding.init(s.mode);show(false)}else show()
+ if(id===2){s=matrixLab.init(s.mode);show(false)}else if(id===1){s=winding.init(s.mode);show(false)}else show()
 };
 const initialCut=id===0&&cutLab.decode(location.hash.replace(/^#1-(en|bg)-/,''));
 const initialLoop=id===1&&winding.decode(location.hash.replace(/^#2-(en|bg)-/,''));
-if(initialLoop){s=initialLoop;show(false)}
+const initialSquare=id===2&&matrixLab.decode(location.hash.replace(/^#3-(en|bg)-/,''));
+if(initialSquare){s=initialSquare;show(false)}
+else if(initialLoop){s=initialLoop;show(false)}
 else if(initialCut){s={...scenes[0].init,...initialCut};show(false)}
 else show();
 
