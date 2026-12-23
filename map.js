@@ -1067,6 +1067,17 @@ function side(){
 }
 // Allow only known routes. PDF names, sections and page numbers are local.
 function cutTarget(key){
+ const extra=/^(third|middle)-([012])-([0-9]{1,2})$/.exec(key);
+ if(extra){
+  const third=extra[1]==='third';
+  return +extra[3]>(third?60:48)?null:third?[9,35]:[281,563]
+ }
+ const walk=/-w([0-9]{1,3})$/.exec(key);
+ if(walk){
+  if(+walk[1]>100||!+walk[1])return null;
+  key=key.slice(0,-walk[0].length);
+  if(!/^(torus|disk|klein-)/.test(key))return null
+ }
  if(key==='')return [281,563];
  if(key==='third')return [9,35];
  if(/^(torus|klein-c)-2$/.test(key)||/^(torus|disk)(-1)?$/.test(key))return [10,36];
@@ -1107,22 +1118,23 @@ function makeGuideCodec(manifest){
   11:{h:[-3,3,100],x:[-3,3,100]},
   12:{fill:binary,close:binary,rips:binary},
   13:{closed:binary,N:[2,24],a:[.05,.75,20]},
-  14:{t:angle,u:circle,third:binary},
+  14:{t:angle,u:circle,third:[0,2]},
   15:{disk:binary,end:binary,motion:[0,100]},
   16:{sep:[0,40],paint:binary},
   17:{a:[0,2],angle:[0,360,.2],part:[0,100,.1],n:binary},
   18:{degree:[-2,3],a:[0,11]},
-  19:{perm:[1234,4321],first:[1,4],lap:[0,8]},
+  19:{perm:[1234,4321],first:[1,4],lap:{stops:[0,1,2,3,4,5,6,7,8,-1,-2,-3,-4,-5,-6,-7,-8]}},
   20:{field:[0,2],a:[-4,4]},
   21:{x:[0,3],y:[0,3],n:[0,4]},
   22:{x:[0,4],merge:binary},
   23:{n:[2,2],x:[0,90],y:circle,signs:binary,constant:[0,4]},
-  24:{loop:binary,del:binary,shrink:[0,100,.2]}
+  24:{loop:binary,del:[0,2],shrink:[0,100,.2]}
  };
  function pack(n,state){
   return Object.entries(rules[n]).map(([k,r])=>{
    const v=state[k];
    if(r==='text')return 'w'+v.replace(/A/g,'c').replace(/B/g,'d').replace(/,/g,'z');
+   if(n===14&&k==='t'&&!Number.isInteger(v))return v<90?'north':'south';
    if(n===6&&k==='a'&&(v===Math.SQRT2||v===17/12))return v===Math.SQRT2?'root':'ratio';
    if(r.stops)return r.stops.indexOf(v);
    return Math.round((v-r[0])*(r[2]||1))
@@ -1137,6 +1149,10 @@ function makeGuideCodec(manifest){
     if(!/^w[abcd]{0,12}(?:z[abcd]{1,12}){0,5}$/.test(v)||(k==='word'&&v.includes('z')))return null;
     state[k]=v.slice(1).replace(/c/g,'A').replace(/d/g,'B').replace(/z/g,',');continue
    }
+   if(n===14&&k==='t'&&(v==='north'||v==='south')){
+    const angle=Math.acos(1/Math.sqrt(3))*180/Math.PI;
+    state[k]=v==='north'?angle:180-angle;continue
+   }
    if(n===6&&k==='a'&&(v==='root'||v==='ratio')){state[k]=v==='root'?Math.SQRT2:17/12;continue}
    if(!/^(?:0|[1-9]\d{0,4})$/.test(v))return null;
    if(r.stops){if(+v>=r.stops.length)return null;state[k]=r.stops[+v];continue}
@@ -1149,6 +1165,7 @@ function makeGuideCodec(manifest){
    if(((f&1)&&!has(7))||((f&2)&&!has(28))||!has([0,7,28,27][chain]))return null
   }
   if(n===19&&String(state.perm).split('').sort().join('')!=='1234')return null;
+  if(n===24&&state.loop&&state.del===2)return null;
   if(n===23&&!((state.x===54&&state.y===22)||([44,45,46,89].includes(state.x)&&state.y===0)))return null;
   return state
  }
@@ -1324,7 +1341,7 @@ const guideLinks={
    "page": 115,
    "sec": 50,
    "name": [
-    "Край на път",
+    "Краища на път",
     "Ends of a path"
    ],
    "count": 4
@@ -1880,8 +1897,8 @@ const guideLinks={
    "page": 633,
    "sec": 307,
    "name": [
-    "Ядро и кограница",
-    "Kernel vs. image"
+    "Ядро и образ",
+    "Kernel and image"
    ],
    "count": 3
   }
@@ -2041,7 +2058,7 @@ const guideLinks={
     "Без моста",
     "Remove the bridge"
    ],
-   "count": 3
+   "count": 4
   },
   {
    "key": "ends",
@@ -2059,6 +2076,7 @@ const guideCodec=makeGuideCodec(guideLinks);
 function labTarget(n,key){
  if(n>=4){
   const match=guideCodec.parse(n,key);
+  if(n===14&&match?.edited?.third===2)return [35,85];
   return match?[match.item.sec,match.item.page]:null
  }
  if(typeof key!=='string')return null;
@@ -2066,11 +2084,11 @@ function labTarget(n,key){
  if(n===3)return matrixTarget(key);
  if(n!==2)return null;
  // Turns k+5, 20(c+1.6), r%, d%, s%.
- const m=/^(crossing|shrink|snapshots|laps)(?:-v(\d{1,2})-(\d{1,2})-(\d{1,3})-(\d{1,3})-(\d{1,3}))?$/.exec(key||'crossing');
+ const m=/^(crossing|shrink|snapshots|laps)(?:-v(\d{1,2})-(\d{1,2})-(\d{1,3})-(\d{1,3})-(f?\d{1,3}))?$/.exec(key||'crossing');
  if(!m)return null;
  if(m[2]!=null){
-  const [k,c,r,d,s]=m.slice(2).map(Number);
-  if(k>10||c>64||r>100||d>100||s>100||r%5||d%5)return null;
+  const [k,c,r,d]=m.slice(2,6).map(Number),s=m[6][0]==='f'?Number(m[6].slice(1))/6:+m[6];
+  if((m[6][0]==='f'&&!s)||k>10||c>64||r>100||d>100||s>100||r%5||d%5)return null;
  }
  return [282,{crossing:566,shrink:567,snapshots:568,laps:569}[m[1]]];
 }
@@ -2084,7 +2102,7 @@ function labVariant(n){
 function player(n){
  const variant=labVariant(n);
  const suffix=variant?'-'+variant:'';
- return `<div class="labtop"><span>${icon('lab')}${t('Опит','Experiment')} ${num(n)} · ${loc(exp(n))}</span>${open('lab.html#'+n+'-'+lang+suffix,t('Отделен прозорец','Open lab')+icon('out',16))}</div><iframe title="${loc(exp(n))}" id="lab" src="lab.html?embed=1&v=24g1#${n}-${lang}${suffix}"></iframe>`
+ return `<div class="labtop"><span>${icon('lab')}${t('Опит','Experiment')} ${num(n)} · ${loc(exp(n))}</span>${open('lab.html#'+n+'-'+lang+suffix,t('Отделен прозорец','Open lab')+icon('out',16))}</div><iframe title="${loc(exp(n))}" id="lab" src="lab.html?embed=1&v=24g2#${n}-${lang}${suffix}"></iframe>`
 }
 function connect(){
  if(!root.isConnected)return;const f=$('#lab');if(!f)return;
@@ -2132,7 +2150,7 @@ function laboratory(){
  root.innerHTML=`<aside class="paths catalog"><div class="asidetitle">${t('Числена лаборатория','Numerical lab')}<span>24</span></div>
  <div class="listing">${E.map(e=>`<a href="${hash('experiment',e.id)}" ${e.id===a?'aria-current="true"':''}><span>${num(e.id)}</span>${loc(e)}</a>`).join('')}</div></aside>
  <section class="lesson" tabindex="-1" id="content"><div class="pathhead"><div class="kicker">${t('Опит','Experiment')} ${num(a)}<i></i>§${num(item.sections[0])}</div>
- ${open(pdf(pp),icon('book')+t('Учебник','Textbook')+' · '+(variant||a>=2?page(pp):pgSpan(item))+icon('out',16),'booklink')}</div>
+ ${open(pdf(pp),icon('book')+t('Учебник','Textbook')+' · '+page(pp)+icon('out',16),'booklink')}</div>
  <h1>${loc(item)}</h1>
  ${pathFor(s=>s.exp===a)}
  <div class="inlab">${player(a)}</div>
@@ -2242,7 +2260,7 @@ function labReference(data){
  if(!link||!launch)return;
  launch.href='lab.html#'+id+'-'+lang+(variant?'-'+variant:'');
  link.href=pdf(n);
- const label=t('Учебник','Textbook')+' · '+(step||variant?page(n):pgSpan(item));
+ const label=t('Учебник','Textbook')+' · ' + page(n);
  link.innerHTML=icon('book')+(step?'<span>'+label+'</span>':label)+icon('out',step?17:16);
  if(!step){
   root.querySelector('.pathhead .kicker').innerHTML=t('Опит','Experiment')+' '+num(id)+'<i></i>§'+num(chapter);
@@ -2251,18 +2269,12 @@ function labReference(data){
  const ref=root.querySelector('.ref .xref');
  ref.href=hash('section',chapter);
  ref.textContent='§'+num(chapter)+' · '+sec(chapter)[lang];
- if(variant&&id>=4&&root.querySelector('.prompt h2').textContent!==data.question)root.querySelector('#answer').open=false;
- if(variant&&!third&&typeof data.question==='string'&&typeof data.solution==='string'){
-  root.querySelector('.prompt h2').textContent=data.question;
-  root.querySelector('#answer p').textContent=data.solution;
-  return
- }
- root.querySelector('.prompt h2').textContent=third?t(
-  'Разрежете лентата на ⅓ от ширината. Къде стигате след 30 cm и след 60 cm? Защо двете крайни ивици образуват една лента?',
-  'Cut at ⅓ of the width. Where are you after 30 cm and after 60 cm? Why do the two outer strips form one band?'):step[lang];
- root.querySelector('#answer p').textContent=third?t(
-  'След 30 cm стигате до B. Шевът ви отвежда на другия пунктир и след още 30 cm се връщате в A. Той свързва крайните ивици в една двустранна лента. Средната остава лента на Мьобиус. Двете са зацепени.',
-  'After 30 cm you reach B. The seam takes you to the other dashed line. Another 30 cm brings you back to A. The seam joins the outer strips into a single two-sided band. The middle strip remains a Möbius band. The two bands are linked.'):step['ans'+lang.toUpperCase()];
+ const title=root.querySelector('.prompt h2');
+ const question=typeof data.question==='string'?data.question:step[lang];
+ const solution=typeof data.solution==='string'?data.solution:step['ans'+lang.toUpperCase()];
+ if(title.textContent!==question)root.querySelector('#answer').open=false;
+ title.textContent=question;
+ root.querySelector('#answer p').textContent=solution;
 }
 window.addEventListener('message',e=>{
  const frame=$('#lab');
