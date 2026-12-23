@@ -1091,7 +1091,976 @@ function matrixTarget(key){
  }
  return [283,page];
 }
+// Route fields are numeric grid values, not expressions. A link can restore an
+// example, a numbered step or a student's edited settings, in either language.
+function makeGuideCodec(manifest){
+ const binary=[0,1],circle=[0,360],angle=[0,180];
+ // [min,max,scale (grid units per unit)] or an explicit set of stops.
+ const rules={
+  4:{n:[2,18],x:[-90,90],y:circle,signs:binary},
+  5:{t:angle,u:circle,b:circle,south:binary},
+  6:{a:[0,2.1,100],t:circle},
+  7:{e:[0,31],f:[0,3],chain:[0,3]},
+  8:{h:[-3.5,3.5,10]},
+  9:{v:binary,r:[.55,1,100],t:[0,360,10],N:{stops:[24,360,3600]},half:binary},
+  10:{word:'text',past:'text'},
+  11:{h:[-3,3,100],x:[-3,3,100]},
+  12:{fill:binary,close:binary,rips:binary},
+  13:{closed:binary,N:[2,24],a:[.05,.75,20]},
+  14:{t:angle,u:circle,third:binary},
+  15:{disk:binary,end:binary,motion:[0,100]},
+  16:{sep:[0,40],paint:binary},
+  17:{a:[0,2],angle:[0,360,.2],part:[0,100,.1],n:binary},
+  18:{degree:[-2,3],a:[0,11]},
+  19:{perm:[1234,4321],first:[1,4],lap:[0,8]},
+  20:{field:[0,2],a:[-4,4]},
+  21:{x:[0,3],y:[0,3],n:[0,4]},
+  22:{x:[0,4],merge:binary},
+  23:{n:[2,2],x:[0,90],y:circle,signs:binary,constant:[0,4]},
+  24:{loop:binary,del:binary,shrink:[0,100,.2]}
+ };
+ function pack(n,state){
+  return Object.entries(rules[n]).map(([k,r])=>{
+   const v=state[k];
+   if(r==='text')return 'w'+v.replace(/A/g,'c').replace(/B/g,'d').replace(/,/g,'z');
+   if(n===6&&k==='a'&&(v===Math.SQRT2||v===17/12))return v===Math.SQRT2?'root':'ratio';
+   if(r.stops)return r.stops.indexOf(v);
+   return Math.round((v-r[0])*(r[2]||1))
+  }).join('-')
+ }
+ function unpack(n,text){
+  const values=text.split('-'),entries=Object.entries(rules[n]),state={};
+  if(values.length!==entries.length)return null;
+  for(const [i,[k,r]] of entries.entries()){
+   const v=values[i];
+   if(r==='text'){
+    if(!/^w[abcd]{0,12}(?:z[abcd]{1,12}){0,5}$/.test(v)||(k==='word'&&v.includes('z')))return null;
+    state[k]=v.slice(1).replace(/c/g,'A').replace(/d/g,'B').replace(/z/g,',');continue
+   }
+   if(n===6&&k==='a'&&(v==='root'||v==='ratio')){state[k]=v==='root'?Math.SQRT2:17/12;continue}
+   if(!/^(?:0|[1-9]\d{0,4})$/.test(v))return null;
+   if(r.stops){if(+v>=r.stops.length)return null;state[k]=r.stops[+v];continue}
+   const value=+(r[0]+Number(v)/(r[2]||1)).toFixed(8);
+   if(value<r[0]||value>r[1])return null;
+   state[k]=value
+  }
+  if(n===7){
+   const {e,f,chain}=state,has=m=>(e&m)===m;
+   if(((f&1)&&!has(7))||((f&2)&&!has(28))||!has([0,7,28,27][chain]))return null
+  }
+  if(n===19&&String(state.perm).split('').sort().join('')!=='1234')return null;
+  if(n===23&&!((state.x===54&&state.y===22)||([44,45,46,89].includes(state.x)&&state.y===0)))return null;
+  return state
+ }
+ function parse(n,key){
+  const list=manifest[n];
+  if(!Array.isArray(list)||typeof key!=='string'||key.length>170)return null;
+  if(!key)key=list[0].key;
+  const m=/^([a-z][a-z0-9-]*?)(?:-s([1-9]))?(?:-v([a-z0-9-]+))?$/.exec(key);
+  if(!m)return null;
+  const index=list.findIndex(v=>v.key===m[1]),item=list[index],step=+(m[2]||1)-1;
+  if(!item||step>=item.count)return null;
+  const edited=m[3]?unpack(n,m[3]):null;
+  if(m[3]&&!edited)return null;
+  return {index,step,item,edited}
+ }
+ const snap=(n,k,value)=>{
+  const r=rules[n][k],scale=r[2]||1;
+  return +(r[0]+Math.round((value-r[0])*scale)/scale).toFixed(8)
+ };
+ return {pack,parse,snap}
+}
+
+const guideLinks={
+ "4": [
+  {
+   "key": "pairs",
+   "page": 573,
+   "sec": 284,
+   "name": [
+    "Двойки слоеве",
+    "Pairs of fibres"
+   ],
+   "count": 4
+  },
+  {
+   "key": "over",
+   "page": 574,
+   "sec": 284,
+   "name": [
+    "Коя е отгоре?",
+    "Which is on top?"
+   ],
+   "count": 3
+  },
+  {
+   "key": "tangent",
+   "page": 575,
+   "sec": 284,
+   "name": [
+    "Обща допирателна",
+    "Common tangent"
+   ],
+   "count": 3
+  },
+  {
+   "key": "zoom",
+   "page": 576,
+   "sec": 284,
+   "name": [
+    "Скритият минус",
+    "Hidden minus sign"
+   ],
+   "count": 4
+  }
+ ],
+ "5": [
+  {
+   "key": "latitude",
+   "page": 578,
+   "sec": 285,
+   "name": [
+    "Една обиколка",
+    "One circuit"
+   ],
+   "count": 3
+  },
+  {
+   "key": "fringes",
+   "page": 579,
+   "sec": 285,
+   "name": [
+    "Светло и тъмно",
+    "Bright and dark"
+   ],
+   "count": 4
+  },
+  {
+   "key": "reference",
+   "page": 581,
+   "sec": 285,
+   "name": [
+    "Опорното рамо",
+    "Reference arm"
+   ],
+   "count": 3
+  },
+  {
+   "key": "pole",
+   "page": 582,
+   "sec": 285,
+   "name": [
+    "Последният градус",
+    "The last degree"
+   ],
+   "count": 4
+  }
+ ],
+ "6": [
+  {
+   "key": "merge",
+   "page": 583,
+   "sec": 286,
+   "name": [
+    "Двоен корен",
+    "Double root"
+   ],
+   "count": 3
+  },
+  {
+   "key": "ellipse",
+   "page": 585,
+   "sec": 286,
+   "name": [
+    "Обход на елипсата",
+    "Around the ellipse"
+   ],
+   "count": 5
+  },
+  {
+   "key": "threshold",
+   "page": 586,
+   "sec": 286,
+   "name": [
+    "Прагът 1,5",
+    "Threshold at 1.5"
+   ],
+   "count": 3
+  },
+  {
+   "key": "tail",
+   "page": 584,
+   "sec": 286,
+   "name": [
+    "След 26 стъпки",
+    "Beyond step 26"
+   ],
+   "count": 3
+  }
+ ],
+ "7": [
+  {
+   "key": "diagonal",
+   "page": 588,
+   "sec": 287,
+   "name": [
+    "Диагоналът",
+    "The diagonal"
+   ],
+   "count": 4
+  },
+  {
+   "key": "classes",
+   "page": 589,
+   "sec": 287,
+   "name": [
+    "Четири цикъла",
+    "Four cycles"
+   ],
+   "count": 4
+  },
+  {
+   "key": "corner",
+   "page": 115,
+   "sec": 50,
+   "name": [
+    "Край на път",
+    "Ends of a path"
+   ],
+   "count": 4
+  },
+  {
+   "key": "island",
+   "page": 116,
+   "sec": 51,
+   "name": [
+    "Изолиран връх",
+    "Isolated vertex"
+   ],
+   "count": 3
+  }
+ ],
+ "8": [
+  {
+   "key": "shore",
+   "page": 590,
+   "sec": 288,
+   "name": [
+    "Два еднакви бряга",
+    "Matching shores"
+   ],
+   "count": 3
+  },
+  {
+   "key": "split",
+   "page": 371,
+   "sec": 178,
+   "name": [
+    "Разделяне",
+    "Splitting"
+   ],
+   "count": 3
+  },
+  {
+   "key": "node",
+   "page": 591,
+   "sec": 288,
+   "name": [
+    "Седло отблизо",
+    "Saddle close-up"
+   ],
+   "count": 3
+  },
+  {
+   "key": "cap",
+   "page": 372,
+   "sec": 178,
+   "name": [
+    "Последната шапка",
+    "The final cap"
+   ],
+   "count": 4
+  }
+ ],
+ "9": [
+  {
+   "key": "indices",
+   "page": 243,
+   "sec": 108,
+   "name": [
+    "Три нули",
+    "Three zeros"
+   ],
+   "count": 3
+  },
+  {
+   "key": "rim",
+   "page": 244,
+   "sec": 108,
+   "name": [
+    "Нула на ръба",
+    "Zero on the rim"
+   ],
+   "count": 3
+  },
+  {
+   "key": "samples",
+   "page": 245,
+   "sec": 108,
+   "name": [
+    "360 снимки",
+    "360 snapshots"
+   ],
+   "count": 3
+  },
+  {
+   "key": "shift",
+   "page": 245,
+   "sec": 108,
+   "name": [
+    "Половин стъпка",
+    "Half a step"
+   ],
+   "count": 4
+  }
+ ],
+ "10": [
+  {
+   "key": "backtrack",
+   "page": 298,
+   "sec": 138,
+   "name": [
+    "По същия път",
+    "Backtracking"
+   ],
+   "count": 3
+  },
+  {
+   "key": "order",
+   "page": 300,
+   "sec": 139,
+   "name": [
+    "Ред на стъпките",
+    "Order of deletion"
+   ],
+   "count": 5
+  },
+  {
+   "key": "cards",
+   "page": 301,
+   "sec": 139,
+   "name": [
+    "Три карти",
+    "Three cards"
+   ],
+   "count": 4
+  },
+  {
+   "key": "commutator",
+   "page": 302,
+   "sec": 140,
+   "name": [
+    "Два брояча",
+    "Two counters"
+   ],
+   "count": 5
+  }
+ ],
+ "11": [
+  {
+   "key": "saddle",
+   "page": 375,
+   "sec": 178,
+   "name": [
+    "През седлото",
+    "Across the saddle"
+   ],
+   "count": 3
+  },
+  {
+   "key": "near-node",
+   "page": 374,
+   "sec": 178,
+   "name": [
+    "Под лупа",
+    "Under a lens"
+   ],
+   "count": 4
+  },
+  {
+   "key": "scan",
+   "page": 373,
+   "sec": 178,
+   "name": [
+    "От край до край",
+    "Scan one loop"
+   ],
+   "count": 4
+  },
+  {
+   "key": "summit",
+   "page": 591,
+   "sec": 288,
+   "name": [
+    "Към върха",
+    "To the summit"
+   ],
+   "count": 3
+  }
+ ],
+ "12": [
+  {
+   "key": "survival",
+   "page": 409,
+   "sec": 192,
+   "name": [
+    "Същият отвор?",
+    "The same hole?"
+   ],
+   "count": 3
+  },
+  {
+   "key": "barcode",
+   "page": 407,
+   "sec": 192,
+   "name": [
+    "Прочети баркода",
+    "Read the barcode"
+   ],
+   "count": 3
+  },
+  {
+   "key": "euler",
+   "page": 409,
+   "sec": 192,
+   "name": [
+    "Ръб или лице?",
+    "Edge or face?"
+   ],
+   "count": 3
+  },
+  {
+   "key": "rips",
+   "page": 401,
+   "sec": 190,
+   "name": [
+    "Правило на Рипс",
+    "Rips rule"
+   ],
+   "count": 3
+  }
+ ],
+ "13": [
+  {
+   "key": "escape",
+   "page": 11,
+   "sec": 1,
+   "name": [
+    "Все остава нещо",
+    "A gap remains"
+   ],
+   "count": 3
+  },
+  {
+   "key": "threshold",
+   "page": 11,
+   "sec": 1,
+   "name": [
+    "Точно на границата",
+    "At the threshold"
+   ],
+   "count": 3
+  },
+  {
+   "key": "sensor",
+   "page": 10,
+   "sec": 1,
+   "name": [
+    "Обхват на датчик",
+    "Sensor range"
+   ],
+   "count": 3
+  },
+  {
+   "key": "finite",
+   "page": 12,
+   "sec": 1,
+   "name": [
+    "Колко множества?",
+    "How many sets?"
+   ],
+   "count": 3
+  }
+ ],
+ "14": [
+  {
+   "key": "poles",
+   "page": 84,
+   "sec": 35,
+   "name": [
+    "До полюса",
+    "To the pole"
+   ],
+   "count": 3
+  },
+  {
+   "key": "equator",
+   "page": 82,
+   "sec": 35,
+   "name": [
+    "По екватора",
+    "On the equator"
+   ],
+   "count": 5
+  },
+  {
+   "key": "latitude",
+   "page": 85,
+   "sec": 35,
+   "name": [
+    "По паралела",
+    "Along a parallel"
+   ],
+   "count": 3
+  },
+  {
+   "key": "height",
+   "page": 85,
+   "sec": 35,
+   "name": [
+    "Трето показание",
+    "A third reading"
+   ],
+   "count": 4
+  }
+ ],
+ "15": [
+  {
+   "key": "split",
+   "page": 619,
+   "sec": 302,
+   "name": [
+    "Две посоки",
+    "Two directions"
+   ],
+   "count": 3
+  },
+  {
+   "key": "endpoint",
+   "page": 619,
+   "sec": 302,
+   "name": [
+    "Краят на отсечка",
+    "An endpoint"
+   ],
+   "count": 3
+  },
+  {
+   "key": "puncture",
+   "page": 621,
+   "sec": 302,
+   "name": [
+    "Пробит диск",
+    "Punctured disc"
+   ],
+   "count": 3
+  },
+  {
+   "key": "half-disc",
+   "page": 65,
+   "sec": 27,
+   "name": [
+    "На ръба на диска",
+    "On the rim"
+   ],
+   "count": 3
+  }
+ ],
+ "16": [
+  {
+   "key": "coincidence",
+   "page": 623,
+   "sec": 303,
+   "name": [
+    "Една или две?",
+    "One or two?"
+   ],
+   "count": 3
+  },
+  {
+   "key": "lens",
+   "page": 622,
+   "sec": 303,
+   "name": [
+    "Общата леща",
+    "The lens"
+   ],
+   "count": 3
+  },
+  {
+   "key": "tangent",
+   "page": 623,
+   "sec": 303,
+   "name": [
+    "При допир",
+    "At tangency"
+   ],
+   "count": 3
+  },
+  {
+   "key": "components",
+   "page": 622,
+   "sec": 303,
+   "name": [
+    "Какво пропускаме?",
+    "What is missing?"
+   ],
+   "count": 3
+  }
+ ],
+ "17": [
+  {
+   "key": "ray",
+   "page": 625,
+   "sec": 304,
+   "name": [
+    "Колко стъпки?",
+    "How many steps?"
+   ],
+   "count": 3
+  },
+  {
+   "key": "offset",
+   "page": 89,
+   "sec": 36,
+   "name": [
+    "Изместено начало",
+    "Off centre"
+   ],
+   "count": 3
+  },
+  {
+   "key": "no-direction",
+   "page": 625,
+   "sec": 304,
+   "name": [
+    "Без посока",
+    "No direction"
+   ],
+   "count": 4
+  },
+  {
+   "key": "retract",
+   "page": 624,
+   "sec": 304,
+   "name": [
+    "От диск към кълбо",
+    "Disc to ball"
+   ],
+   "count": 3
+  }
+ ],
+ "18": [
+  {
+   "key": "order",
+   "page": 626,
+   "sec": 305,
+   "name": [
+    "Ред на действията",
+    "Order matters"
+   ],
+   "count": 3
+  },
+  {
+   "key": "zero",
+   "page": 626,
+   "sec": 305,
+   "name": [
+    "Когато L = 0",
+    "When L = 0"
+   ],
+   "count": 3
+  },
+  {
+   "key": "sign",
+   "page": 628,
+   "sec": 305,
+   "name": [
+    "Знакът на L",
+    "The sign of L"
+   ],
+   "count": 3
+  },
+  {
+   "key": "levels",
+   "page": 627,
+   "sec": 305,
+   "name": [
+    "Целите нива",
+    "Integer levels"
+   ],
+   "count": 3
+  }
+ ],
+ "19": [
+  {
+   "key": "circuit",
+   "page": 629,
+   "sec": 306,
+   "name": [
+    "Четири етажа",
+    "Four floors"
+   ],
+   "count": 5
+  },
+  {
+   "key": "swap",
+   "page": 630,
+   "sec": 306,
+   "name": [
+    "Смяна на краища",
+    "Swap two ends"
+   ],
+   "count": 3
+  },
+  {
+   "key": "stabilizer",
+   "page": 631,
+   "sec": 306,
+   "name": [
+    "Кога се връщам?",
+    "Return times"
+   ],
+   "count": 4
+  },
+  {
+   "key": "relabel",
+   "page": 631,
+   "sec": 306,
+   "name": [
+    "Нови номера",
+    "New labels"
+   ],
+   "count": 3
+  }
+ ],
+ "20": [
+  {
+   "key": "double",
+   "page": 632,
+   "sec": 307,
+   "name": [
+    "Удвояване",
+    "Which are doubles?"
+   ],
+   "count": 3
+  },
+  {
+   "key": "parity",
+   "page": 634,
+   "sec": 307,
+   "name": [
+    "Един и същ клас",
+    "The same class"
+   ],
+   "count": 4
+  },
+  {
+   "key": "coefficients",
+   "page": 634,
+   "sec": 307,
+   "name": [
+    "Смяна на числата",
+    "Change the scalars"
+   ],
+   "count": 3
+  },
+  {
+   "key": "kernel",
+   "page": 633,
+   "sec": 307,
+   "name": [
+    "Ядро и кограница",
+    "Kernel vs. image"
+   ],
+   "count": 3
+  }
+ ],
+ "21": [
+  {
+   "key": "torus",
+   "page": 635,
+   "sec": 308,
+   "name": [
+    "От ръб до лице",
+    "Edge to face"
+   ],
+   "count": 3
+  },
+  {
+   "key": "mixed",
+   "page": 637,
+   "sec": 308,
+   "name": [
+    "Окръжност и сфера",
+    "Circle and sphere"
+   ],
+   "count": 3
+  },
+  {
+   "key": "six",
+   "page": 636,
+   "sec": 308,
+   "name": [
+    "Шест генератора",
+    "Six generators"
+   ],
+   "count": 3
+  },
+  {
+   "key": "eight",
+   "page": 636,
+   "sec": 308,
+   "name": [
+    "Тор или осморка?",
+    "Torus or eight?"
+   ],
+   "count": 4
+  }
+ ],
+ "22": [
+  {
+   "key": "paths",
+   "page": 638,
+   "sec": 309,
+   "name": [
+    "Първият път",
+    "The first path"
+   ],
+   "count": 4
+  },
+  {
+   "key": "relation",
+   "page": 640,
+   "sec": 309,
+   "name": [
+    "Три маршрута",
+    "Three round trips"
+   ],
+   "count": 3
+  },
+  {
+   "key": "sphere",
+   "page": 639,
+   "sec": 309,
+   "name": [
+    "От окръжност до сфера",
+    "Circle to sphere"
+   ],
+   "count": 3
+  },
+  {
+   "key": "poles",
+   "page": 640,
+   "sec": 309,
+   "name": [
+    "Слети полюси",
+    "Glued poles"
+   ],
+   "count": 3
+  }
+ ],
+ "23": [
+  {
+   "key": "signs",
+   "page": 641,
+   "sec": 310,
+   "name": [
+    "Знаци и брой",
+    "Signs and counts"
+   ],
+   "count": 3
+  },
+  {
+   "key": "tangent",
+   "page": 575,
+   "sec": 284,
+   "name": [
+    "Обща допирателна",
+    "Common tangent"
+   ],
+   "count": 3
+  },
+  {
+   "key": "empty",
+   "page": 642,
+   "sec": 310,
+   "name": [
+    "Празни слоеве",
+    "Empty fibres"
+   ],
+   "count": 3
+  },
+  {
+   "key": "powers",
+   "page": 643,
+   "sec": 310,
+   "name": [
+    "След степенуване",
+    "After a power map"
+   ],
+   "count": 3
+  }
+ ],
+ "24": [
+  {
+   "key": "bridge",
+   "page": 646,
+   "sec": 311,
+   "name": [
+    "Скъсете моста",
+    "Shorten the bridge"
+   ],
+   "count": 3
+  },
+  {
+   "key": "loop",
+   "page": 644,
+   "sec": 311,
+   "name": [
+    "Малка окръжност",
+    "Shrinking circle"
+   ],
+   "count": 4
+  },
+  {
+   "key": "remove",
+   "page": 27,
+   "sec": 6,
+   "name": [
+    "Без моста",
+    "Remove the bridge"
+   ],
+   "count": 3
+  },
+  {
+   "key": "ends",
+   "page": 646,
+   "sec": 311,
+   "name": [
+    "Липсващ край",
+    "Missing endpoint"
+   ],
+   "count": 3
+  }
+ ]
+};
+const guideCodec=makeGuideCodec(guideLinks);
 function labTarget(n,key){
+ if(n>=4){
+  const match=guideCodec.parse(n,key);
+  return match?[match.item.sec,match.item.page]:null
+ }
  if(typeof key!=='string')return null;
  if(n===1)return cutTarget(key);
  if(n===3)return matrixTarget(key);
@@ -1115,7 +2084,7 @@ function labVariant(n){
 function player(n){
  const variant=labVariant(n);
  const suffix=variant?'-'+variant:'';
- return `<div class="labtop"><span>${icon('lab')}${t('Опит','Experiment')} ${num(n)} · ${loc(exp(n))}</span>${open('lab.html#'+n+'-'+lang+suffix,t('Отделен прозорец','Open lab')+icon('out',16))}</div><iframe title="${loc(exp(n))}" id="lab" src="lab.html?embed=1#${n}-${lang}${suffix}"></iframe>`
+ return `<div class="labtop"><span>${icon('lab')}${t('Опит','Experiment')} ${num(n)} · ${loc(exp(n))}</span>${open('lab.html#'+n+'-'+lang+suffix,t('Отделен прозорец','Open lab')+icon('out',16))}</div><iframe title="${loc(exp(n))}" id="lab" src="lab.html?embed=1&v=24g1#${n}-${lang}${suffix}"></iframe>`
 }
 function connect(){
  if(!root.isConnected)return;const f=$('#lab');if(!f)return;
@@ -1163,7 +2132,7 @@ function laboratory(){
  root.innerHTML=`<aside class="paths catalog"><div class="asidetitle">${t('Числена лаборатория','Numerical lab')}<span>24</span></div>
  <div class="listing">${E.map(e=>`<a href="${hash('experiment',e.id)}" ${e.id===a?'aria-current="true"':''}><span>${num(e.id)}</span>${loc(e)}</a>`).join('')}</div></aside>
  <section class="lesson" tabindex="-1" id="content"><div class="pathhead"><div class="kicker">${t('Опит','Experiment')} ${num(a)}<i></i>§${num(item.sections[0])}</div>
- ${open(pdf(pp),icon('book')+t('Учебник','Textbook')+' · '+(variant||a===2||a===3?page(pp):pgSpan(item))+icon('out',16),'booklink')}</div>
+ ${open(pdf(pp),icon('book')+t('Учебник','Textbook')+' · '+(variant||a>=2?page(pp):pgSpan(item))+icon('out',16),'booklink')}</div>
  <h1>${loc(item)}</h1>
  ${pathFor(s=>s.exp===a)}
  <div class="inlab">${player(a)}</div>
@@ -1201,6 +2170,10 @@ function search(){
  visuals.forEach(id=>{const s=visualQuestion(id);push(models.get(id),hash('visual',id),t('Модел','Model')+' · §'+id,[s.bg,s.en,sec(id).bg,sec(id).en,'§'+id,...(id===3?['Мьобиус','Мебиус','Möbius','Moebius','Mobius','разрязване','лента','strip']:[])])});
  E.forEach(e=>push(e,hash('experiment',e.id),t('Опит','Experiment')+' '+e.id,[e.questionBg,e.questionEn,'опит '+e.id,'lab '+e.id,'experiment '+e.id]));
  if(q){
+ for(const [number,items] of Object.entries(guideLinks))for(const item of items){
+  const e=exp(+number);
+  push({bg:item.name[0],en:item.name[1]},hash('experiment',+number)+'/'+item.key,t('Опит ','Experiment ')+number+' · '+page(item.page),[e.bg,e.en,'§'+item.sec],.12)
+ }
  GLOSSARY.forEach(g=>push(g,gloss(g.id),t('Речник','Glossary'),g.aliases||[]));
  S.forEach(s=>push(s,hash('section',s.id),'§'+num(s.id)+' · '+pgSpan(s),['§'+s.id,'§'+num(s.id),'§ '+s.id],.1));
  C.forEach(c=>push(c,hash('section',c.first),t('Глава','Chapter')+' '+c.roman))
@@ -1278,6 +2251,7 @@ function labReference(data){
  const ref=root.querySelector('.ref .xref');
  ref.href=hash('section',chapter);
  ref.textContent='§'+num(chapter)+' · '+sec(chapter)[lang];
+ if(variant&&id>=4&&root.querySelector('.prompt h2').textContent!==data.question)root.querySelector('#answer').open=false;
  if(variant&&!third&&typeof data.question==='string'&&typeof data.solution==='string'){
   root.querySelector('.prompt h2').textContent=data.question;
   root.querySelector('#answer p').textContent=data.solution;
@@ -1296,7 +2270,7 @@ window.addEventListener('message',e=>{
  // A local file can report an opaque origin. Web embeds must be same-origin.
  if(e.origin!==location.origin&&!(location.protocol==='file:'&&e.origin==='null'))return;
  if(e.data?.type==='topology-lab'&&e.data.lang===lang){
-  if(e.data.id===3||e.data.id===2||(e.data.id===1&&typeof e.data.third==='boolean'))labReference(e.data);
+  if((Number.isInteger(e.data.id)&&e.data.id>=4&&e.data.id<=24)||e.data.id===3||e.data.id===2||(e.data.id===1&&typeof e.data.third==='boolean'))labReference(e.data);
   return
  }
  if(e.data?.type!=='topology-height')return;

@@ -201,13 +201,99 @@ html.labEmbed,html.labEmbed body{background:transparent}
  .mxLine{padding:8px;gap:7px}.mxLine .pair{gap:4px;flex-wrap:wrap}
  #mxMenu small{font-size:11px}
 }
+/* A short visual sequence for each experiment, with a second view for comparisons. */
+#gMenu:not([hidden]){display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:12px 0}
+#gMenu button{display:grid;grid-template-columns:1fr auto;align-content:space-between;align-items:center;text-align:left;gap:4px 8px;line-height:1.28;min-width:0;font-size:14px;padding:10px 12px;border:1px solid #c1d3d2;box-shadow:0 2px 3px #18384004}
+#gMenu small{font-size:12px;font-variant-numeric:tabular-nums;color:#326069}
+#gMenu button:before{content:attr(data-index);font-size:11px;font-weight:700;letter-spacing:.08em;color:#08746d}
+#gMenu span{grid-column:1/-1;font-weight:650;overflow-wrap:anywhere}
+#gMenu button[aria-pressed=true]{background:#154355;color:white;border-color:#154355}
+#gMenu button[aria-pressed=true] small,#gMenu button[aria-pressed=true]:before{color:#bce9e7}
+.gOn .view{justify-content:flex-start;align-self:start;min-width:0}
+.gOn .work{align-items:start}
+.gOn #pic svg{max-height:none}
+.gOn #pic svg text,#gRef svg text,#gBig svg text{font-size:16px}
+#gBench{background:#f2f8f6;padding:10px 14px;border-bottom:1px solid var(--lab-line)}
+#gTools,.gTransport,.gActions,#gBigTop,.gCheckTop,#gOptions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+#gTools,#gBigTop,.gCheckTop{justify-content:space-between}
+#gTools button,#gOptions button,#gClose{font-size:14px;color:#114c55;font-weight:600;line-height:1.3;min-height:37px;padding:7px 10px}
+#gTools #gPlay,#gPin[aria-pressed=true]{color:white;background:#066d68;border:1px solid #066d68}
+#gTools #gPlay{min-width:89px}
+#gTools #gBack,#gTools #gNext,#gClose{font-size:21px;line-height:1;padding:5px 10px;min-width:36px}
+#gNote{margin:8px 0 1px;font-size:14px;line-height:1.5;color:#20465a;min-height:3em;overflow-wrap:anywhere}
+#gCount{font-size:14px;font-weight:650;min-width:40px;text-align:center;font-variant-numeric:tabular-nums}
+#gFrames{display:grid;grid-template-columns:minmax(0,1fr);align-items:center}
+#gFrames.compare{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+#gFrames[hidden],#gRef[hidden],#gLiveTop[hidden],#gMenu[hidden],#gBench[hidden],#gBar[hidden],#gCheck[hidden]{display:none}
+#gRef,#gLive{min-width:0}
+#gRef{border-right:1px solid #d5e0df}
+.gFigTop{padding:7px;text-align:center;font-size:12px;color:#075e61;font-weight:650;background:#eff8f5}
+#gRef .gFigTop{color:#92401d;background:#fcf1e7}
+.gMetric{font-variant-numeric:tabular-nums;text-align:center;font-size:13px;font-weight:600;overflow-wrap:anywhere;padding:4px 8px 10px;color:#154355}
+#gBar{padding:5px 13px 10px}
+#gFilm{display:grid;gap:6px;grid-template-columns:repeat(var(--steps),minmax(0,1fr))}
+#gFilm button{position:relative;min-width:0;font-size:11px;line-height:1;padding:4px 3px;border:1px solid #c5d6d3;background:#fafcfb}
+#gFilm button span{display:inline-grid;place-items:center;position:absolute;top:3px;left:3px;min-width:17px;height:17px;background:#d9ebe7;color:#19535a;border-radius:4px;font-weight:bold}
+#gFilm button[aria-pressed=true]{box-shadow:inset 0 0 0 1.5px #08746d;background:#eff9f6;border-color:#08746d}
+#gFilm button[aria-pressed=true] span{background:#08746d;color:white}
+#gFilm svg{height:clamp(42px,6.8vw,64px);pointer-events:none}
+#gFilm button:hover{border-color:var(--lab-sea);background:#eff7f5}
+#gRead a{font-size:13px;overflow-wrap:anywhere}
+#gRead a:first-child{font-weight:700}
+#gRead a:after{content:" ↗";font-weight:500}
+#gCheck{padding:15px 18px;margin:15px 0 6px;border:1px solid var(--lab-line);background:#fff;border-radius:12px}
+.gCheckTop b{font-size:12px;text-transform:uppercase;letter-spacing:.09em;color:var(--lab-sea)}
+.gCheckTop span{color:#59707a;font-size:13px}
+#gQuiz{font-weight:560;margin:6px 0 11px}
+#gOptions button[aria-pressed=true]{background:#ffefe1;color:#833d20;border-color:#b86433}
+#gOptions button.right[aria-pressed=true]{background:#daefe8;border-color:#077264;color:#075343}
+#gFeedback:not(:empty){font-size:15px;line-height:1.52;margin-top:12px}
+#gFeedback strong{color:#91421e}
+#gFeedback.ok strong{color:#086554}
+#gBig{width:min(96vw,1280px);max-width:96vw;padding:0;border:1px solid var(--lab-line);border-radius:12px;color:var(--lab-ink);max-height:94vh}
+#gBigTop{position:sticky;top:0;z-index:1;background:var(--lab-fog);padding:10px 16px}
+#gBigImage{overflow:auto;max-height:calc(94vh - 64px)}
+#gBigImage svg{min-width:590px;max-width:1120px;margin:auto}
+#gBig::backdrop{background:#0b2836a8}
+@media(max-width:850px){#gMenu:not([hidden]){grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}#gMenu button{font-size:13px;gap:3px;padding:7px 10px}.gOn .view{width:100%}}
+@media(max-width:579px){
+ #gFrames.compare{grid-template-columns:minmax(0,1fr)}#gRef{border:0;border-bottom:1px solid var(--lab-line)}
+ #gBench,#gCheck{padding:10px}#gTools{gap:7px}#gTools button{min-height:38px;font-size:13px}
+ #gTools #gPlay{min-width:77px}#gCount{font-size:13px}
+ #gNote{font-size:13px;min-height:0}#gBar{padding:6px 9px 10px}#gFilm{gap:4px}#gFilm button{padding:6px 1px 3px}#gFilm button span{font-size:10px;min-width:13px;height:13px;top:1px;left:1px}
+ #gMenu small{font-size:11px}#gOptions button{flex:auto}
+ #gRead{gap:6px 10px}#gRead a{font-size:12px}
+}
+@media(prefers-reduced-motion:no-preference){#gFilm button{transition:box-shadow .16s,background .16s}}
+
+#gOriginal{margin:14px 0 0;padding-top:10px;border-top:1px solid var(--lab-line);font-size:14px;line-height:1.55}#gOriginal p{max-width:65rem;margin:8px 0}.gOn #gPlay{font-variant-emoji:text}
+
 </style>
 <header><div class="brand"><svg viewBox="0 0 50 50" fill="none" stroke-width="4"><ellipse cx="19" cy="24" rx="12" ry="20" transform="rotate(-35 19 24)" stroke="#187e7d"/><ellipse cx="31" cy="25" rx="12" ry="20" transform="rotate(35 31 25)" stroke="#dc753d"/><path d="M22 13 Q26 16 31 24" stroke="#187e7d"/></svg><div><div id="brand"></div><div class="sub" id="author"></div></div></div><div id="links" role="navigation">
   <a id="toMap" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg><span id="mapLabel"></span></a>
   <a id="readBook" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-3-2-7-2-10-1v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1v14"/></svg><span id="bookLabel"></span></a>
   <a id="openGlossary" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 18V5c0-1 .9-2 2-2h12v14H7a2 2 0 0 0 0 4h12M9 7h6m-6 4h4"/></svg><span id="glossaryLabel"></span></a>
 </div><button id="lang"></button></header>
-<main><a class="modeldoor" id="modelDoor"></a><nav id="nav"></nav><div id="compact"><button id="prev">←</button><select id="pick"></select><button id="next">→</button></div><div class="tag" id="tag"></div><h1 id="title"></h1><div id="mxMenu" role="group" hidden></div><div id="loopMenu" role="group" hidden></div><p class="lead" id="lead"></p><div class="work"><div class="view"><div id="mxHead" hidden></div><div id="wLegend" hidden></div><div id="pic"></div><div id="mxDeck" hidden></div><div id="loopDeck" hidden></div><div id="cap"></div></div><aside><div class="pair"><b id="act"></b><button id="reset"></button></div><div id="controls"></div><div id="meters" aria-live="polite"></div></aside></div><div class="question"><div id="task"></div><details id="details"><summary id="hint"></summary><div id="solve"></div></details></div><footer id="foot"></footer></main>
+<main><a class="modeldoor" id="modelDoor"></a><nav id="nav"></nav><div id="compact"><button id="prev">←</button><select id="pick"></select><button id="next">→</button></div><div class="tag" id="tag"></div><h1 id="title"></h1><div id="mxMenu" role="group" hidden></div><div id="loopMenu" role="group" hidden></div><section id="gMenu" role="group" hidden></section><p class="lead" id="lead"></p><div class="work"><div class="view"><div id="mxHead" hidden></div><div id="wLegend" hidden></div><section id="gBench" hidden>
+ <div id="gTools">
+  <div class="gTransport">
+   <button id="gPlay"></button><button id="gBack">‹</button><span id="gCount"></span><button id="gNext">›</button>
+  </div>
+  <div class="gActions">
+   <button id="gPin"></button><button id="gZoom"></button>
+  </div>
+ </div>
+ <div id="gNote" aria-live="polite"></div>
+</section><div id="gFrames" hidden><div id="gRef" hidden></div><div id="gLive"><div id="gLiveTop" class="gFigTop" hidden></div><div class="gMetric" id="gLiveMetric" hidden></div></div></div><div id="pic"></div><div id="gBar" hidden>
+ <div id="gFilm" role="group"></div>
+ <div id="gRead" class="tkLinks"></div>
+</div><div id="mxDeck" hidden></div><div id="loopDeck" hidden></div><div id="cap"></div></div><aside><div class="pair"><b id="act"></b><button id="reset"></button></div><div id="controls"></div><div id="meters" aria-live="polite"></div></aside></div><div class="question"><div id="task"></div><details id="details"><summary id="hint"></summary><div id="solve"></div></details></div><section id="gCheck" hidden>
+ <div class="gCheckTop"><b id="gLabel"></b><span id="gCheckTopic"></span></div>
+ <div id="gQuiz"></div><div id="gOptions"></div><div id="gFeedback" role="status"></div>
+ <details id="gOriginal"><summary id="gWhy"></summary><p id="gIntro"></p><b id="gTry"></b><p id="gExplain"></p></details>
+</section>
+<dialog id="gBig"><div id="gBigTop"><b id="gBigName"></b><button id="gClose">×</button></div><div id="gBigImage"></div></dialog>
+<footer id="foot"></footer></main>
 <script>"use strict";
 const $=s=>document.getElementById(s),pi=Math.PI,tau=2*pi,{sin,cos,sqrt,abs,hypot}=Math,
  ink='#193f51',teal='#15847f',gold='#d57035',blue='#3b64ab',vio='#8054a0',soft='#aac4c7',pale='#e3f3ef';
@@ -227,7 +313,8 @@ const choose=(k,options)=>`<div class="btns">${options.map((t,i)=>btn(k,t,i)).jo
 const opt=(k,t,os)=>`<label>${t}<select data-key="${k}">${os.map((v,i)=>`<option value="${i}" ${s[k]===i?'selected':''}>${v}</option>`).join("")}</select></label>`
 const scenes=[];
 let viewH=385;
-function report(head,txt,caption){$('meters').innerHTML='<strong>'+head+'</strong>'+txt;$('cap').innerHTML=caption}
+let previewReport=null;
+function report(head,txt,caption){if(previewReport){previewReport.head=head;return}$('meters').innerHTML='<strong>'+head+'</strong>'+txt;$('cap').innerHTML=caption}
 function scene(title,refs,heading,lead,init,controls,art,q,a){scenes.push({title,refs,heading,lead,init,controls,art,q,a})}
 const surfaces=()=>[tr('Лента на Мьобиус','Möbius band'),tr('Тор','Torus'),tr('Бутилка на Клайн','Klein bottle')];
 // The same half-twisted surface as the diagram on p. 35. The two
@@ -2086,7 +2173,7 @@ scene(['Свободни думи','Free words'],'139',
  ()=>'<label>'+tr('Въведете дума','Enter a word')+' · A = a⁻¹, B = b⁻¹<input id="letters" type="text" spellcheck="false" autocapitalize="off" autocomplete="off" maxlength="12" value="'+s.word+'"></label><div class="btns">'+['abA','aAa','b','abBAab'].map(w=>'<button data-op="'+w+'">'+pretty(w)+'</button>').join('')+'</div><div id="pairs"></div>',
  ()=>{
  let w=s.word, n=w.length, step=Math.min(68,506/(n||1)),left=320-n*step/2;
- $('pairs').innerHTML=pairs();
+ if(!previewReport)$('pairs').innerHTML=pairs();
  T(320,29,tr('Съседни взаимно обратни букви','Adjacent inverse letters'));
  if(!n)T(320,81,tr('Празната дума','The empty word'),teal);
  for(let i=0;i<n;i++){
@@ -2114,7 +2201,7 @@ scene(['Свободни думи','Free words'],'139',
  T(320,363,p.map((v,i)=>(i+1)+' → '+v).join('     ·     '));
  const name={'123':'id','132':'(23)','213':'(12)','231':'(123)','312':'(132)','321':'(13)'}[p.join('')];
  report(s.warn?tr('Допустими са a, A, b, B','Use a, A, b or B'):tr('Съкратена дума: ','Reduced word: ')+pretty(normal(w)),
- tr('Пермутация: ','Permutation: ')+name+'<br>'+tr('Възможни съкращения сега: ','Available cancellations: ')+pairsAt.length,
+ tr('Пермутация: ','Permutation: ')+name+'<br>'+tr('Броячи (a, b)','Counters (a, b)')+': ('+[...'ab'].map(c=>[...w].reduce((n,x)=>n+(x===c)-(x===c.toUpperCase()),0)).join(', ')+')<br>'+tr('Възможни съкращения сега: ','Available cancellations: ')+pairsAt.length,
  tr('Оранжевите черти под буквите сочат допустимите двойки. Изберете двойка по номерата. В книгата стъпките следват една след друга отляво надясно. Тук буквите стоят както в думата, затова тръгнете отдясно. При abA оранжевата карта минава през 1 → 2 → 3 → 3. Всяка транспозиция е обратна на себе си.','Orange bars under the letters mark legal pairs. Choose a pair by its positions. In print the steps run from left to right in time order. Here the letters stay in written order, so start on the right. For abA the orange card follows 1 → 2 → 3 → 3. Each transposition is its own inverse.'))
  },['Можем ли да изтрием външните букви на aba⁻¹? А ако две думи дадат еднаква пермутация, непременно ли са равни?','Can we delete the outer letters of aba⁻¹? If two words give the same permutation, must they be equal?'],
  ['Не. Между a и a⁻¹ стои b. Освен това aba⁻¹ дава (13), а b дава (23). Различните образи доказват неравенство. Обратното не следва: aa дава тъждествената пермутация, но е непразна съкратена дума.','No. The b separates a and a⁻¹. Also, aba⁻¹ gives (13) while b gives (23). Different images establish inequality. The converse fails: aa induces the identity permutation but is a nonempty reduced word.']);
@@ -2659,7 +2746,7 @@ scene(['Монодромия','Monodromy'],'306',
  const a=String(s.perm).split('');
  return sets([['perm:2341','(1234)'],['perm:2143','(12)(34)'],['perm:2314','(123)(4)'],['perm:1234','id']])+
  tr('Размени образите на:','Swap destinations of:')+
- sets([0,1,2].map(j=>{const b=a.slice();[b[j],b[j+1]]=[b[j+1],b[j]];return ['perm:'+b.join(''),(j+1)+' ↔ '+(j+2)]}))+
+ sets([[0,1],[1,2],[2,3],[0,2],[1,3],[0,3]].map(([j,k])=>{const b=a.slice();[b[j],b[k]]=[b[k],b[j]];return ['perm:'+b.join(''),(j+1)+' ↔ '+(k+1)]}))+
  range('first',tr('Начален лист','Start sheet'),1,4)+range('lap',tr('Обиколки','Laps'),0,8)
  },
  ()=>{
@@ -2818,8 +2905,9 @@ scene(['Инвариант на Хопф','Hopf invariant'],'310',
  ['Избираме две регулярни стойности на изображението на Хопф. Техните прообрази са окръжностите от опит 4. Сменете проекцията. Бройте със знаци и делете на две.',
   'Choose two regular values of the Hopf map. Their inverse images are the circles in experiment 4. Change the projection. Count with signs and divide by two.'],
  {n:2,x:54,y:22,signs:1,constant:0},
- ()=>sets([['x:54,y:22,constant:0','54°, 22°'],['x:45,y:0,constant:0','45°, 0°'],['x:89,y:0,constant:0','89°, 0°'],['constant:1',tr('Постоянно изображение','Constant map')]]),
+ ()=>sets([['x:54,y:22,constant:0,signs:1','54°, 22°'],...[44,45,46,89].map(v=>['x:'+v+',y:0,constant:0,signs:1',v+'°, 0°']),['x:89,y:0,constant:0,signs:0',tr('Скрий знаците при 89°','Hide signs at 89°')],['constant:1',tr('Постоянно изображение','Constant map')],['constant:2','u ↦ u²'],['constant:3','u ↦ u³'],['constant:4','u ↦ u⁴']]),
  ()=>{
+ if(s.constant>=2)return hopfDouble();
  if(s.constant){
    T(320,48,'f : S³ → S²');C(320,190,115,teal,pale);el(320,190,115,31,soft);
    for(const [x,y,t,c] of [[255,180,'a',teal],[386,180,'b',gold],[326,106,'q',vio]]){dot(x,y,c,8);T(x+21,y+6,t,c)}
@@ -2832,9 +2920,10 @@ scene(['Инвариант на Хопф','Hopf invariant'],'310',
  scenes[3].art();
  const bad=s.x===45;
  const labels=bad?tr('Обща допирателна. Сменете проекцията, преди да броите.','There is a common tangent. Change the projection before counting.'):
-  s.x===54?'|(+1 + 1)/2| = 1':'|(+1 + 1 − 1 + 1)/2| = 1';
+  s.x===89&&!s.signs?tr('Кое пресичане има отрицателен знак?','Which crossing has a negative sign?'):
+  (s.x===54||s.x===44)?'|(+1 + 1)/2| = 1':'|(+1 + 1 − 1 + 1)/2| = 1';
  report('|H(f)| = 1',labels+'<br>'+tr('Числото се отнася до цялото изображение f: S³ → S².','The number belongs to the entire map f: S³ → S².'),
-   tr('Виждате една и съща двойка слоеве. При 89° увеличението разкрива едно отрицателно пресичане. При 45° локалното правило за знак не е приложимо. В §310 същият модул се получава от едно напречно пресичане на окръжност с диск.',
+   s.x===89&&!s.signs?tr('Вижте увеличението. Проверете предположението си с бутона „89°, 0°“.','Inspect the inset. Select “89°, 0°” to check your prediction.'):tr('Виждате една и съща двойка слоеве. При 89° увеличението разкрива едно отрицателно пресичане. При 45° локалното правило за знак не е приложимо. В §310 същият модул се получава от едно напречно пресичане на окръжност с диск.',
       'This is one and the same pair of fibres. At 89° the inset reveals one negative crossing. At 45° the local sign rule fails. Section 310 obtains the same magnitude by intersecting a circle transversely with a disc once.'))
  },
  ['Защо не можем да деформираме изображението на Хопф до постоянно?','Why can the Hopf map not be deformed to a constant map?'],
@@ -2883,22 +2972,5269 @@ scene(['Свиване на подграф','Collapsing a subgraph'],'311',
 })();
 
 
+// Route fields are numeric grid values, not expressions. A link can restore an
+// example, a numbered step or a student's edited settings, in either language.
+function makeGuideCodec(manifest){
+ const binary=[0,1],circle=[0,360],angle=[0,180];
+ // [min,max,scale (grid units per unit)] or an explicit set of stops.
+ const rules={
+  4:{n:[2,18],x:[-90,90],y:circle,signs:binary},
+  5:{t:angle,u:circle,b:circle,south:binary},
+  6:{a:[0,2.1,100],t:circle},
+  7:{e:[0,31],f:[0,3],chain:[0,3]},
+  8:{h:[-3.5,3.5,10]},
+  9:{v:binary,r:[.55,1,100],t:[0,360,10],N:{stops:[24,360,3600]},half:binary},
+  10:{word:'text',past:'text'},
+  11:{h:[-3,3,100],x:[-3,3,100]},
+  12:{fill:binary,close:binary,rips:binary},
+  13:{closed:binary,N:[2,24],a:[.05,.75,20]},
+  14:{t:angle,u:circle,third:binary},
+  15:{disk:binary,end:binary,motion:[0,100]},
+  16:{sep:[0,40],paint:binary},
+  17:{a:[0,2],angle:[0,360,.2],part:[0,100,.1],n:binary},
+  18:{degree:[-2,3],a:[0,11]},
+  19:{perm:[1234,4321],first:[1,4],lap:[0,8]},
+  20:{field:[0,2],a:[-4,4]},
+  21:{x:[0,3],y:[0,3],n:[0,4]},
+  22:{x:[0,4],merge:binary},
+  23:{n:[2,2],x:[0,90],y:circle,signs:binary,constant:[0,4]},
+  24:{loop:binary,del:binary,shrink:[0,100,.2]}
+ };
+ function pack(n,state){
+  return Object.entries(rules[n]).map(([k,r])=>{
+   const v=state[k];
+   if(r==='text')return 'w'+v.replace(/A/g,'c').replace(/B/g,'d').replace(/,/g,'z');
+   if(n===6&&k==='a'&&(v===Math.SQRT2||v===17/12))return v===Math.SQRT2?'root':'ratio';
+   if(r.stops)return r.stops.indexOf(v);
+   return Math.round((v-r[0])*(r[2]||1))
+  }).join('-')
+ }
+ function unpack(n,text){
+  const values=text.split('-'),entries=Object.entries(rules[n]),state={};
+  if(values.length!==entries.length)return null;
+  for(const [i,[k,r]] of entries.entries()){
+   const v=values[i];
+   if(r==='text'){
+    if(!/^w[abcd]{0,12}(?:z[abcd]{1,12}){0,5}$/.test(v)||(k==='word'&&v.includes('z')))return null;
+    state[k]=v.slice(1).replace(/c/g,'A').replace(/d/g,'B').replace(/z/g,',');continue
+   }
+   if(n===6&&k==='a'&&(v==='root'||v==='ratio')){state[k]=v==='root'?Math.SQRT2:17/12;continue}
+   if(!/^(?:0|[1-9]\d{0,4})$/.test(v))return null;
+   if(r.stops){if(+v>=r.stops.length)return null;state[k]=r.stops[+v];continue}
+   const value=+(r[0]+Number(v)/(r[2]||1)).toFixed(8);
+   if(value<r[0]||value>r[1])return null;
+   state[k]=value
+  }
+  if(n===7){
+   const {e,f,chain}=state,has=m=>(e&m)===m;
+   if(((f&1)&&!has(7))||((f&2)&&!has(28))||!has([0,7,28,27][chain]))return null
+  }
+  if(n===19&&String(state.perm).split('').sort().join('')!=='1234')return null;
+  if(n===23&&!((state.x===54&&state.y===22)||([44,45,46,89].includes(state.x)&&state.y===0)))return null;
+  return state
+ }
+ function parse(n,key){
+  const list=manifest[n];
+  if(!Array.isArray(list)||typeof key!=='string'||key.length>170)return null;
+  if(!key)key=list[0].key;
+  const m=/^([a-z][a-z0-9-]*?)(?:-s([1-9]))?(?:-v([a-z0-9-]+))?$/.exec(key);
+  if(!m)return null;
+  const index=list.findIndex(v=>v.key===m[1]),item=list[index],step=+(m[2]||1)-1;
+  if(!item||step>=item.count)return null;
+  const edited=m[3]?unpack(n,m[3]):null;
+  if(m[3]&&!edited)return null;
+  return {index,step,item,edited}
+ }
+ const snap=(n,k,value)=>{
+  const r=rules[n][k],scale=r[2]||1;
+  return +(r[0]+Math.round((value-r[0])*scale)/scale).toFixed(8)
+ };
+ return {pack,parse,snap}
+}
+
+const guides={
+ "4": [
+  {
+   "key": "pairs",
+   "name": [
+    "Двойки слоеве",
+    "Pairs of fibres"
+   ],
+   "page": 573,
+   "more": 178,
+   "lead": [
+    "Представете си, че нанизвате цветни халки. Колко двойки можете да отделите за сравнение?",
+    "Imagine adding coloured rings. How many different pairs can you pick out?"
+   ],
+   "q": [
+    "Ако броят на слоевете нарасне от три на шест, ще се удвои ли броят на двойките?",
+    "If you increase the number of fibres from three to six, will the number of pairs double?"
+   ],
+   "a": [
+    "При три слоя има 3 двойки, а при шест са 15. Всеки от n слоя може да се съчетае с n − 1 други. Така броим всяка двойка два пъти и получаваме n(n − 1)/2. Различните слоеве нямат обща точка: една точка не може да има два образа.",
+    "Three fibres give 3 pairs, six give 15. Each of n fibres can be paired with n − 1 others. That counts every pair twice, giving n(n − 1)/2. Distinct fibres are disjoint: a point cannot have two images."
+   ],
+   "steps": [
+    [
+     {
+      "n": 2
+     },
+     "Двете халки образуват една двойка.",
+     "The two rings make one pair."
+    ],
+    [
+     {
+      "n": 3
+     },
+     "Всяка халка участва в две от трите двойки.",
+     "Each ring belongs to two of the three pairs."
+    ],
+    [
+     {
+      "n": 6
+     },
+     "Бройте двойките халки, а не пресичанията на екрана.",
+     "Count pairs of rings, not crossings on the screen."
+    ],
+    [
+     {
+      "n": 18
+     },
+     "Дори когато дъгите се сливат на екрана, двойките са точно 153.",
+     "Even when arcs blur together on screen there are exactly 153 pairs."
+    ]
+   ],
+   "sec": 284,
+   "read": [
+    "Как се разслоява тримерната сфера?",
+    "How does the three-sphere fibre over a sphere?"
+   ],
+   "count": 4
+  },
+  {
+   "key": "over",
+   "name": [
+    "Коя е отгоре?",
+    "Which is on top?"
+   ],
+   "page": 574,
+   "more": 430,
+   "lead": [
+    "На двете пресичания намерете прекъснатата нишка. Първо проследете другата.",
+    "At each crossing find the strand with a gap. Follow the other one first."
+   ],
+   "q": [
+    "Ако размените горната и долната нишка само при едното пресичане на рисунката, какво число на зацепване ще получите?",
+    "If you swap the upper and lower strands at just one crossing in the drawing, what linking number will you get?"
+   ],
+   "a": [
+    "При 54° и 22° двата знака са +1. Размяната на нишките на едно място разменя двата стълба на съответната детерминанта и сменя знака ѝ. Получаваме (1 − 1)/2 = 0. Това е промяна на зацепването, каквато само със завъртане на изгледа не можем да постигнем.",
+    "At 54° and 22° both signs are +1. Swapping the strands at one crossing exchanges the columns of its determinant and reverses its sign. This gives (1 − 1)/2 = 0. Rotating the view alone cannot produce that change in linking."
+   ],
+   "steps": [
+    [
+     {
+      "n": 2,
+      "x": 54,
+      "y": 22,
+      "signs": 0
+     },
+     "Започнете от стрелките и определете знаците, преди да ги проверите.",
+     "Use the arrows to predict the signs before checking."
+    ],
+    [
+     {
+      "n": 2,
+      "x": 54,
+      "y": 22,
+      "signs": 1
+     },
+     "Проверете под чертежа: (+1 + 1)/2 = 1.",
+     "Check the reading below the drawing: (+1 + 1)/2 = 1."
+    ],
+    [
+     {
+      "n": 2,
+      "x": 30,
+      "y": 0
+     },
+     "Погледът се промени. Проследете коя от двете дъги минава отзад на всяко място.",
+     "The view has changed. Which arc passes behind at each crossing?"
+    ]
+   ],
+   "sec": 284,
+   "read": [
+    "Какъв знак има едно кръстосване?",
+    "What sign does a crossing have?"
+   ],
+   "count": 3
+  },
+  {
+   "key": "tangent",
+   "name": [
+    "Обща допирателна",
+    "Common tangent"
+   ],
+   "page": 575,
+   "more": 577,
+   "lead": [
+    "Следете увеличения участък вдясно от центъра на проекцията при промяна на наклона само с два градуса.",
+    "Watch the enlarged area to the right of the projection centre as you change the tilt by just two degrees."
+   ],
+   "q": [
+    "Ако две дъги имат обща допирателна, непременно ли остават от една и съща страна една спрямо друга?",
+    "Must two arcs sharing a tangent stay on the same side of one another?"
+   ],
+   "a": [
+    "Не. При 45° над хоризонталната ос зелената дъга е вдясно от оранжевата, а под нея е вляво. Дъгите си разменят местата, но допирателните им са успоредни. Детерминантата е нула: за да приложим правилото за знаците, променяме наклона.",
+    "No. At 45° the teal arc is to the right of the orange arc above the axis and to its left below. They switch sides, but the tangent vectors are parallel. Their determinant vanishes, so we change the tilt before using the sign rule."
+   ],
+   "steps": [
+    [
+     {
+      "n": 2,
+      "x": 44,
+      "y": 0
+     },
+     "При 44° виждате две пресичания, едното в увеличението.",
+     "At 44° there are two crossings, one in the close-up."
+    ],
+    [
+     {
+      "n": 2,
+      "x": 45,
+      "y": 0
+     },
+     "Сравнете хоризонталните сечения при Y = 0,2 и Y = −0,2.",
+     "Compare the horizontal slices at Y = 0.2 and Y = −0.2."
+    ],
+    [
+     {
+      "n": 2,
+      "x": 46,
+      "y": 0
+     },
+     "В увеличението вече има три пресичания. Колко са общо?",
+     "The close-up now contains three crossings. How many are there in all?"
+    ]
+   ],
+   "sec": 284,
+   "read": [
+    "Две пресичания на хартия",
+    "Two crossings on paper"
+   ],
+   "count": 3
+  },
+  {
+   "key": "zoom",
+   "name": [
+    "Скритият минус",
+    "Hidden minus sign"
+   ],
+   "page": 576,
+   "more": 573,
+   "lead": [
+    "Върнете се с един градус назад от изгледа, в който двете окръжности приличат на отсечки.",
+    "Back off one degree from the view in which both circles look like line segments."
+   ],
+   "q": [
+    "Щом в увеличението се виждат четири пресичания, защо числото на зацепване не е две?",
+    "If the close-up shows four crossings, why is the linking number not two?"
+   ],
+   "a": [
+    "Вдясно завъртането от горната допирателна към долната по по-късата дъга е по часовниковата стрелка. Там знакът е −1, а на останалите три места е +1. Половината от сбора е 1. При точно 90° всяка окръжност се проектира върху двойно обходена отсечка и правилото е неприложимо.",
+    "On the right the shorter rotation from the overstrand tangent to the understrand tangent is clockwise. That sign is −1; the other three are +1. Half the sum is 1. At exactly 90° each circle projects to a segment traced twice, so the rule does not apply."
+   ],
+   "steps": [
+    [
+     {
+      "n": 2,
+      "x": 90,
+      "y": 0
+     },
+     "В центъра се наслагват няколко точки. Тук не броим знаци.",
+     "Several points project to the centre. Do not count signs here."
+    ],
+    [
+     {
+      "n": 2,
+      "x": 89,
+      "y": 0,
+      "signs": 0
+     },
+     "В увеличението потърсете завъртането по часовниковата стрелка.",
+     "Look for the clockwise rotation in the close-up."
+    ],
+    [
+     {
+      "n": 2,
+      "x": 89,
+      "y": 0,
+      "signs": 1
+     },
+     "Извадете един от трите плюса и разделете сбора на две.",
+     "Subtract one from three, then halve the result."
+    ],
+    [
+     {
+      "n": 2,
+      "x": 54,
+      "y": 22,
+      "signs": 1
+     },
+     "Остават две пресичания със същия сбор на знаците.",
+     "Two crossings remain, with the same signed sum."
+    ]
+   ],
+   "sec": 284,
+   "read": [
+    "Две пресичания на хартия",
+    "Two crossings on paper"
+   ],
+   "count": 4
+  }
+ ],
+ "5": [
+  {
+   "key": "latitude",
+   "name": [
+    "Една обиколка",
+    "One circuit"
+   ],
+   "page": 578,
+   "more": 220,
+   "lead": [
+    "Следете състояние със спин ½ по паралела с полярен ъгъл θ = 60°. Динамичната фаза е компенсирана.",
+    "Follow a spin-½ state around the latitude at polar angle θ = 60°. The dynamical phase has been cancelled."
+   ],
+   "q": [
+    "Когато посоката на полето се върне в началото, ще съвпаднат ли двете стрелки при β = 0°?",
+    "When the field direction returns to its starting point, will the arrows coincide at β = 0°?"
+   ],
+   "a": [
+    "Не. Пълната обиколка огражда телесен ъгъл Ω = 2π(1 − cos 60°) = π. Фазата на Бери е γ = −Ω/2 = −π/2. Двете амплитуди са перпендикулярни като стрелки в комплексната равнина и P = ½. Преди затварянето отчитаме фаза спрямо избран представител.",
+    "No. The full circuit encloses solid angle Ω = 2π(1 − cos 60°) = π. The Berry phase is γ = −Ω/2 = −π/2. The amplitudes are perpendicular as arrows in the complex plane and P = ½. Before the loop closes the phase is relative to the chosen representative."
+   ],
+   "steps": [
+    [
+     {
+      "u": 0
+     },
+     "Още няма движение и стрелките съвпадат.",
+     "There is no motion yet and the arrows coincide."
+    ],
+    [
+     {
+      "u": 180
+     },
+     "На половината път отчитаме αₙ = −π/4 спрямо северния представител.",
+     "Halfway round, the phase relative to the northern representative is αₙ = −π/4."
+    ],
+    [
+     {
+      "u": 360
+     },
+     "Посоката се върна, но оранжевата стрелка сочи надолу.",
+     "The direction is back, but the orange arrow points down."
+    ]
+   ],
+   "smooth": [
+    "u"
+   ],
+   "sec": 285,
+   "read": [
+    "Една обиколка с различен край",
+    "One circuit with a different endpoint"
+   ],
+   "count": 3
+  },
+  {
+   "key": "fringes",
+   "name": [
+    "Светло и тъмно",
+    "Bright and dark"
+   ],
+   "page": 579,
+   "more": 578,
+   "lead": [
+    "Запазете затворения път при θ = 60° и въртете само оранжевата стрелка чрез добавената фаза β.",
+    "Keep the closed path at θ = 60° and rotate just the orange arrow using the extra phase β."
+   ],
+   "q": [
+    "Кога нулевата разлика на фазите дава най-силен сигнал и кога самият сигнал изчезва?",
+    "When does zero phase difference give the strongest signal, and when does the signal itself vanish?"
+   ],
+   "a": [
+    "Двете амплитуди имат дължина ½. При β = 90° допълнителната фаза компенсира γ = −90° и дължината на сбора е 1. При β = 270° разликата е 180° и стрелките се унищожават. Вероятността е квадратът на дължината на сбора.",
+    "The two amplitudes each have length ½. At β = 90° the added phase cancels γ = −90° and the sum has length 1. At β = 270° the difference is 180° and the arrows cancel. The probability is the squared length of their sum."
+   ],
+   "steps": [
+    [
+     {
+      "b": 0
+     },
+     "При прав ъгъл между стрелките половината лента е запълнена.",
+     "With the arrows at right angles the bar is half full."
+    ],
+    [
+     {
+      "b": 90
+     },
+     "Стрелките се покриват: двете половини дават единица.",
+     "The arrows coincide: the two halves add to one."
+    ],
+    [
+     {
+      "b": 180
+     },
+     "Оранжевата стрелка сочи нагоре. Сравнете с началната вероятност.",
+     "The orange arrow points up. Compare with the initial probability."
+    ],
+    [
+     {
+      "b": 270
+     },
+     "Сега стрелките са противоположни.",
+     "The arrows now point in opposite directions."
+    ]
+   ],
+   "smooth": [
+    "b"
+   ],
+   "sec": 285,
+   "read": [
+    "Кога двете амплитуди взаимно се унищожават?",
+    "When do the amplitudes cancel?"
+   ],
+   "count": 4
+  },
+  {
+   "key": "reference",
+   "name": [
+    "Опорното рамо",
+    "Reference arm"
+   ],
+   "page": 581,
+   "more": 219,
+   "lead": [
+    "Спрете по средата на екватора при φ = 180°. Променете подготовката на първото рамо.",
+    "Stop halfway around the equator at φ = 180°. Change the preparation of the first arm."
+   ],
+   "q": [
+    "Как е възможно при един и същ краен лъч да измерим и P = 1, и P = 0?",
+    "How can the same final ray give both P = 1 and P = 0?"
+   ],
+   "a": [
+    "При β = 90° второто рамо дава v. В първото подготвяме v или −v, така че сборът на приносите е v или 0. Сменяме относителната фаза на реално подготвените рамена. Умножаването на двете с общ фазов множител не би променило P.",
+    "At β = 90° the second arm gives v. The first is prepared as v or −v, so the contributions sum to v or 0. We change the relative phase of the prepared arms. Multiplying both by a common phase factor would leave P unchanged."
+   ],
+   "steps": [
+    [
+     {
+      "t": 90,
+      "u": 180,
+      "b": 0,
+      "south": 0
+     },
+     "При северния избор и β = 0° стрелките са перпендикулярни.",
+     "With the northern choice and β = 0° the arrows are perpendicular."
+    ],
+    [
+     {
+      "t": 90,
+      "u": 180,
+      "b": 90,
+      "south": 0
+     },
+     "Добавете 90°: двата приноса сочат надясно.",
+     "Add 90°: both contributions point right."
+    ],
+    [
+     {
+      "t": 90,
+      "u": 180,
+      "b": 90,
+      "south": 1
+     },
+     "Сменете само първото рамо. Екранът отново подравнява синята стрелка надясно.",
+     "Change only the first arm. The display again aligns the blue arrow to the right."
+    ]
+   ],
+   "sec": 285,
+   "read": [
+    "Как окръжност от вектори става едно квантово състояние?",
+    "How does a circle of vectors become one quantum state?"
+   ],
+   "count": 3
+  },
+  {
+   "key": "pole",
+   "name": [
+    "Последният градус",
+    "The last degree"
+   ],
+   "page": 582,
+   "more": 580,
+   "lead": [
+    "Сравнете два начина да се приближите до южния полюс при φ = 180° и β = 0°.",
+    "Compare two ways of approaching the south pole with φ = 180° and β = 0°."
+   ],
+   "q": [
+    "Какво се променя при скока на P от почти нула до единица между 179° и 180°?",
+    "What changes when P jumps from almost zero to one between 179° and 180°?"
+   ],
+   "a": [
+    "На южния полюс всички географски дължини дават една точка. Северният представител клони към (0, −1) по избрания меридиан, а моделът използва (0, 1) на полюса. Така се сменя опорното рамо. Южният избор клони към (0, 1) и скок няма.",
+    "At the south pole all longitudes give one point. The northern representative tends to (0, −1) along this meridian, but the model uses (0, 1) at the pole. That changes the reference arm. The southern choice tends to (0, 1) with no jump."
+   ],
+   "steps": [
+    [
+     {
+      "t": 179,
+      "u": 180,
+      "south": 0
+     },
+     "Северната карта дава почти пълно взаимно унищожаване.",
+     "The northern chart gives almost complete cancellation."
+    ],
+    [
+     {
+      "t": 180,
+      "u": 180,
+      "south": 0
+     },
+     "На полюса пътят е постоянен и P = 1.",
+     "At the pole the path is constant and P = 1."
+    ],
+    [
+     {
+      "t": 179,
+      "u": 180,
+      "south": 1
+     },
+     "Върнете се на 179° с южния представител. Сигналът е почти максимален.",
+     "Go back to 179° with the southern representative. The signal is nearly maximal."
+    ],
+    [
+     {
+      "t": 180,
+      "u": 180,
+      "south": 1
+     },
+     "Този път сигналът достига максимума без скок.",
+     "This time the signal reaches its maximum without a jump."
+    ]
+   ],
+   "sec": 285,
+   "read": [
+    "Кога двете амплитуди взаимно се унищожават?",
+    "When do the amplitudes cancel?"
+   ],
+   "count": 4
+  }
+ ],
+ "6": [
+  {
+   "key": "merge",
+   "name": [
+    "Двоен корен",
+    "Double root"
+   ],
+   "page": 583,
+   "more": 587,
+   "lead": [
+    "Приближете двата оранжеви корена на Pₐ(z) = z² − az + ½, докато се слеят.",
+    "Bring the two orange roots of Pₐ(z) = z² − az + ½ together."
+   ],
+   "q": [
+    "Ако корените съвпаднат, ще престане ли редицата да затихва?",
+    "Will the sequence stop decaying when the roots coincide?"
+   ],
+   "a": [
+    "При a = √2 дискриминантата a² − 2 се анулира, но двойният корен r = 1/√2 е вътре в единичния диск. За началните данни (0, 1) получаваме xₖ = krᵏ⁻¹ за k ≥ 1. Степента на r надделява над множителя k и редицата клони към нула.",
+    "At a = √2 the discriminant a² − 2 vanishes, but the double root r = 1/√2 is inside the unit disk. For initial data (0, 1), xₖ = krᵏ⁻¹ for k ≥ 1. The power of r beats the factor k, so the sequence tends to zero."
+   ],
+   "steps": [
+    [
+     {
+      "a": 1.41
+     },
+     "Вижте двата спрегнати корена от двете страни на реалната ос.",
+     "The conjugate roots lie on opposite sides of the real axis."
+    ],
+    [
+     {
+      "a": 1.4142135623730951
+     },
+     "Двойният контур означава два съвпадащи корена.",
+     "The double ring denotes two coincident roots."
+    ],
+    [
+     {
+      "a": 1.4166666666666667
+     },
+     "Корените са ⅔ и ¾. Проверете сумата и произведението им.",
+     "The roots are ⅔ and ¾. Check their sum and product."
+    ]
+   ],
+   "sec": 286,
+   "read": [
+    "Двоен корен и асимптотична устойчивост",
+    "A double root and asymptotic stability"
+   ],
+   "count": 3
+  },
+  {
+   "key": "ellipse",
+   "name": [
+    "Обход на елипсата",
+    "Around the ellipse"
+   ],
+   "page": 585,
+   "more": 511,
+   "lead": [
+    "Следете синята точка при един обход на единичната окръжност и нейния образ върху елипсата.",
+    "Follow the blue point once round the unit circle and its image on the ellipse."
+   ],
+   "q": [
+    "Защо едно навиване на елипсата около нулата означава два корена в диска?",
+    "Why does one turn of the ellipse around zero mean two roots inside the disk?"
+   ],
+   "a": [
+    "При a = 1 елипсата Pₐ(z)/z = (3/2)cos t − 1 + (i/2)sin t обхваща нулата и се обхожда обратно на часовниковата стрелка. За да получим Pₐ(z), умножаваме по z. Неговият оборот добавя още един. По принципа на аргумента получаваме два корена с кратностите им.",
+    "At a = 1 the ellipse Pₐ(z)/z = (3/2)cos t − 1 + (i/2)sin t surrounds zero and runs counterclockwise. To recover Pₐ(z), multiply by z. Its turn adds one more. The argument principle therefore counts two roots with multiplicity."
+   ],
+   "steps": [
+    [
+     {
+      "a": 1,
+      "t": 0
+     },
+     "Десният връх е при ½, вдясно от нулата.",
+     "The right vertex is at ½, to the right of zero."
+    ],
+    [
+     {
+      "a": 1,
+      "t": 90
+     },
+     "На четвърт оборот образът е −1 + i/2.",
+     "A quarter turn gives −1 + i/2."
+    ],
+    [
+     {
+      "a": 1,
+      "t": 180
+     },
+     "Сега сме в левия връх при −5/2.",
+     "We are now at the left vertex, −5/2."
+    ],
+    [
+     {
+      "a": 1,
+      "t": 270
+     },
+     "Синята точка минава под реалната ос.",
+     "The blue point passes below the real axis."
+    ],
+    [
+     {
+      "a": 1,
+      "t": 360
+     },
+     "Двете сини точки се върнаха в началото.",
+     "Both blue points have returned to the start."
+    ]
+   ],
+   "smooth": [
+    "t"
+   ],
+   "sec": 286,
+   "read": [
+    "Как делението разкрива елипса?",
+    "How does division reveal an ellipse?"
+   ],
+   "count": 5
+  },
+  {
+   "key": "threshold",
+   "name": [
+    "Прагът 1,5",
+    "Threshold at 1.5"
+   ],
+   "page": 586,
+   "more": 512,
+   "lead": [
+    "Задръжте t = 0°. Сравнете знаците върху двете увеличени скали.",
+    "Keep t = 0°. Compare the signs on the two magnified scales."
+   ],
+   "q": [
+    "Защо големият корен се движи надясно, а десният връх на елипсата се движи наляво?",
+    "Why does the larger root move right while the right tip of the ellipse moves left?"
+   ],
+   "a": [
+    "При тези стойности по-малкият корен r₂ е под 1. Затова Pₐ(1) = (1 − r₁)(1 − r₂) има знак, противоположен на r₁ − 1, освен когато и двете са нула. При a = 1,5 елипсата минава през нулата и числото на навиване не е определено.",
+    "For these settings the smaller root r₂ is below 1. Hence Pₐ(1) = (1 − r₁)(1 − r₂) has the sign opposite to r₁ − 1 unless both vanish. At a = 1.5 the ellipse passes through zero and its winding number is undefined."
+   ],
+   "steps": [
+    [
+     {
+      "a": 1.49,
+      "t": 0
+     },
+     "Големият корен е под 1, а Pₐ(1) = 0,01.",
+     "The larger root is below 1 and Pₐ(1) = 0.01."
+    ],
+    [
+     {
+      "a": 1.5,
+      "t": 0
+     },
+     "Двете скали едновременно показват нула.",
+     "Both scales read zero at once."
+    ],
+    [
+     {
+      "a": 1.51,
+      "t": 0
+     },
+     "Един корен е извън диска. Елипсата вече не обхваща нулата.",
+     "One root lies outside the disk. The ellipse no longer encloses zero."
+    ]
+   ],
+   "sec": 286,
+   "read": [
+    "Кога един корен напуска диска?",
+    "When does a root leave the disk?"
+   ],
+   "count": 3
+  },
+  {
+   "key": "tail",
+   "name": [
+    "След 26 стъпки",
+    "Beyond step 26"
+   ],
+   "page": 584,
+   "more": 509,
+   "lead": [
+    "Сравнете x₂₆, x₅₂ и x₁₀₀ за едни и същи начални стойности x₀ = 0, x₁ = 1.",
+    "Compare x₂₆, x₅₂ and x₁₀₀ for the same initial values x₀ = 0, x₁ = 1."
+   ],
+   "q": [
+    "Може ли крайният максимум в показания отрязък да докаже ограниченост за всички времена?",
+    "Can the finite maximum in the displayed window prove boundedness for all time?"
+   ],
+   "a": [
+    "Не. За различни корени xₖ = (r₁ᵏ − r₂ᵏ)/(r₁ − r₂). При a = 17/12 двете степени клонят към нула. При a = 3/2 получаваме 2(1 − 2⁻ᵏ), а при a = 1,51 членът с r₁ > 1 расте неограничено. Вертикалният мащаб се променя автоматично.",
+    "No. For distinct roots xₖ = (r₁ᵏ − r₂ᵏ)/(r₁ − r₂). At 17/12 both powers decay geometrically. At 3/2 the solution is 2(1 − 2⁻ᵏ), while at 1.51 the term with r₁ > 1 grows without bound. The graph rescales vertically at each change."
+   ],
+   "steps": [
+    [
+     {
+      "a": 1.4166666666666667
+     },
+     "Кривата се слива с оста, но xₖ остава положително за k ≥ 1.",
+     "The curve merges with the axis but xₖ stays positive for k ≥ 1."
+    ],
+    [
+     {
+      "a": 1.5
+     },
+     "Стойностите се приближават до 2, а не до нула.",
+     "The values approach 2 rather than zero."
+    ],
+    [
+     {
+      "a": 1.51
+     },
+     "Сравнете x₁₀₀ с максимума за първите 27 измервания.",
+     "Compare x₁₀₀ with the maximum of the first 27 readings."
+    ]
+   ],
+   "sec": 286,
+   "read": [
+    "Защо търсим корените вътре в диска?",
+    "Why do we want the roots inside the disk?"
+   ],
+   "count": 3
+  }
+ ],
+ "7": [
+  {
+   "key": "diagonal",
+   "name": [
+    "Диагоналът",
+    "The diagonal"
+   ],
+   "page": 588,
+   "more": 589,
+   "lead": [
+    "Добавете към квадратната рамка диагонал и запълнете поотделно двете лица. Следете β₁.",
+    "Add the diagonal to a square frame, then fill the faces one at a time. Watch β₁."
+   ],
+   "q": [
+    "Защо след добавянето на AC има три видими контура, но само два независими цикъла?",
+    "Why are there three visible loops but only two independent cycles after adding AC?"
+   ],
+   "a": [
+    "Над полето с два елемента u + v е контурът на квадрата: общият ръб AC участва два пъти и се съкращава. Двата триъгълника дават независими цикли, защото само u съдържа AB и само v съдържа CD. Всяко запълване добавя независима граница.",
+    "Over the field of two elements u + v is the square perimeter: the shared edge AC occurs twice and cancels. The triangle cycles are independent because only u uses AB and only v uses CD. Each filling adds an independent boundary."
+   ],
+   "steps": [
+    [
+     {
+      "e": 27,
+      "f": 0,
+      "chain": 3
+     },
+     "В началото имаме един контур w и β₁ = 1.",
+     "Initially there is one loop w and β₁ = 1."
+    ],
+    [
+     {
+      "e": 31,
+      "f": 0,
+      "chain": 3
+     },
+     "Появява се диагонал, но оранжевият контур е същият.",
+     "The diagonal appears but the orange loop is unchanged."
+    ],
+    [
+     {
+      "e": 31,
+      "f": 1,
+      "chain": 3
+     },
+     "Триъгълникът ABC е запълнен и [u] = 0.",
+     "Triangle ABC is filled and [u] = 0."
+    ],
+    [
+     {
+      "e": 31,
+      "f": 3,
+      "chain": 3
+     },
+     "Сега целият оранжев контур е граница на двете лица заедно.",
+     "The orange perimeter now bounds the sum of the two faces."
+    ]
+   ],
+   "sec": 287,
+   "read": [
+    "Колко цикъла и колко класа остават?",
+    "How many cycles and how many classes remain?"
+   ],
+   "count": 4
+  },
+  {
+   "key": "classes",
+   "name": [
+    "Четири цикъла",
+    "Four cycles"
+   ],
+   "page": 589,
+   "more": 116,
+   "lead": [
+    "Оставете запълнено само ABC. Сменяйте оцветяването, без да променяте комплекса.",
+    "Fill only ABC. Change the highlight without changing the complex."
+   ],
+   "q": [
+    "Кои два от четирите цикъла представляват един и същ ненулев клас?",
+    "Which two of the four cycles represent the same nonzero class?"
+   ],
+   "a": [
+    "Границите са 0 и u. Два цикъла дават един и същ клас, когато разликата им е граница. Така 0 и u образуват нулевия клас, а v и u + v са другият. Оцветяването показва представител на класа.",
+    "The boundaries are 0 and u. Two cycles represent the same class if their difference is a boundary. Thus 0 and u form the zero class, while v and u + v form the other. The highlight shows a representative."
+   ],
+   "steps": [
+    [
+     {
+      "e": 31,
+      "f": 1,
+      "chain": 0
+     },
+     "Без оранжеви ръбове избираме нулевата верига.",
+     "No orange edges means the zero chain."
+    ],
+    [
+     {
+      "e": 31,
+      "f": 1,
+      "chain": 1
+     },
+     "Контурът u огражда запълненото лице.",
+     "The cycle u bounds the filled face."
+    ],
+    [
+     {
+      "e": 31,
+      "f": 1,
+      "chain": 2
+     },
+     "Контурът v не е граница: ACD липсва.",
+     "The cycle v is not a boundary: ACD is missing."
+    ],
+    [
+     {
+      "e": 31,
+      "f": 1,
+      "chain": 3
+     },
+     "Към v прибавихме границата на ABC. Класът остана същият.",
+     "We added the boundary of ABC to v. Its class stayed the same."
+    ]
+   ],
+   "sec": 287,
+   "read": [
+    "Една матрица, два различни триъгълника",
+    "One matrix, two different triangles"
+   ],
+   "count": 4
+  },
+  {
+   "key": "corner",
+   "name": [
+    "Край на път",
+    "Ends of a path"
+   ],
+   "page": 115,
+   "more": 588,
+   "lead": [
+    "Проследете последователно AB, BC и CA. Бройте по четност колко избрани ръба се срещат във всеки връх.",
+    "Trace AB, BC and CA in turn. At each vertex check whether the number of incident chosen edges is even or odd."
+   ],
+   "q": [
+    "Защо при затваряне на пътя границата изчезва още преди да запълним триъгълника?",
+    "Why does the boundary vanish when the path closes, before the triangle is filled?"
+   ],
+   "a": [
+    "В AB + BC върхът B се среща два пъти и отпада над F₂. Остават A и C. Ръбът AC ги добавя втори път, така че ∂₁u = 0. Запълването вече показва, че u = ∂₂(ABC). Това са две различни твърдения.",
+    "In AB + BC the vertex B occurs twice and cancels over F₂, leaving A and C. Edge AC adds both again, so ∂₁u = 0. Filling then shows that u = ∂₂(ABC). These are different statements."
+   ],
+   "steps": [
+    [
+     {
+      "e": 1
+     },
+     "При един ръб крайните върхове са A и B.",
+     "With one edge the endpoints are A and B."
+    ],
+    [
+     {
+      "e": 3
+     },
+     "След BC пътят завършва в C. Какво стана с B?",
+     "After BC the path ends at C. What happened to B?"
+    ],
+    [
+     {
+      "e": 7,
+      "chain": 1
+     },
+     "В оранжевия триъгълник във всеки от трите върха се срещат два ръба.",
+     "Two edges meet at each of the three orange triangle vertices."
+    ],
+    [
+     {
+      "e": 7,
+      "f": 1,
+      "chain": 1
+     },
+     "Същият цикъл вече е и граница на лице.",
+     "The same cycle is now also a face boundary."
+    ]
+   ],
+   "sec": 50,
+   "read": [
+    "Колко цикъла и колко класа остават?",
+    "How many cycles and how many classes remain?"
+   ],
+   "count": 4
+  },
+  {
+   "key": "island",
+   "name": [
+    "Изолиран връх",
+    "Isolated vertex"
+   ],
+   "page": 116,
+   "more": 588,
+   "lead": [
+    "Преди всяка стъпка решете дали новият ръб ще свърже две части, или ще затвори контур.",
+    "Before each step decide whether the new edge will connect two pieces or close a loop."
+   ],
+   "q": [
+    "Как разбираме от β₀ и β₁ дали новият ръб е мост?",
+    "How do β₀ and β₁ tell us whether the new edge is a bridge?"
+   ],
+   "a": [
+    "Ако краищата са в различни компоненти, новият ръб ги свързва: β₀ намалява с едно. Ако вече има път между тях, ръбът затваря независим цикъл и β₁ нараства с едно. Тук не добавяме лица заедно с ръбовете.",
+    "If the endpoints belong to different components, the new edge joins them and β₀ drops by one. If a path already connects them, it closes an independent cycle and β₁ rises by one. We add no faces with the edges here."
+   ],
+   "steps": [
+    [
+     {
+      "e": 7,
+      "f": 1
+     },
+     "Запълненият триъгълник и D са две отделни части.",
+     "The filled triangle and D are two separate pieces."
+    ],
+    [
+     {
+      "e": 15,
+      "f": 1
+     },
+     "Ръбът CD присъедини D, но не затвори нов контур.",
+     "CD attached D without closing a new loop."
+    ],
+    [
+     {
+      "e": 31,
+      "f": 1,
+      "chain": 2
+     },
+     "Добавянето на AD затвори v. Предскажете ефекта от запълване на ACD.",
+     "Adding AD closed v. Predict the effect of filling ACD."
+    ]
+   ],
+   "sec": 51,
+   "read": [
+    "Колко цикъла и колко класа остават?",
+    "How many cycles and how many classes remain?"
+   ],
+   "count": 3
+  }
+ ],
+ "8": [
+  {
+   "key": "shore",
+   "name": [
+    "Два еднакви бряга",
+    "Matching shores"
+   ],
+   "page": 590,
+   "more": 371,
+   "lead": [
+    "Заливайте повърхността на изправен тор. Сравнявайте водната линия вдясно с потопената част вляво.",
+    "Flood the surface of an upright torus. Compare the waterline on the right with the submerged part on the left."
+   ],
+   "q": [
+    "Ако при h = −2 и h = 2 виждаме по една затворена крива, еднакви ли са потопените повърхности?",
+    "If both h = −2 and h = 2 give a single closed curve, are the submerged surfaces alike?"
+   ],
+   "a": [
+    "При −2 под водата има диск с χ = 1. При 2 имаме тор без отворен диск с χ = −1. Сечението е еднакво по вид, но потопените повърхности имат различни Ойлерови характеристики и не са хомеоморфни.",
+    "At −2 a disk with χ = 1 is submerged. At 2 we have a torus minus an open disk with χ = −1. The slices look alike, but the surfaces have different Euler characteristics and cannot be homeomorphic."
+   ],
+   "steps": [
+    [
+     {
+      "h": -2
+     },
+     "Запомнете броя на кривите вдясно и стойността на β₁ за поднивото.",
+     "Remember the number of curves on the right and the sublevel value of β₁."
+    ],
+    [
+     {
+      "h": 0
+     },
+     "Между седлата под водата има цилиндър с две гранични окръжности.",
+     "Between the saddles a cylinder with two boundary circles is submerged."
+    ],
+    [
+     {
+      "h": 2
+     },
+     "Отново една крива. Сравнете β₁ с началната стойност.",
+     "One curve again. Compare β₁ with its initial value."
+    ]
+   ],
+   "smooth": [
+    "h"
+   ],
+   "sec": 288,
+   "read": [
+    "Как морето покрива изправен тор?",
+    "How does the sea cover an upright torus?"
+   ],
+   "count": 3
+  },
+  {
+   "key": "split",
+   "name": [
+    "Разделяне",
+    "Splitting"
+   ],
+   "page": 371,
+   "more": 369,
+   "lead": [
+    "Спрете водата малко под първото седло и наблюдавайте как една водна линия се разделя на две.",
+    "Stop the water just below the first saddle and watch one waterline split into two."
+   ],
+   "q": [
+    "Щом се получат две гранични окръжности, ще се раздели ли и потопената част на две?",
+    "If the boundary splits into two circles, does the submerged part split too?"
+   ],
+   "a": [
+    "Не. Към диска се прикрепва ивица с двата си края. Тя създава цикъл, без да разделя диска. Така β₀ остава 1, а β₁ нараства от 0 на 1. В самото седло сечението е осморка.",
+    "No. A band attaches to the disk at both ends. This creates a cycle without separating the disk. Thus β₀ stays 1 while β₁ increases from 0 to 1. At the saddle itself the slice is a figure eight."
+   ],
+   "steps": [
+    [
+     {
+      "h": -1.2
+     },
+     "Преди първото седло водната линия е една примка.",
+     "Before the first saddle the waterline is one loop."
+    ],
+    [
+     {
+      "h": -1
+     },
+     "Двата клона се пресичат. Кое число на Бети се промени?",
+     "The two branches cross. Which Betti number changed?"
+    ],
+    [
+     {
+      "h": -0.8
+     },
+     "Сега примките са две, но потопената част е свързана.",
+     "Now there are two loops, but the submerged part is connected."
+    ]
+   ],
+   "smooth": [
+    "h"
+   ],
+   "sec": 178,
+   "read": [
+    "Какво добавя една седловина?",
+    "What does a saddle add?"
+   ],
+   "count": 3
+  },
+  {
+   "key": "node",
+   "name": [
+    "Седло отблизо",
+    "Saddle close-up"
+   ],
+   "page": 591,
+   "more": 373,
+   "lead": [
+    "Минете през горното седло на малки стъпки. Разгледайте увеличението при h = 1.",
+    "Move through the upper saddle in small steps. Inspect the close-up at h = 1."
+   ],
+   "q": [
+    "Защо точно при h = 1 характеристиката на сечението е −1, а от двете страни е нула?",
+    "Why does the slice have Euler characteristic −1 at h = 1 but zero on either side?"
+   ],
+   "a": [
+    "В местни координати u² − v² = 0 дава две прави v = u и v = −u. В цялото сечение се виждат две примки с един общ връх. Като граф осморката има един връх и два ръба: χ = 1 − 2. За разлика от нея една или две несвързани окръжности дават χ = 0.",
+    "In local coordinates u² − v² = 0 gives the lines v = u and v = −u. The whole slice consists of two loops sharing a vertex. As a graph this figure eight has one vertex and two edges: χ = 1 − 2. One circle or two disjoint circles give χ = 0."
+   ],
+   "steps": [
+    [
+     {
+      "h": 0.9
+     },
+     "Двете примки са разделени от тесен процеп.",
+     "A small gap separates the two loops."
+    ],
+    [
+     {
+      "h": 1
+     },
+     "В увеличението проверете в колко посоки може да се излезе от възела.",
+     "In the close-up, count the ways to leave the crossing."
+    ],
+    [
+     {
+      "h": 1.1
+     },
+     "След седлото остана една примка. Проследете я докрай.",
+     "One loop remains above the saddle. Trace it all the way around."
+    ]
+   ],
+   "sec": 288,
+   "read": [
+    "Как морето покрива изправен тор?",
+    "How does the sea cover an upright torus?"
+   ],
+   "count": 3
+  },
+  {
+   "key": "cap",
+   "name": [
+    "Последната шапка",
+    "The final cap"
+   ],
+   "page": 372,
+   "more": 590,
+   "lead": [
+    "Следете какво се случва с β₂, когато водата стигне най-високата точка.",
+    "Watch β₂ as the water reaches the topmost point."
+   ],
+   "q": [
+    "Защо последната шапка създава двумерен клас, вместо да премахне един от двата независими едномерни класа?",
+    "Why does the final cap create a two-dimensional class instead of killing one of the two independent one-dimensional classes?"
+   ],
+   "a": [
+    "Преди затварянето единствената гранична окръжност вече е граница на потопената ориентирана повърхност. Запълването ѝ не убива ненулев клас в H₁. Шапката завършва затворена повърхност: β₂ става 1, а χ = 1 − 2 + 1 = 0.",
+    "Before closure the sole boundary circle already bounds the oriented submerged surface. Filling it kills no nonzero class in H₁. The cap completes a closed surface: β₂ becomes 1 and χ = 1 − 2 + 1 = 0."
+   ],
+   "steps": [
+    [
+     {
+      "h": 2.5
+     },
+     "Над водата остава малък участък от повърхността.",
+     "A small patch of the surface remains above water."
+    ],
+    [
+     {
+      "h": 2.9
+     },
+     "Водната линия се свива. Двата едномерни класа остават.",
+     "The waterline shrinks. Both one-dimensional generators survive."
+    ],
+    [
+     {
+      "h": 3
+     },
+     "Сечението е една точка, но поднивото вече е целият тор.",
+     "The slice is a point, but the sublevel is already the whole torus."
+    ],
+    [
+     {
+      "h": 3.4
+     },
+     "Сечението изчезна, а числата на Бети на поднивото не се промениха.",
+     "The slice disappeared, but the Betti numbers of the sublevel stayed put."
+    ]
+   ],
+   "smooth": [
+    "h"
+   ],
+   "sec": 178,
+   "read": [
+    "Коя част от тора е под вода?",
+    "How much of the torus is submerged?"
+   ],
+   "count": 4
+  }
+ ],
+ "9": [
+  {
+   "key": "indices",
+   "name": [
+    "Три нули",
+    "Three zeros"
+   ],
+   "page": 243,
+   "more": 242,
+   "lead": [
+    "Сменете полето, без да местите трите вътрешни нули. Сравнете знаците под точките.",
+    "Switch fields without moving the three interior zeros. Compare the signs below the dots."
+   ],
+   "q": [
+    "Нулите са на едни и същи места. Защо стрелката прави един оборот при U и три при V?",
+    "The zeros have the same locations. Why does the arrow make one turn for U but three for V?"
+   ],
+   "a": [
+    "В двете крайни нули индексът е +1. В центъра комплексно спрегнатият множител z̄ при U обръща посоката на въртене, докато z при V я запазва. По окръжността с радиус 0,8 получаваме съответно 1 − 1 + 1 и 1 + 1 + 1.",
+    "Both outer zeros have index +1. At the centre the conjugate factor z̄ in U reverses rotation, whereas z in V preserves it. On the circle of radius 0.8 the sums are 1 − 1 + 1 and 1 + 1 + 1 respectively."
+   ],
+   "steps": [
+    [
+     {
+      "v": 0,
+      "r": 0.8,
+      "t": 0
+     },
+     "Тръгнете от най-дясната точка на пробната окръжност.",
+     "Start at the rightmost point of the test circle."
+    ],
+    [
+     {
+      "v": 0,
+      "r": 0.8,
+      "t": 360
+     },
+     "Полето U дава общо един оборот.",
+     "Field U gives one turn in total."
+    ],
+    [
+     {
+      "v": 1,
+      "r": 0.8,
+      "t": 360
+     },
+     "Вижте знака в центъра. Общият брой обороти се увеличи с два.",
+     "Check the sign at the centre. The total increased by two."
+    ]
+   ],
+   "smooth": [
+    "t"
+   ],
+   "sec": 108,
+   "read": [
+    "Какво остава след една обиколка?",
+    "What remains after a circuit?"
+   ],
+   "count": 3
+  },
+  {
+   "key": "rim",
+   "name": [
+    "Нула на ръба",
+    "Zero on the rim"
+   ],
+   "page": 244,
+   "more": 243,
+   "lead": [
+    "При t = 0° приближете пробната окръжност до червената точка. Следете разстоянието 1 − r.",
+    "At t = 0° bring the test circle closer to the red point. Track the gap 1 − r."
+   ],
+   "q": [
+    "Ще се промени ли индексът от +3 на +1 при достигане на ръба?",
+    "Will the winding number change from +3 to +1 on reaching the rim?"
+   ],
+   "a": [
+    "Докато ½ < r < 1, не пресичаме нула и получаваме +3. При r = 1 множителят (1 − z̄)⁴ се анулира в z = 1. В тази точка V няма посока. Дори да допълним посоката по самия ръб, не получаваме непрекъснато продължение откъм вътрешността.",
+    "For ½ < r < 1 we cross no zeros and get +3. At r = 1 the factor (1 − z̄)⁴ vanishes at z = 1. There V has no direction. Even filling in the missing direction along the rim does not give a continuous extension from the interior."
+   ],
+   "steps": [
+    [
+     {
+      "v": 1,
+      "t": 0,
+      "r": 0.8
+     },
+     "Червената точка още е извън пробната окръжност.",
+     "The red point is still outside the test circle."
+    ],
+    [
+     {
+      "v": 1,
+      "t": 0,
+      "r": 0.99
+     },
+     "Множителят е едва 10⁻⁸, но още не е нула.",
+     "The factor is only 10⁻⁸, but still nonzero."
+    ],
+    [
+     {
+      "v": 1,
+      "t": 0,
+      "r": 1
+     },
+     "Синята стрелка изчезна. Защо е поставен въпросителен знак?",
+     "The blue arrow vanished. What does the question mark mean?"
+    ]
+   ],
+   "smooth": [
+    "r"
+   ],
+   "sec": 108,
+   "read": [
+    "Какво остава след една обиколка?",
+    "What remains after a circuit?"
+   ],
+   "count": 3
+  },
+  {
+   "key": "samples",
+   "name": [
+    "360 снимки",
+    "360 snapshots"
+   ],
+   "page": 245,
+   "more": 507,
+   "lead": [
+    "При V и r = 0,99 сравнете точния брой обороти с резултата от свързването на поредните посоки по най-късите дъги.",
+    "For V at r = 0.99 compare the exact count with the estimate obtained by joining successive directions by shortest arcs."
+   ],
+   "q": [
+    "Защо дори 360 равномерни измервания пропускат два оборота?",
+    "Why do even 360 evenly spaced samples miss two turns?"
+   ],
+   "a": [
+    "Още до 1° посоката се завърта с около 0,6703 оборота. По късата дъга отчитаме −0,3297, т.е. с един оборот по-малко. Същото става в последния интервал. При стъпка 0,1° тук завъртането е под 180° на всяка стъпка.",
+    "By 1° the direction has turned about 0.6703 of a revolution. The shorter arc gives −0.3297, missing a full turn. This also happens in the last interval. At this radius a 0.1° step keeps the rotation below 180° on every interval."
+   ],
+   "steps": [
+    [
+     {
+      "v": 1,
+      "t": 15,
+      "r": 0.99,
+      "N": 24
+     },
+     "Първата стъпка от 15° скрива цял оборот.",
+     "The first 15° step hides a full turn."
+    ],
+    [
+     {
+      "v": 1,
+      "t": 1,
+      "r": 0.99,
+      "N": 360
+     },
+     "Намалихме стъпката на 1°. Вижте първата отсечка на увеличената графика.",
+     "The spacing is now 1°. Inspect the first interval on the enlarged plot."
+    ],
+    [
+     {
+      "v": 1,
+      "t": 0.1,
+      "r": 0.99,
+      "N": 3600
+     },
+     "При 3600 проби двете оценки съвпадат.",
+     "With 3,600 samples the two counts agree."
+    ]
+   ],
+   "sec": 108,
+   "read": [
+    "Могат ли четири измервания да скрият оборот?",
+    "Can four measurements hide a turn?"
+   ],
+   "count": 3
+  },
+  {
+   "key": "shift",
+   "name": [
+    "Половин стъпка",
+    "Half a step"
+   ],
+   "page": 245,
+   "more": 507,
+   "lead": [
+    "Запазете полето и броя на измерванията. Изместете началния ъгъл с половин стъпка.",
+    "Keep the field and the number of samples fixed. Shift the initial angle by half a step."
+   ],
+   "q": [
+    "Променя ли се самото навиване, когато преместим първата проба от 0° на 0,5°?",
+    "Does winding itself change when the first sample moves from 0° to 0.5°?"
+   ],
+   "a": [
+    "При 360 проби оценката скача от +1 на +2, а точната стойност остава +3. След отместването бързото завъртане около 0° попада в дъгата от последната проба до първата. Тази дъга също участва в сумата.",
+    "With 360 samples the estimate jumps from +1 to +2 while the exact count stays +3. After the shift the rapid rotation near 0° straddles the arc from the last sample back to the first. That arc also enters the sum."
+   ],
+   "steps": [
+    [
+     {
+      "v": 1,
+      "t": 0,
+      "r": 0.99,
+      "N": 360,
+      "half": 0
+     },
+     "Първата проба е точно при 0°. Запишете оценката.",
+     "The first sample is at 0°. Record the estimate."
+    ],
+    [
+     {
+      "v": 1,
+      "t": 0.5,
+      "r": 0.99,
+      "N": 360,
+      "half": 1
+     },
+     "Оранжевите точки се изместиха спрямо зелената крива.",
+     "The orange dots moved relative to the teal curve."
+    ],
+    [
+     {
+      "v": 1,
+      "t": 359.5,
+      "r": 0.99,
+      "N": 360,
+      "half": 1
+     },
+     "От 359,5° се върнете до първата проба през 360°.",
+     "Return from 359.5° to the first sample via 360°."
+    ],
+    [
+     {
+      "v": 1,
+      "t": 0,
+      "r": 0.99,
+      "N": 3600,
+      "half": 1
+     },
+     "При 3600 проби отместената мрежа също дава три оборота.",
+     "At 3,600 samples the shifted grid also gives three turns."
+    ]
+   ],
+   "sec": 108,
+   "read": [
+    "Могат ли четири измервания да скрият оборот?",
+    "Can four measurements hide a turn?"
+   ],
+   "count": 4
+  }
+ ],
+ "10": [
+  {
+   "key": "backtrack",
+   "name": [
+    "По същия път",
+    "Backtracking"
+   ],
+   "page": 298,
+   "more": 299,
+   "lead": [
+    "Представете си конец около две карфици. Малката буква е обиколка, а главната е същата обиколка в обратна посока.",
+    "Imagine a thread around two pins. A lowercase letter means a circuit, its capital the same circuit in reverse."
+   ],
+   "q": [
+    "Как да приберем целия конец, ако първата и последната буква не са съседни?",
+    "How can the whole thread be pulled back when the first and last letters are not adjacent?"
+   ],
+   "a": [
+    "В abBA първо прибираме bB: двата участъка се изминават един след друг по един и същ път в противоположни посоки. Едва тогава a и A са съседни и също се съкращават. Остава празната дума.",
+    "In abBA, first retract bB: the same path is traversed twice in immediate succession in opposite directions. Only then are a and A adjacent and eligible for cancellation. The empty word remains."
+   ],
+   "steps": [
+    [
+     {
+      "word": "abBA"
+     },
+     "Оранжевата черта показва откъде да започнете.",
+     "The orange bar shows where to start."
+    ],
+    [
+     {
+      "word": "aA",
+      "past": "abBA"
+     },
+     "След изтриването на bB се появи нова допустима двойка.",
+     "Deleting bB exposed another legal pair."
+    ],
+    [
+     {
+      "word": "",
+      "past": "abBA,aA"
+     },
+     "Картите не се разместват. Върнете една стъпка и проверете отново.",
+     "The cards stay put. Undo one step and check again."
+    ]
+   ],
+   "sec": 138,
+   "read": [
+    "Как се записва път между препятствия?",
+    "How do we record a path among obstacles?"
+   ],
+   "count": 3
+  },
+  {
+   "key": "order",
+   "name": [
+    "Ред на стъпките",
+    "Order of deletion"
+   ],
+   "page": 300,
+   "more": 298,
+   "lead": [
+    "Съкратете думата aAbB по два начина. Започнете веднъж отляво и веднъж отдясно.",
+    "Reduce aAbB in two ways. Start once on the left and once on the right."
+   ],
+   "q": [
+    "Може ли изборът на първа двойка да промени окончателната съкратена дума?",
+    "Can the choice of the first pair change the final reduced word?"
+   ],
+   "a": [
+    "Не. Подреждайте буквите на купчина: ако новата е обратна на горната, махнете горната, иначе добавете новата. Две поредни взаимно обратни букви възстановяват всяка съкратена купчина. Предварителното им изтриване не променя крайния резултат.",
+    "No. Keep a stack: if the new letter is inverse to the top one, remove the top; otherwise push the new letter. Two consecutive inverse letters restore any reduced stack. Deleting them in advance leaves the final result unchanged."
+   ],
+   "steps": [
+    [
+     {
+      "word": "aAbB"
+     },
+     "Всяка от двете оранжеви черти сочи допустим първи ход.",
+     "Either orange bar marks a legal first move."
+    ],
+    [
+     {
+      "word": "bB",
+      "past": "aAbB"
+     },
+     "След изтриване отляво остава bB.",
+     "Deleting on the left leaves bB."
+    ],
+    [
+     {
+      "word": "",
+      "past": "aAbB,bB"
+     },
+     "Първият път завършва с празната дума.",
+     "The first route ends at the empty word."
+    ],
+    [
+     {
+      "word": "aA",
+      "past": "aAbB"
+     },
+     "Започнете отново, този път отдясно. Остава aA.",
+     "Start over, this time on the right. Now aA remains."
+    ],
+    [
+     {
+      "word": "",
+      "past": "aAbB,aA"
+     },
+     "Вторият път води до същия резултат.",
+     "The second route reaches the same result."
+    ]
+   ],
+   "sec": 139,
+   "read": [
+    "Как се записва път между препятствия?",
+    "How do we record a path among obstacles?"
+   ],
+   "count": 5
+  },
+  {
+   "key": "cards",
+   "name": [
+    "Три карти",
+    "Three cards"
+   ],
+   "page": 301,
+   "more": 300,
+   "lead": [
+    "Следете оранжевата карта отдясно наляво. Буквата a разменя места 1 и 2, а b разменя 2 и 3.",
+    "Follow the orange card from right to left. The letter a swaps positions 1 and 2, while b swaps 2 and 3."
+   ],
+   "q": [
+    "Как картите показват грешката в съкращението abA → b? Могат ли да установят всяка грешка?",
+    "How do the cards expose the faulty cancellation abA → b? Can they catch every mistake?"
+   ],
+   "a": [
+    "Думата abA дава (13), а b дава (23). Равните думи биха имали един и същ образ. Обратното не е вярно: aa е непразна съкратена дума, но двете размени на едни и същи карти се унищожават.",
+    "The word abA gives (13), while b gives (23). Equal group elements would have the same image. The converse fails: aa is a nonempty reduced word, but swapping the same two cards twice restores the order."
+   ],
+   "steps": [
+    [
+     {
+      "word": "abA"
+     },
+     "Оранжевата карта следва 1 → 2 → 3 → 3.",
+     "The orange card follows 1 → 2 → 3 → 3."
+    ],
+    [
+     {
+      "word": "b"
+     },
+     "Сравнете с b: тук оранжевата карта остава на място.",
+     "Compare with b: here the orange card stays put."
+    ],
+    [
+     {
+      "word": "aa"
+     },
+     "Няма допустимо съкращение, но всяка карта се връща на мястото си.",
+     "No cancellation is legal, yet each card returns to its place."
+    ],
+    [
+     {
+      "word": ""
+     },
+     "Празната дума дава същата пермутация като aa.",
+     "The empty word induces the same permutation as aa."
+    ]
+   ],
+   "sec": 139,
+   "read": [
+    "Зависи ли отговорът от реда на съкращаване?",
+    "Does the order of cancellation matter?"
+   ],
+   "count": 4
+  },
+  {
+   "key": "commutator",
+   "name": [
+    "Два брояча",
+    "Two counters"
+   ],
+   "page": 302,
+   "more": 301,
+   "lead": [
+    "Следете два брояча: a прибавя единица към първия, b към втория, а главните букви изваждат единица.",
+    "Keep two counters: a adds one to the first, b to the second, and capitals subtract one."
+   ],
+   "q": [
+    "Ако накрая двата брояча показват нула, може ли винаги да съкратим думата до празната?",
+    "If both counters end at zero, must the word reduce to the empty word?"
+   ],
+   "a": [
+    "В abAB и двете суми са нула, но няма съседни взаимно обратни букви. Думата е съкратена и непразна. За сравнение abBA има същите суми, но се съкращава напълно. Броячите забравят реда на обиколките.",
+    "Both sums vanish in abAB, yet there are no adjacent inverse letters. The word is reduced and nonempty. By contrast abBA has the same sums but cancels completely. The counters forget the order of the circuits."
+   ],
+   "steps": [
+    [
+     {
+      "word": "a"
+     },
+     "След a показанията са (1, 0).",
+     "After a the readings are (1, 0)."
+    ],
+    [
+     {
+      "word": "ab"
+     },
+     "След b получавате (1, 1).",
+     "After b you have (1, 1)."
+    ],
+    [
+     {
+      "word": "abA"
+     },
+     "Върнахте първия брояч до нула. Има ли съседна обратна двойка?",
+     "The first counter is back at zero. Are any adjacent letters inverses?"
+    ],
+    [
+     {
+      "word": "abAB"
+     },
+     "И двата показват нула. Проверете пермутацията.",
+     "Both read zero. Check the permutation."
+    ],
+    [
+     {
+      "word": "abBA"
+     },
+     "Разменете последните две букви. Сега коя двойка може да се изтрие?",
+     "Swap the final two letters. Which pair can now be deleted?"
+    ]
+   ],
+   "sec": 140,
+   "read": [
+    "Зависи ли отговорът от реда на съкращаване?",
+    "Does the order of cancellation matter?"
+   ],
+   "count": 5
+  }
+ ],
+ "11": [
+  {
+   "key": "saddle",
+   "name": [
+    "През седлото",
+    "Across the saddle"
+   ],
+   "page": 375,
+   "more": 373,
+   "lead": [
+    "Оставете правата при x = 0. Повдигайте равнината и бройте пресечните точки.",
+    "Keep the line at x = 0. Raise the plane and count the intersections."
+   ],
+   "q": [
+    "При h = 1 и h = 1,2 проекцията е един отрязък. Как да познаем коя крива е осморка?",
+    "At h = 1 and h = 1.2 the projection is a single interval. Which curve is a figure eight?"
+   ],
+   "a": [
+    "При x = 0 и h > 0 имаме y² = (h − 1)(3 − h). При h = 1 двата клона се срещат и вътре в проекцията: двете примки имат обща точка. При h = 1,2 клоновете се срещат само в краищата и образуват една примка.",
+    "For x = 0 and h > 0 we have y² = (h − 1)(3 − h). At h = 1 the branches also meet inside the projection: two loops share a point. At h = 1.2 the branches meet only at the two ends and form one loop."
+   ],
+   "steps": [
+    [
+     {
+      "h": 0.8,
+      "x": 0
+     },
+     "Между двете криви има пролука с ширина 1,2.",
+     "A gap of width 1.2 separates the two curves."
+    ],
+    [
+     {
+      "h": 1,
+      "x": 0
+     },
+     "Пролуката се затваря. Правата минава точно през възела.",
+     "The gap closes. The line passes right through the crossing."
+    ],
+    [
+     {
+      "h": 1.2,
+      "x": 0
+     },
+     "Вече има две точки: y = ±0,6. Разстоянието между тях е 1,2.",
+     "There are now two points at y = ±0.6, a distance of 1.2 apart."
+    ]
+   ],
+   "smooth": [
+    "h"
+   ],
+   "sec": 178,
+   "read": [
+    "Как морето покрива изправен тор?",
+    "How does the sea cover an upright torus?"
+   ],
+   "count": 3
+  },
+  {
+   "key": "near-node",
+   "name": [
+    "Под лупа",
+    "Under a lens"
+   ],
+   "page": 374,
+   "more": 375,
+   "lead": [
+    "При h = 1 преместете правата само с една стотна. Погледнете и увеличението.",
+    "At h = 1 move the line by just one hundredth. Check the magnified view too."
+   ],
+   "q": [
+    "Сливат ли се двете точки още при x = 0,01? Какво става, ако сменим знака на x?",
+    "Have the two points merged at x = 0.01? What if we reverse the sign of x?"
+   ],
+   "a": [
+    "Положете r = √(1 + x²). Тогава y² = x²(3 − r)/(1 + r). При x = ±0,01 това число е положително, така че разстоянието е малко под 0,02 и от двете страни. При x = 0 двата знака дават една и съща точка.",
+    "Put r = √(1 + x²). Then y² = x²(3 − r)/(1 + r). At x = ±0.01 this is positive, so the separation is just under 0.02 on either side. At x = 0 both signs give the same point."
+   ],
+   "steps": [
+    [
+     {
+      "h": 1,
+      "x": -0.01
+     },
+     "Вляво от възела лупата показва две точки.",
+     "Just left of the crossing, the lens reveals two points."
+    ],
+    [
+     {
+      "h": 1,
+      "x": 0
+     },
+     "В самия възел има само едно решение: y = 0.",
+     "At the crossing there is only one solution: y = 0."
+    ],
+    [
+     {
+      "h": 1,
+      "x": 0.01
+     },
+     "Вдясно от възела отново се виждат две точки.",
+     "Just to the right, two points appear again."
+    ],
+    [
+     {
+      "h": 1,
+      "x": 0.2
+     },
+     "Сега двете точки се различават и без увеличение.",
+     "Now you can distinguish both points without magnification."
+    ]
+   ],
+   "sec": 178,
+   "read": [
+    "Как морето покрива изправен тор?",
+    "How does the sea cover an upright torus?"
+   ],
+   "count": 4
+  },
+  {
+   "key": "scan",
+   "name": [
+    "От край до край",
+    "Scan one loop"
+   ],
+   "page": 373,
+   "more": 374,
+   "lead": [
+    "При h = 0 прекарайте правата през дясната примка. Следете синия отрязък.",
+    "At h = 0 sweep the line across the right loop. Watch the blue interval."
+   ],
+   "q": [
+    "Защо над краищата на отрязъка [1, 3] има по една точка, а над вътрешността му по две?",
+    "Why is there one point over each end of [1, 3] but two over every interior point?"
+   ],
+   "a": [
+    "В дясната половина r = x и y² = (x − 1)(3 − x). Изразът е положителен между 1 и 3 и нула в краищата. Двете дъги се съединяват в тези два края и образуват окръжност. Проекцията забравя знака на y.",
+    "On the right r = x and y² = (x − 1)(3 − x). The product is positive between 1 and 3 and zero at the ends. The two arcs join at those ends to form a circle. Projection forgets the sign of y."
+   ],
+   "steps": [
+    [
+     {
+      "h": 0,
+      "x": 0.5
+     },
+     "В пролуката правата не среща нито една крива.",
+     "In the gap the line misses both curves."
+    ],
+    [
+     {
+      "h": 0,
+      "x": 1
+     },
+     "Първи допир при (1, 0).",
+     "The first contact is at (1, 0)."
+    ],
+    [
+     {
+      "h": 0,
+      "x": 2
+     },
+     "Правата минава през (2, 1) и (2, −1).",
+     "The line passes through (2, 1) and (2, −1)."
+    ],
+    [
+     {
+      "h": 0,
+      "x": 3
+     },
+     "Двете дъги се срещат отново при (3, 0).",
+     "The two arcs meet again at (3, 0)."
+    ]
+   ],
+   "smooth": [
+    "x"
+   ],
+   "sec": 178,
+   "read": [
+    "Как морето покрива изправен тор?",
+    "How does the sea cover an upright torus?"
+   ],
+   "count": 4
+  },
+  {
+   "key": "summit",
+   "name": [
+    "Към върха",
+    "To the summit"
+   ],
+   "page": 591,
+   "more": 373,
+   "lead": [
+    "Сравнете ширината и височината на сечението при h = 2. После се изкачете до h = 3.",
+    "Compare the width and height of the slice at h = 2. Then rise to h = 3."
+   ],
+   "q": [
+    "До кое ниво сечението е хомеоморфно на окръжност? Трябва ли да е кръгло?",
+    "How far up does the slice remain homeomorphic to a circle? Must it be round?"
+   ],
+   "a": [
+    "При 2 ≤ h < 3 двете дъги се срещат само при x = ±√(9 − h²). Получава се една затворена проста крива. При h = 2 ширината е 2√5, а височината е 2. При h = 3 остава само точката (0, 0) в равнината на сечението.",
+    "For 2 ≤ h < 3 the two arcs meet only at x = ±√(9 − h²), giving one simple closed curve. At h = 2 it is 2√5 wide and 2 high. At h = 3 only the point (0, 0) in the slicing plane remains."
+   ],
+   "steps": [
+    [
+     {
+      "h": 2,
+      "x": 0
+     },
+     "Височината е 2, а синият отрязък е по-дълъг от 4.",
+     "The curve is 2 high, but the blue interval is longer than 4."
+    ],
+    [
+     {
+      "h": 2.8,
+      "x": 0
+     },
+     "Овалът се смалява, но правата още го пресича два пъти.",
+     "The oval shrinks, but the line still meets it twice."
+    ],
+    [
+     {
+      "h": 3,
+      "x": 0
+     },
+     "На върха и сечението, и проекцията са едноточкови.",
+     "At the summit the slice and its projection are both singletons."
+    ]
+   ],
+   "smooth": [
+    "h"
+   ],
+   "sec": 288,
+   "read": [
+    "Как морето покрива изправен тор?",
+    "How does the sea cover an upright torus?"
+   ],
+   "count": 3
+  }
+ ],
+ "12": [
+  {
+   "key": "survival",
+   "name": [
+    "Същият отвор?",
+    "The same hole?"
+   ],
+   "page": 409,
+   "more": 408,
+   "lead": [
+    "Сравнете три възможни завършека t при една и съща начална картина s. Следете левия контур u.",
+    "Compare three possible endings t for the same initial picture s. Follow the left loop u."
+   ],
+   "q": [
+    "В първия и последния случай виждаме по един отвор при t. Как да разберем дали е оцелял старият?",
+    "The first and last cases each have one hole at t. How can we tell if the old one survived?"
+   ],
+   "a": [
+    "В случай I включването запазва [u]. В IV добавеното лице има граница u и образът на [u] е нула. Новият отвор вдясно не е бил там при s. Ето защо еднаквите размерности 1 → 1 допускат два различни ранга: 1 и 0.",
+    "In case I inclusion preserves [u]. In IV the new face has boundary u, so [u] maps to zero. The new hole on the right was absent at s. Thus the same dimensions 1 → 1 allow two ranks, 1 and 0."
+   ],
+   "steps": [
+    [
+     {
+      "fill": 0,
+      "close": 0
+     },
+     "I. Без промяна: старата лента стига до t.",
+     "I. No change: the old bar reaches t."
+    ],
+    [
+     {
+      "fill": 1,
+      "close": 0
+     },
+     "III. Запълваме само вляво. При t не остава отвор.",
+     "III. Fill only the left triangle. No hole remains at t."
+    ],
+    [
+     {
+      "fill": 1,
+      "close": 1
+     },
+     "IV. Вдясно има отвор, но старата лента още завършва с празно кръгче.",
+     "IV. A hole appears on the right, but the old bar still ends in a hollow dot."
+    ]
+   ],
+   "sec": 192,
+   "read": [
+    "Как познаваме същия отвор по-късно?",
+    "How do we recognise the same hole later?"
+   ],
+   "count": 3
+  },
+  {
+   "key": "barcode",
+   "name": [
+    "Прочети баркода",
+    "Read the barcode"
+   ],
+   "page": 407,
+   "more": 409,
+   "lead": [
+    "Бройте само лентите, които съдържат и s, и t. Празният край не се брои.",
+    "Count only bars containing both s and t. A hollow endpoint is excluded."
+   ],
+   "q": [
+    "Може ли рангът да стане 2, когато при t виждаме два отвора?",
+    "Can the rank reach 2 when two holes are visible at t?"
+   ],
+   "a": [
+    "Началното H₁ над F₂ има размерност 1. Образът му се поражда от един елемент и има размерност най-много 1. Синята точка означава клас, видим само при t: той увеличава b₁(t), но не и ранга на включването.",
+    "The initial H₁ over F₂ has dimension 1. Its image has one generator at most, so its dimension cannot exceed 1. The blue dot marks a class seen only at t: it increases b₁(t) but not the rank of the inclusion map."
+   ],
+   "steps": [
+    [
+     {
+      "fill": 0,
+      "close": 0
+     },
+     "Една лента съдържа и двата момента.",
+     "One bar contains both times."
+    ],
+    [
+     {
+      "fill": 0,
+      "close": 1
+     },
+     "При t има два класа в базиса. Само старият идва от s.",
+     "There are two basis classes at t. Only the old one comes from s."
+    ],
+    [
+     {
+      "fill": 1,
+      "close": 1
+     },
+     "Нито една лента не съдържа едновременно s и t.",
+     "No bar contains both s and t."
+    ]
+   ],
+   "sec": 192,
+   "read": [
+    "Как познаваме същия отвор по-късно?",
+    "How do we recognise the same hole later?"
+   ],
+   "count": 3
+  },
+  {
+   "key": "euler",
+   "name": [
+    "Ръб или лице?",
+    "Edge or face?"
+   ],
+   "page": 409,
+   "more": 588,
+   "lead": [
+    "Започнете без добавки. Пробвайте поотделно нов ръб вдясно и ново лице вляво.",
+    "Start with no additions. Try adding a right edge or a left face separately."
+   ],
+   "q": [
+    "Как предсказваме броя на отворите при t, без да ги броим на чертежа?",
+    "How can we predict the number of holes at t without counting them in the picture?"
+   ],
+   "a": [
+    "При e нови ръба и f нови лица имаме χ = 6 − (5 + e) + f. Компонентите винаги са две. Единственото възможно лице има ненулева граница, така че b₂ = 0. От χ = 2 − b₁ следва b₁ = 1 + e − f.",
+    "With e new edges and f new faces, χ = 6 − (5 + e) + f. There are always two components. The only possible face has nonzero boundary, so b₂ = 0. Since χ = 2 − b₁, we get b₁ = 1 + e − f."
+   ],
+   "steps": [
+    [
+     {
+      "fill": 0,
+      "close": 0
+     },
+     "Начало: шест върха, пет ръба, нито едно лице.",
+     "Start with six vertices, five edges and no faces."
+    ],
+    [
+     {
+      "fill": 0,
+      "close": 1
+     },
+     "Само ръб: χ спада до 0, а b₁ нараства до 2.",
+     "Edge only: χ falls to 0 and b₁ rises to 2."
+    ],
+    [
+     {
+      "fill": 1,
+      "close": 0
+     },
+     "Само лице: χ нараства до 2, а b₁ спада до 0.",
+     "Face only: χ rises to 2 and b₁ falls to 0."
+    ]
+   ],
+   "sec": 192,
+   "read": [
+    "Колко цикъла и колко класа остават?",
+    "How many cycles and how many classes remain?"
+   ],
+   "count": 3
+  },
+  {
+   "key": "rips",
+   "name": [
+    "Правило на Рипс",
+    "Rips rule"
+   ],
+   "page": 401,
+   "more": 412,
+   "lead": [
+    "Затворете десния триъгълник по два начина: със свободен избор на лица и по правилото на Рипс.",
+    "Close the right triangle twice: first with a free choice of faces, then using the Rips rule."
+   ],
+   "q": [
+    "Защо третият ръб понякога създава отвор, а понякога не?",
+    "Why does the third edge sometimes create a hole and sometimes not?"
+   ],
+   "a": [
+    "При свободен избор контурът може да остане без лице. В комплекса на Рипс трите ръба налагат и лицето в същия момент: контурът веднага е граница. За сравнение четириъгълник без диагонали може да носи ненулев клас и при Рипс.",
+    "With free choice the loop may remain unfilled. In a Rips complex the three edges force the face at that same instant: the loop is already a boundary. By contrast, a quadrilateral without diagonals can carry a nonzero class even under the Rips rule."
+   ],
+   "steps": [
+    [
+     {
+      "fill": 1,
+      "close": 1,
+      "rips": 0
+     },
+     "Свободен избор: вдясно при t остава празна рамка.",
+     "Free choice: on the right there is an unfilled triangle at t."
+    ],
+    [
+     {
+      "fill": 1,
+      "close": 0,
+      "rips": 1
+     },
+     "При Рипс левият триъгълник е запълнен още при s. Десният път е отворен.",
+     "Under the Rips rule the left triangle is filled as early as s. The right path is open."
+    ],
+    [
+     {
+      "fill": 1,
+      "close": 1,
+      "rips": 1
+     },
+     "Затваряме пътя. Вдясно се появяват и ръб, и лице.",
+     "Close the path. Both an edge and a face appear on the right."
+    ]
+   ],
+   "sec": 190,
+   "read": [
+    "Колко дълго живее правоъгълният контур?",
+    "How long does a rectangular loop live?"
+   ],
+   "count": 3
+  }
+ ],
+ "13": [
+  {
+   "key": "escape",
+   "name": [
+    "Все остава нещо",
+    "A gap remains"
+   ],
+   "page": 11,
+   "more": 14,
+   "lead": [
+    "В (0, 1] добавяйте все повече от множествата Uₙ = (1/n, 1]. Търсете точка, която още липсва.",
+    "In (0, 1] take more and more of the sets Uₙ = (1/n, 1]. Find a point still missing."
+   ],
+   "q": [
+    "Всяка точка накрая е покрита. Защо няма една последна стъпка за всички точки?",
+    "Every point is eventually covered. Why is there no single last step for all points?"
+   ],
+   "a": [
+    "За всяко x > 0 от интервала стига n > 1/x. Но всяко непразно крайно подсемейство има най-голям индекс N. Обединението му е Uₙ при n = N и пропуска 1/N. Това едно отворено покритие без крайно подпокритие доказва некомпактност.",
+    "For each x in the interval any n > 1/x works. But every nonempty finite subfamily has a largest index N. Its union is Uₙ for n = N and misses 1/N. This one open cover with no finite subcover proves noncompactness."
+   ],
+   "steps": [
+    [
+     {
+      "closed": 0,
+      "N": 2
+     },
+     "При N = 2 цялата лява половина (0, ½] остава отвън.",
+     "At N = 2 the entire left half (0, ½] is missed."
+    ],
+    [
+     {
+      "closed": 0,
+      "N": 3
+     },
+     "Вече покриваме ½, но пропускаме ⅓.",
+     "We now cover ½, but miss ⅓."
+    ],
+    [
+     {
+      "closed": 0,
+      "N": 24
+     },
+     "Дори при N = 24 пропускаме 1/24. Следващото множество я покрива.",
+     "Even at N = 24 we miss 1/24. The next set covers it."
+    ]
+   ],
+   "sec": 1,
+   "read": [
+    "Какво вижда топологията",
+    "What topology sees"
+   ],
+   "count": 3
+  },
+  {
+   "key": "threshold",
+   "name": [
+    "Точно на границата",
+    "At the threshold"
+   ],
+   "page": 11,
+   "more": 10,
+   "lead": [
+    "Върнете нулата и добавете V = [0, ¼). Проверете три последователни стойности на N.",
+    "Restore zero and add V = [0, ¼). Test three consecutive values of N."
+   ],
+   "q": [
+    "Ако краищата на двата интервала съвпадат, покриват ли те цялата отсечка?",
+    "If the two intervals meet at the same endpoint value, do they cover the segment?"
+   ],
+   "a": [
+    "Границата ¼ не принадлежи на V. За да я покрие Uₙ, трябва 1/n < ¼, тоест n > 4. Първият подходящ индекс е 5. Отворено в [0, 1] може да бъде и множество като V, защото V = (−1, ¼) ∩ [0, 1].",
+    "The endpoint ¼ is not in V. Covering it with Uₙ requires 1/n < ¼, so n > 4. The first possible index is 5. The set V is open in [0, 1] since V = (−1, ¼) ∩ [0, 1]."
+   ],
+   "steps": [
+    [
+     {
+      "closed": 1,
+      "N": 3,
+      "a": 0.25
+     },
+     "Липсва целият отрязък [¼, ⅓].",
+     "The entire interval [¼, ⅓] is missing."
+    ],
+    [
+     {
+      "closed": 1,
+      "N": 4,
+      "a": 0.25
+     },
+     "Двете празни кръгчета отбелязват една и съща непокрита точка.",
+     "The two hollow dots mark the same uncovered point."
+    ],
+    [
+     {
+      "closed": 1,
+      "N": 5,
+      "a": 0.25
+     },
+     "Вече има застъпване върху (⅕, ¼).",
+     "The two sets now overlap on (⅕, ¼)."
+    ]
+   ],
+   "sec": 1,
+   "read": [
+    "Какво вижда топологията",
+    "What topology sees"
+   ],
+   "count": 3
+  },
+  {
+   "key": "sensor",
+   "name": [
+    "Обхват на датчик",
+    "Sensor range"
+   ],
+   "page": 10,
+   "more": 11,
+   "lead": [
+    "Оставете десния датчик при N = 5. Увеличете само обхвата a на левия.",
+    "Keep the right sensor at N = 5. Increase only the reach a of the left one."
+   ],
+   "q": [
+    "Коя е най-малката подходяща стойност на a върху плъзгача? А сред всички реални числа?",
+    "What is the smallest working a on the slider? What if a can vary continuously?"
+   ],
+   "a": [
+    "Трябва a > 1/5. На стъпки през 0,05 първата възможност е 0,25. При непрекъснат избор няма най-малка подходяща стойност: между 0,2 и всяка успешна стойност има друга, която също върши работа.",
+    "We need a > 1/5. In steps of 0.05 the first option is 0.25. With continuous choice there is no smallest working value: halfway between 0.2 and any successful value is another successful one."
+   ],
+   "steps": [
+    [
+     {
+      "closed": 1,
+      "N": 5,
+      "a": 0.15
+     },
+     "При a = 0,15 остава пролука с дължина 0,05.",
+     "At a = 0.15 a gap of length 0.05 remains."
+    ],
+    [
+     {
+      "closed": 1,
+      "N": 5,
+      "a": 0.2
+     },
+     "Пролуката има дължина нула, но не е празна.",
+     "The gap has length zero but is not empty."
+    ],
+    [
+     {
+      "closed": 1,
+      "N": 5,
+      "a": 0.25
+     },
+     "Сега двата датчика заедно покриват [0, 1].",
+     "Together the sensors now cover [0, 1]."
+    ]
+   ],
+   "sec": 1,
+   "read": [
+    "Какво вижда топологията",
+    "What topology sees"
+   ],
+   "count": 3
+  },
+  {
+   "key": "finite",
+   "name": [
+    "Колко множества?",
+    "How many sets?"
+   ],
+   "page": 12,
+   "more": 11,
+   "lead": [
+    "Свивайте V и за всеки обхват изберете първото Uₙ, което го допълва до покритие.",
+    "Shrink V. Each time choose the first Uₙ that completes a cover."
+   ],
+   "q": [
+    "Когато индексът стигне 21, необходими ли са 21 множества? Доказахме ли компактност?",
+    "When the index reaches 21, do we need 21 sets? Have we proved compactness?"
+   ],
+   "a": [
+    "Понеже Uₙ са вложени, достатъчни са V и едно Uₙ с n > 1/a. Индексът расте, броят остава две. Компактността изисква крайно подпокритие за всяко отворено покритие. За [0, 1] общото доказателство използва последователно разполовяване.",
+    "Since the Uₙ are nested, V and just one Uₙ with n > 1/a suffice. The index increases, but the count stays at two. Compactness requires a finite subcover for every open cover. The general proof for [0, 1] uses repeated bisection."
+   ],
+   "steps": [
+    [
+     {
+      "closed": 1,
+      "N": 3,
+      "a": 0.5
+     },
+     "При a = ½ са достатъчни V и U₃.",
+     "For a = ½, V and U₃ suffice."
+    ],
+    [
+     {
+      "closed": 1,
+      "N": 6,
+      "a": 0.2
+     },
+     "При a = ⅕ първият подходящ индекс е 6.",
+     "For a = ⅕ the first working index is 6."
+    ],
+    [
+     {
+      "closed": 1,
+      "N": 21,
+      "a": 0.05
+     },
+     "При a = 1/20 пак стигат две множества: V и U₂₁.",
+     "For a = 1/20, two sets still suffice: V and U₂₁."
+    ]
+   ],
+   "sec": 1,
+   "read": [
+    "Какво вижда топологията",
+    "What topology sees"
+   ],
+   "count": 3
+  }
+ ],
+ "14": [
+  {
+   "key": "poles",
+   "name": [
+    "До полюса",
+    "To the pole"
+   ],
+   "page": 84,
+   "more": 80,
+   "lead": [
+    "За p = (x, y, z) сравнете f(p) = (x + z², y + x²) и f(−p). Доближете северния полюс.",
+    "For p = (x, y, z) compare f(p) = (x + z², y + x²) with f(−p). Approach the north pole."
+   ],
+   "q": [
+    "Може ли мрежа през един градус да пропусне единствената двойка с равни образи?",
+    "Can a grid with one-degree spacing miss the only matching pair?"
+   ],
+   "a": [
+    "Да, ако пропусне полюсите. При изваждането квадратите отпадат. Остава (2x, 2y), което е нула само при x = y = 0. На сферата тогава z = ±1. Самата теорема гарантира двойка, но не посочва къде е тя.",
+    "Yes, if it omits the poles. Subtraction cancels the squares, leaving (2x, 2y), zero only for x = y = 0. On the sphere this forces z = ±1. The theorem guarantees a pair but does not locate it."
+   ],
+   "steps": [
+    [
+     {
+      "t": 30,
+      "u": 0
+     },
+     "При θ = 30° разстоянието между образите е 1.",
+     "At θ = 30° the images are one unit apart."
+    ],
+    [
+     {
+      "t": 1,
+      "u": 0
+     },
+     "При θ = 1° остават около 0,035. Вижте увеличението.",
+     "At θ = 1° about 0.035 remains. Check the inset."
+    ],
+    [
+     {
+      "t": 0,
+      "u": 0
+     },
+     "Двата полюса имат общ образ (1, 0).",
+     "The two poles share the image (1, 0)."
+    ]
+   ],
+   "smooth": [
+    "t"
+   ],
+   "sec": 35,
+   "read": [
+    "Защо дискът не се прибира върху ръба си?",
+    "Why can't a disk retract onto its rim?"
+   ],
+   "count": 3
+  },
+  {
+   "key": "equator",
+   "name": [
+    "По екватора",
+    "On the equator"
+   ],
+   "page": 82,
+   "more": 83,
+   "lead": [
+    "Гледайте от оранжевия образ към зеления. Завъртете p по екватора на четвърт оборот четири пъти.",
+    "Look from the orange image towards the green one. Move p around the equator in four quarter turns."
+   ],
+   "q": [
+    "Колко пъти се завърта посоката на разликата? Защо не може да се продължи непрекъснато върху цялото северно полукълбо?",
+    "How often does the direction of the difference turn? Why can it not extend continuously over the entire northern hemisphere?"
+   ],
+   "a": [
+    "На екватора разликата е (2 cos φ, 2 sin φ). Посоката ѝ прави един оборот. Ако можехме да я зададем непрекъснато навсякъде върху полукълбото, свиването на екватора до полюса би свило и тази примка в S¹. Но тя има навиване 1.",
+    "On the equator the difference is (2 cos φ, 2 sin φ). Its direction turns once. If it extended continuously over the hemisphere, shrinking the equator to the pole would contract this loop in S¹. But its winding number is 1."
+   ],
+   "steps": [
+    [
+     {
+      "t": 90,
+      "u": 0
+     },
+     "Посоката от оранжево към зелено е надясно.",
+     "From orange to green the direction is right."
+    ],
+    [
+     {
+      "t": 90,
+      "u": 90
+     },
+     "Една четвърт оборот: нагоре.",
+     "A quarter turn: up."
+    ],
+    [
+     {
+      "t": 90,
+      "u": 180
+     },
+     "Половин оборот: образите са разменили местата си.",
+     "Half a turn: the images have traded places."
+    ],
+    [
+     {
+      "t": 90,
+      "u": 270
+     },
+     "Три четвърти оборот: надолу.",
+     "Three quarters of a turn: down."
+    ],
+    [
+     {
+      "t": 90,
+      "u": 360
+     },
+     "Посоката отново е надясно.",
+     "The direction is right again."
+    ]
+   ],
+   "smooth": [
+    "u"
+   ],
+   "sec": 35,
+   "read": [
+    "Защо дискът не се прибира върху ръба си?",
+    "Why can't a disk retract onto its rim?"
+   ],
+   "count": 5
+  },
+  {
+   "key": "latitude",
+   "name": [
+    "По паралела",
+    "Along a parallel"
+   ],
+   "page": 85,
+   "more": 84,
+   "lead": [
+    "Запазете θ = 60°. Променяйте само географската дължина φ и следете долната скала.",
+    "Hold θ at 60°. Vary only the longitude φ and watch the bottom scale."
+   ],
+   "q": [
+    "Защо образите се местят, а разстоянието между тях остава същото?",
+    "Why do the images move while the distance between them stays the same?"
+   ],
+   "a": [
+    "Разликата е (2x, 2y). Дължината ѝ е 2√(x² + y²) = 2 sin θ. При θ = 60° това е √3 независимо от φ. Дори средата на отсечката между образите, (z², x²), може да се мести.",
+    "The difference is (2x, 2y). Its length is 2√(x² + y²) = 2 sin θ. At θ = 60° this equals √3 for every φ. Even the midpoint (z², x²) of the segment between the images can move."
+   ],
+   "steps": [
+    [
+     {
+      "t": 60,
+      "u": 0
+     },
+     "Образите са на една височина.",
+     "The images are level with each other."
+    ],
+    [
+     {
+      "t": 60,
+      "u": 45
+     },
+     "Отсечката е наклонена, а средата ѝ слиза надолу.",
+     "The segment tilts and its midpoint moves down."
+    ],
+    [
+     {
+      "t": 60,
+      "u": 90
+     },
+     "Образите са един над друг. Разстоянието пак е √3.",
+     "One image is above the other. The distance is still √3."
+    ]
+   ],
+   "smooth": [
+    "u"
+   ],
+   "sec": 35,
+   "read": [
+    "Защо дискът не се прибира върху ръба си?",
+    "Why can't a disk retract onto its rim?"
+   ],
+   "count": 3
+  },
+  {
+   "key": "height",
+   "name": [
+    "Трето показание",
+    "A third reading"
+   ],
+   "page": 85,
+   "more": 147,
+   "lead": [
+    "Включете височината z като трето показание точно при съвпадението. После тръгнете към екватора.",
+    "Add the height z as a third reading precisely at a match. Then move towards the equator."
+   ],
+   "q": [
+    "Защо вече няма съвпадение? Противоречи ли това на теоремата на Борсук–Улам?",
+    "Why is there no match now? Does this contradict Borsuk–Ulam?"
+   ],
+   "a": [
+    "С третото показание разликата става 2p и има дължина 2 по цялата единична сфера. Теоремата за S² се отнася до непрекъснати изображения в ℝ². За три показания общата теорема гарантира съвпадение върху S³.",
+    "With the third reading the difference is 2p, of length 2 everywhere on the unit sphere. The theorem for S² concerns continuous maps into ℝ². For three readings the general theorem guarantees a match on S³."
+   ],
+   "steps": [
+    [
+     {
+      "third": 0,
+      "t": 0,
+      "u": 0
+     },
+     "Двете показания съвпадат на полюсите.",
+     "The first two readings match at the poles."
+    ],
+    [
+     {
+      "third": 1,
+      "t": 0,
+      "u": 0
+     },
+     "Третите показания са 1 и −1.",
+     "The third readings are 1 and −1."
+    ],
+    [
+     {
+      "third": 1,
+      "t": 60,
+      "u": 0
+     },
+     "Разстоянието в пространството е 2, а в равнината е √3.",
+     "The spatial distance is 2, while the planar distance is √3."
+    ],
+    [
+     {
+      "third": 1,
+      "t": 90,
+      "u": 0
+     },
+     "Височините съвпадат. Сега образите в равнината са на разстояние 2.",
+     "Heights agree. The planar images are now 2 apart."
+    ]
+   ],
+   "sec": 35,
+   "read": [
+    "Колко пъти покриваме една сфера?",
+    "How often do we wrap one sphere around another?"
+   ],
+   "count": 4
+  }
+ ],
+ "15": [
+  {
+   "key": "split",
+   "name": [
+    "Две посоки",
+    "Two directions"
+   ],
+   "page": 619,
+   "more": 621,
+   "lead": [
+    "Махнете вътрешна точка p от отсечката. Съберете точките от всяка страна, без да минавате през p.",
+    "Remove an interior point p from the interval. Draw each side together without crossing p."
+   ],
+   "q": [
+    "Защо получаваме две точки накрая, а локалната група има само една образуваща?",
+    "Why do we end with two points but only one generator of the local group?"
+   ],
+   "a": [
+    "Всяка половина се свива до точка. В редуцираната хомология H̃₀ броим независимите разлики между компонентите. Тук има една: дясна минус лява. Точната редица на двойката дава локална група H₁ ≅ ℤ.",
+    "Each half contracts to one point. Reduced homology H̃₀ counts independent differences between components. Here there is just one: right minus left. The exact sequence of the pair gives the local group H₁ ≅ ℤ."
+   ],
+   "steps": [
+    [
+     {
+      "disk": 0,
+      "end": 0,
+      "motion": 0
+     },
+     "Точката p препречва пътя между лявата и дясната част.",
+     "The missing point p blocks passage between left and right."
+    ],
+    [
+     {
+      "disk": 0,
+      "end": 0,
+      "motion": 50
+     },
+     "Всяка половина се скъсява сама за себе си.",
+     "Each half shrinks separately."
+    ],
+    [
+     {
+      "disk": 0,
+      "end": 0,
+      "motion": 100
+     },
+     "Остават две точки, тоест S⁰.",
+     "Two points remain: S⁰."
+    ]
+   ],
+   "smooth": [
+    "motion"
+   ],
+   "sec": 302,
+   "read": [
+    "Как да различим ръба от вътрешността?",
+    "How can we detect a boundary point?"
+   ],
+   "count": 3
+  },
+  {
+   "key": "endpoint",
+   "name": [
+    "Краят на отсечка",
+    "An endpoint"
+   ],
+   "page": 619,
+   "more": 620,
+   "lead": [
+    "Поставете p в левия край. Проверете дали при свиването някоя точка трябва да мине през него.",
+    "Put p at the left endpoint. Does any point have to pass through it during contraction?"
+   ],
+   "q": [
+    "Как мравка върху отсечката може да разпознае крайна точка само по малка околност?",
+    "How can an ant on the interval detect an endpoint using only a small neighbourhood?"
+   ],
+   "a": [
+    "След отстраняване на края остава един интервал. Всяка негова точка може да стигне по отсечка до избрана вътрешна точка, затова всички редуцирани групи са нула. По теоремата за изрязване далечната част на отсечката не променя локалния отговор.",
+    "Removing the endpoint leaves a single interval. Each remaining point can travel along a segment to a chosen interior point, so all reduced groups vanish. Excision ensures that the distant part of the interval does not change this local answer."
+   ],
+   "steps": [
+    [
+     {
+      "disk": 0,
+      "end": 1,
+      "motion": 0
+     },
+     "Сега вдясно от p има само една част.",
+     "There is just one piece, to the right of p."
+    ],
+    [
+     {
+      "disk": 0,
+      "end": 1,
+      "motion": 50
+     },
+     "Всички точки продължават да са вдясно от p.",
+     "All points stay to the right of p."
+    ],
+    [
+     {
+      "disk": 0,
+      "end": 1,
+      "motion": 100
+     },
+     "Остава една точка. Няма разлика между компоненти.",
+     "One point remains. There is no difference of components."
+    ]
+   ],
+   "smooth": [
+    "motion"
+   ],
+   "sec": 302,
+   "read": [
+    "Как да различим ръба от вътрешността?",
+    "How can we detect a boundary point?"
+   ],
+   "count": 3
+  },
+  {
+   "key": "puncture",
+   "name": [
+    "Пробит диск",
+    "Punctured disc"
+   ],
+   "page": 621,
+   "more": 58,
+   "lead": [
+    "В пробития диск местете точките само по радиусите. Проследете вътрешната и външната окръжност.",
+    "Move points in the punctured disc along radii only. Follow the innermost and outermost circles."
+   ],
+   "q": [
+    "Защо примката около p дава локална група в степен 2, а не в степен 1?",
+    "Why does a loop around p give a local group in degree 2 rather than degree 1?"
+   ],
+   "a": [
+    "Пробитата околност U* се прибира върху S¹, затова H₁(U*) ≅ ℤ. Самата околност U е свиваема. В точната редица на двойката граничният хомоморфизъм H₂(U, U*) → H₁(U*) е изоморфизъм: съседните групи са нула.",
+    "The punctured neighbourhood U* retracts onto S¹, so H₁(U*) ≅ ℤ. The original neighbourhood U is contractible. In the exact sequence of the pair the boundary map H₂(U, U*) → H₁(U*) is an isomorphism: the neighbouring groups vanish."
+   ],
+   "steps": [
+    [
+     {
+      "disk": 1,
+      "end": 0,
+      "motion": 0
+     },
+     "Окръжностите обикалят една и съща липсваща точка.",
+     "The circles surround the same missing point."
+    ],
+    [
+     {
+      "disk": 1,
+      "end": 0,
+      "motion": 50
+     },
+     "Малките радиуси нарастват, а големите намаляват.",
+     "Small radii grow and large radii shrink."
+    ],
+    [
+     {
+      "disk": 1,
+      "end": 0,
+      "motion": 100
+     },
+     "Всички окръжности съвпадат. Остава една примка около p.",
+     "The circles coincide. One loop around p remains."
+    ]
+   ],
+   "smooth": [
+    "motion"
+   ],
+   "sec": 302,
+   "read": [
+    "Деформации, които събират точки",
+    "Deforming while allowing points to merge"
+   ],
+   "count": 3
+  },
+  {
+   "key": "half-disc",
+   "name": [
+    "На ръба на диска",
+    "On the rim"
+   ],
+   "page": 65,
+   "more": 621,
+   "lead": [
+    "Разгледайте околността на гранична точка като полудиск. Следете точките по диаметъра.",
+    "Model a neighbourhood of a boundary point by a half-disc. Watch the points on the diameter."
+   ],
+   "q": [
+    "И дискът, и полудискът остават свързани след пробиването. Защо тук се получава точка вместо окръжност?",
+    "Both punctured neighbourhoods are connected. Why do we get a point here instead of a circle?"
+   ],
+   "a": [
+    "Избираме b над диаметъра. За всяко x ≠ p точката (1 − t)x + tb е над диаметъра при 0 < t ≤ 1 и остава в полудиска по изпъкналост. Така избягваме p през цялото свиване. Всички локални групи на ръба са нула.",
+    "Pick b above the diameter. For every x ≠ p the point (1 − t)x + tb lies above the diameter for 0 < t ≤ 1 and stays in the half-disc by convexity. The contraction therefore misses p throughout. All local groups vanish at the boundary."
+   ],
+   "steps": [
+    [
+     {
+      "disk": 1,
+      "end": 1,
+      "motion": 0
+     },
+     "Точката p липсва от диаметъра на полудиска.",
+     "The point p is missing from the diameter of the half-disc."
+    ],
+    [
+     {
+      "disk": 1,
+      "end": 1,
+      "motion": 35
+     },
+     "Дори точките от диаметъра вече са над него.",
+     "Even the points that started on the diameter have moved above it."
+    ],
+    [
+     {
+      "disk": 1,
+      "end": 1,
+      "motion": 100
+     },
+     "Всички точки са достигнали една и съща вътрешна точка.",
+     "All points have reached the same interior point."
+    ]
+   ],
+   "smooth": [
+    "motion"
+   ],
+   "sec": 27,
+   "read": [
+    "Как да различим ръба от вътрешността?",
+    "How can we detect a boundary point?"
+   ],
+   "count": 3
+  }
+ ],
+ "16": [
+  {
+   "key": "coincidence",
+   "name": [
+    "Една или две?",
+    "One or two?"
+   ],
+   "page": 623,
+   "more": 622,
+   "lead": [
+    "Доближете центровете на двете единични окръжности, докато съвпаднат. Бройте и външната област.",
+    "Bring the centres of two unit circles together until they coincide. Count the outside region too."
+   ],
+   "q": [
+    "Ако начертаем една окръжност два пъти, ще отделим ли нова област?",
+    "Does drawing the same circle twice create a new region?"
+   ],
+   "a": [
+    "Броим областите в допълнението на обединението K. При d = 0 то е една проста затворена крива. По теоремата на Жордан остават две области. При 0 < d < 2 има и две тесни части, всяка вътре само в единия диск.",
+    "We count regions in the complement of the union K. At d = 0 it is a single simple closed curve, so Jordan gives two regions. For 0 < d < 2 two additional crescents occur, each inside just one disc."
+   ],
+   "steps": [
+    [
+     {
+      "sep": 8,
+      "paint": 1
+     },
+     "Четири области: общата вътрешност, два сърпа и външната област.",
+     "Four regions: the overlap, two crescents and the exterior."
+    ],
+    [
+     {
+      "sep": 1,
+      "paint": 1
+     },
+     "Двата сърпа са тесни, но още не са изчезнали.",
+     "The crescents are narrow but still present."
+    ],
+    [
+     {
+      "sep": 0,
+      "paint": 1
+     },
+     "Центровете съвпадат. Остават вътрешност и външност.",
+     "The centres coincide. Only inside and outside remain."
+    ]
+   ],
+   "sec": 303,
+   "read": [
+    "Колко области оставя една крива?",
+    "How many regions does a curve leave?"
+   ],
+   "count": 3
+  },
+  {
+   "key": "lens",
+   "name": [
+    "Общата леща",
+    "The lens"
+   ],
+   "page": 622,
+   "more": 648,
+   "lead": [
+    "Преди да включите цветовете, пребройте дъгите между двете пресечни точки.",
+    "Before adding colour, count the arcs between the two intersections."
+   ],
+   "q": [
+    "Как две окръжности могат да дадат три независими цикъла?",
+    "How can two circles give three independent cycles?"
+   ],
+   "a": [
+    "Двете пресечни точки са върхове. Между тях има четири дъги. Една ги свързва, а всяка от останалите затваря нов независим цикъл: b₁ = 4 − 2 + 1 = 3. По двойствеността на Александър областите са 3 + 1 = 4.",
+    "The two crossings are vertices joined by four arcs. One arc connects them; each remaining arc closes an independent cycle. Thus b₁ = 4 − 2 + 1 = 3. By Alexander duality there are 3 + 1 = 4 regions."
+   ],
+   "steps": [
+    [
+     {
+      "sep": 10,
+      "paint": 0
+     },
+     "Между черните точки има два пътя по всяка окръжност.",
+     "Each circle offers two paths between the dark dots."
+    ],
+    [
+     {
+      "sep": 10,
+      "paint": 1
+     },
+     "Лилавата леща е една от трите ограничени области.",
+     "The violet lens is one of the three bounded regions."
+    ],
+    [
+     {
+      "sep": 17,
+      "paint": 1
+     },
+     "Лещата се свива. Броят на дъгите и областите не се променя.",
+     "The lens shrinks. The counts of arcs and regions stay the same."
+    ]
+   ],
+   "sec": 303,
+   "read": [
+    "Речник: хомология и геометрични препятствия",
+    "Glossary: homology and geometric obstructions"
+   ],
+   "count": 3
+  },
+  {
+   "key": "tangent",
+   "name": [
+    "При допир",
+    "At tangency"
+   ],
+   "page": 623,
+   "more": 622,
+   "lead": [
+    "Сравнете d = 1,9, d = 2 и d = 2,1. Кога се губи област и кога се разделя кривата?",
+    "Compare d = 1.9, 2 and 2.1. When does a region disappear, and when does the union split?"
+   ],
+   "q": [
+    "При d = 2 получаваме три области. Защо това не опровергава теоремата на Жордан?",
+    "At d = 2 we get three regions. Why does this not refute the Jordan curve theorem?"
+   ],
+   "a": [
+    "В точката на допир се срещат две примки. Ако я отстраним от обединението, то се разделя на две части. Отстраняването на една точка от проста затворена крива я оставя свързана. Следователно осморката не е такава крива.",
+    "Two loops meet at the contact point. Removing that point disconnects their union. Deleting any one point of a simple closed curve leaves it connected. Thus the figure eight is not a simple closed curve."
+   ],
+   "steps": [
+    [
+     {
+      "sep": 19,
+      "paint": 1
+     },
+     "Две пресечни точки: малката леща още е отделна област.",
+     "Two crossings: the small lens is still a separate region."
+    ],
+    [
+     {
+      "sep": 20,
+      "paint": 1
+     },
+     "Една обща точка: лещата изчезва. Остават три области.",
+     "One shared point: the lens disappears. Three regions remain."
+    ],
+    [
+     {
+      "sep": 21,
+      "paint": 1
+     },
+     "Вече няма обща точка, но областите пак са три.",
+     "There is no shared point now, but still three regions."
+    ]
+   ],
+   "sec": 303,
+   "read": [
+    "Колко области оставя една крива?",
+    "How many regions does a curve leave?"
+   ],
+   "count": 3
+  },
+  {
+   "key": "components",
+   "name": [
+    "Какво пропускаме?",
+    "What is missing?"
+   ],
+   "page": 622,
+   "more": 623,
+   "lead": [
+    "Сравнете две разделени окръжности с осморка. Бройте отделно частите на K и областите извън K.",
+    "Compare two disjoint circles with a figure eight. Count the components of K and the regions outside K separately."
+   ],
+   "q": [
+    "Можем ли от броя на областите да разберем дали K е свързано?",
+    "Can the region count tell us whether K is connected?"
+   ],
+   "a": [
+    "Не. За две разделени окръжности b₁ = 2 − 2 + 2 = 2, а за осморката b₁ = 2 − 1 + 1 = 2. И двете дават три области. За да ги различим, трябва да отчетем и b₀ на самото K: съответно 2 и 1.",
+    "No. For two disjoint circles b₁ = 2 − 2 + 2 = 2. For the figure eight b₁ = 2 − 1 + 1 = 2. Both give three regions. To tell them apart, also count b₀ of K itself: 2 and 1 respectively."
+   ],
+   "steps": [
+    [
+     {
+      "sep": 30,
+      "paint": 1
+     },
+     "Две компоненти на K и три области в допълнението.",
+     "Two components of K and three complementary regions."
+    ],
+    [
+     {
+      "sep": 20,
+      "paint": 1
+     },
+     "При допир K става свързано, без да се променя броят на областите.",
+     "At contact K becomes connected without a change in region count."
+    ],
+    [
+     {
+      "sep": 15,
+      "paint": 1
+     },
+     "При пресичане K остава свързано, но областите вече са четири.",
+     "With two crossings K stays connected, but there are now four regions."
+    ]
+   ],
+   "sec": 303,
+   "read": [
+    "Колко области оставя една крива?",
+    "How many regions does a curve leave?"
+   ],
+   "count": 3
+  }
+ ],
+ "17": [
+  {
+   "key": "ray",
+   "name": [
+    "Колко стъпки?",
+    "How many steps?"
+   ],
+   "page": 625,
+   "more": 89,
+   "lead": [
+    "Задайте F(x) = a = (0, 0). Използвайте разстоянието от a до x като мерна единица.",
+    "Set F(x) = a = (0, 0). Use the distance from a to x as your unit of length."
+   ],
+   "q": [
+    "Ако x е на половината път от a до ръба, защо параметърът на изхода е 2, а не ½?",
+    "When x is halfway from a to the rim, why is the exit parameter 2 rather than ½?"
+   ],
+   "a": [
+    "За крайната точка R имаме x − a = λ(R − a). Измерваме целия път R − a на стъпки x − a, т.е. R − a = t₊(x − a). Затова t₊λ = 1 при λ > 0. На ръба една стъпка е достатъчна.",
+    "For the exit R we have x − a = λ(R − a). We measure the full displacement R − a in units of x − a, so R − a = t₊(x − a). Hence t₊λ = 1 when λ > 0. At the rim one step suffices."
+   ],
+   "steps": [
+    [
+     {
+      "n": 0,
+      "a": 0,
+      "angle": 0,
+      "part": 20
+     },
+     "До ръба има пет стъпки с дължина 0,2.",
+     "It takes five steps of length 0.2 to reach the rim."
+    ],
+    [
+     {
+      "n": 0,
+      "a": 0,
+      "angle": 0,
+      "part": 50
+     },
+     "Вече стигат две стъпки с дължина 0,5.",
+     "Now two steps of length 0.5 suffice."
+    ],
+    [
+     {
+      "n": 0,
+      "a": 0,
+      "angle": 0,
+      "part": 100
+     },
+     "Зелената точка е на ръба: x = R.",
+     "The green point is on the rim: x = R."
+    ]
+   ],
+   "sec": 304,
+   "read": [
+    "Коя точка ще остане на мястото си?",
+    "Which point will stay put?"
+   ],
+   "count": 3
+  },
+  {
+   "key": "offset",
+   "name": [
+    "Изместено начало",
+    "Off centre"
+   ],
+   "page": 89,
+   "more": 625,
+   "lead": [
+    "Преместете a надясно до (½, 0). Завъртете лъча, като държите λ = ½.",
+    "Move a to the right, to (½, 0). Turn the ray while keeping λ = ½."
+   ],
+   "q": [
+    "Защо изходът R се мести и дължината на стъпката се променя, но t₊ остава 2?",
+    "Why does t₊ stay at 2 even though the exit R and the step length change?"
+   ],
+   "a": [
+    "От a до ръба надясно има ½ единица, а наляво има 3/2. Точката x винаги е средата на отсечката aR. В двата случая удвояваме вектора x − a, независимо от дължината му.",
+    "From a the rim is ½ unit to the right and 3/2 units to the left. The point x is always the midpoint of the segment aR. In either direction we double the vector x − a regardless of its length."
+   ],
+   "steps": [
+    [
+     {
+      "n": 0,
+      "a": 1,
+      "angle": 0,
+      "part": 50
+     },
+     "Надясно: ‖x − a‖ = ¼.",
+     "To the right: ‖x − a‖ = ¼."
+    ],
+    [
+     {
+      "n": 0,
+      "a": 1,
+      "angle": 90,
+      "part": 50
+     },
+     "Нагоре: изходът е (½, √3/2).",
+     "Upwards: the exit is (½, √3/2)."
+    ],
+    [
+     {
+      "n": 0,
+      "a": 1,
+      "angle": 180,
+      "part": 50
+     },
+     "Наляво: ‖x − a‖ = ¾. Две стъпки пак стигат.",
+     "To the left: ‖x − a‖ = ¾. Two steps still suffice."
+    ]
+   ],
+   "smooth": [
+    "angle"
+   ],
+   "sec": 36,
+   "read": [
+    "Неподвижна точка във всяка размерност",
+    "A fixed point in every dimension"
+   ],
+   "count": 3
+  },
+  {
+   "key": "no-direction",
+   "name": [
+    "Без посока",
+    "No direction"
+   ],
+   "page": 625,
+   "more": 78,
+   "lead": [
+    "Доближете a = (0, 0) първо отдясно, после отляво. Следете къде лъчът среща ръба.",
+    "Approach a = (0, 0) first from the right and then from the left. Track where the ray meets the rim."
+   ],
+   "q": [
+    "Може ли да изберем една стойност R при x = a, така че изображението да остане непрекъснато?",
+    "Can we choose a single value of R at x = a that keeps the exit map continuous?"
+   ],
+   "a": [
+    "При приближаване отдясно изходът остава (1, 0), а отляво е (−1, 0). Различните граници изключват непрекъснато продължение. Именно при x = a имаме F(x) = x, така че векторът на лъча става нулев.",
+    "Approaching from the right gives the constant exit (1, 0), while approaching from the left gives (−1, 0). Distinct limits rule out a continuous extension. At x = a we have F(x) = x, so the direction vector vanishes."
+   ],
+   "steps": [
+    [
+     {
+      "n": 0,
+      "a": 0,
+      "angle": 0,
+      "part": 50
+     },
+     "Изходът е най-дясната точка на окръжността.",
+     "The exit is the rightmost point of the circle."
+    ],
+    [
+     {
+      "n": 0,
+      "a": 0,
+      "angle": 0,
+      "part": 10
+     },
+     "По-близо до центъра, но със същия изход.",
+     "Closer to the centre, with the same exit."
+    ],
+    [
+     {
+      "n": 0,
+      "a": 0,
+      "angle": 180,
+      "part": 10
+     },
+     "На същото разстояние вляво изходът вече е противоположен.",
+     "At the same distance on the left the exit is now opposite."
+    ],
+    [
+     {
+      "n": 0,
+      "a": 0,
+      "angle": 180,
+      "part": 0
+     },
+     "При x = a двете точки съвпадат и лъчът изчезва.",
+     "At x = a the points coincide and the ray disappears."
+    ]
+   ],
+   "sec": 304,
+   "read": [
+    "Защо дискът не се прибира върху ръба си?",
+    "Why can't a disk retract onto its rim?"
+   ],
+   "count": 4
+  },
+  {
+   "key": "retract",
+   "name": [
+    "От диск към кълбо",
+    "Disc to ball"
+   ],
+   "page": 624,
+   "more": 625,
+   "lead": [
+    "Проследете долния ред със стрелките. При преминаване от диска към кълбото виждате само плоско сечение.",
+    "Follow the lower row of arrows. When you switch from disc to ball, the drawing shows only a plane section."
+   ],
+   "q": [
+    "Ако изходът оставя всяка гранична точка неподвижна, защо не можем да го зададем непрекъснато върху цялото кълбо?",
+    "If the exit fixes each boundary point, why can it not be defined continuously on the whole ball?"
+   ],
+   "a": [
+    "За ретракция r и включване i трябва r ∘ i = id. В степен 2 това би върнало образуващата на H₂(S²) ≅ ℤ. Но H₂(D³) = 0, така че тя се изпраща в нула още при включването. За диска същият довод работи в степен 1.",
+    "A retraction r and inclusion i would satisfy r ∘ i = id. In degree 2 that would return the generator of H₂(S²) ≅ ℤ. Yet H₂(D³) = 0, so inclusion already sends it to zero. The same argument for the disc uses degree 1."
+   ],
+   "steps": [
+    [
+     {
+      "n": 0,
+      "a": 0,
+      "angle": 45,
+      "part": 100
+     },
+     "Ръбът на диска е S¹. Следим една обиколка в H₁.",
+     "The rim of the disc is S¹. Track one circuit in H₁."
+    ],
+    [
+     {
+      "n": 1,
+      "a": 0,
+      "angle": 45,
+      "part": 100
+     },
+     "Границата на кълбото е S². Следим цялата сфера в H₂.",
+     "The boundary of the ball is S². Track the whole sphere in H₂."
+    ],
+    [
+     {
+      "n": 1,
+      "a": 0,
+      "angle": 45,
+      "part": 0
+     },
+     "В центъра на кълбото конструкцията губи посока.",
+     "At the centre of the ball the construction loses its direction."
+    ]
+   ],
+   "sec": 304,
+   "read": [
+    "Неподвижна точка във всяка размерност",
+    "A fixed point in every dimension"
+   ],
+   "count": 3
+  }
+ ],
+ "18": [
+  {
+   "key": "order",
+   "name": [
+    "Ред на действията",
+    "Order matters"
+   ],
+   "page": 626,
+   "more": 628,
+   "lead": [
+    "Удвоете ъгъла и завъртете с ⅓ оборот. После разменете двете действия.",
+    "Double the angle and rotate by ⅓ of a turn. Then reverse the order."
+   ],
+   "q": [
+    "Ще остане ли неподвижна същата точка, ако първо завъртим окръжността?",
+    "Will the same point stay fixed if we rotate the circle first?"
+   ],
+   "a": [
+    "Не. За да се върне точката, разликата F(t) − t трябва да е цяло число. При F(t) = 2t + ⅓ това става за t = ⅔. В обратния ред удвояваме и отместването: F(t) = 2t + ⅔ и t = ⅓. Степента остава 2.",
+    "No. A point returns when F(t) − t is an integer. For F(t) = 2t + ⅓ this happens at t = ⅔. In reverse order the shift doubles too: F(t) = 2t + ⅔ and t = ⅓. The degree stays 2."
+   ],
+   "steps": [
+    [
+     {
+      "degree": 2,
+      "a": 3
+     },
+     "Отначало отместването е ¼ оборот. Правата достига ниво 1 при t = ¾.",
+     "Start with a quarter turn. The line reaches height 1 at t = ¾."
+    ],
+    [
+     {
+      "degree": 2,
+      "a": 4
+     },
+     "Първо удвояваме. Потърсете точката при t = ⅔ върху окръжността.",
+     "Double first. Find the point t = ⅔ on the circle."
+    ],
+    [
+     {
+      "degree": 2,
+      "a": 8
+     },
+     "Първо завъртаме. Сега оранжевата точка е при t = ⅓.",
+     "Rotate first. The orange point now lies at t = ⅓."
+    ]
+   ],
+   "sec": 305,
+   "read": [
+    "Теорема на Лефшец за неподвижната точка",
+    "The Lefschetz fixed point theorem"
+   ],
+   "count": 3
+  },
+  {
+   "key": "zero",
+   "name": [
+    "Когато L = 0",
+    "When L = 0"
+   ],
+   "page": 626,
+   "more": 627,
+   "lead": [
+    "Запазете наклона на правата нулев и я повдигнете съвсем малко.",
+    "Keep the line horizontal and raise it slightly."
+   ],
+   "q": [
+    "Как едно малко завъртане премахва всички неподвижни точки, без да променя L?",
+    "How can a small rotation remove every fixed point without changing L?"
+   ],
+   "a": [
+    "При d = 1 разликата g(t) е постоянно равна на отместването. Когато то е нула, всички точки остават на мястото си; за част от оборота между 0 и 1 няма нито една. Теоремата гарантира неподвижна точка само ако L ≠ 0.",
+    "For d = 1 the difference g(t) is the constant shift. Zero shift fixes every point; a shift strictly between zero and one turn fixes none. The theorem guarantees a fixed point when L ≠ 0 and is silent at zero."
+   ],
+   "steps": [
+    [
+     {
+      "degree": 1,
+      "a": 0
+     },
+     "Правата лежи върху нивото 0. Цялата окръжност е оранжева.",
+     "The line lies on level 0. The whole circle is orange."
+    ],
+    [
+     {
+      "degree": 1,
+      "a": 1
+     },
+     "Завъртете само с 1/12 оборот. Правата вече не среща цяло ниво.",
+     "Turn by just 1/12. The line no longer touches an integer level."
+    ],
+    [
+     {
+      "degree": 1,
+      "a": 11
+     },
+     "До пълния оборот остава 1/12, но пак няма неподвижна точка.",
+     "The rotation is only 1/12 short of a full turn, yet no point is fixed."
+    ]
+   ],
+   "sec": 305,
+   "read": [
+    "Теорема на Лефшец за неподвижната точка",
+    "The Lefschetz fixed point theorem"
+   ],
+   "count": 3
+  },
+  {
+   "key": "sign",
+   "name": [
+    "Знакът на L",
+    "The sign of L"
+   ],
+   "page": 628,
+   "more": 627,
+   "lead": [
+    "Сравнете отражението с утрояването на ъгъла. Наблюдавайте точките и наклона.",
+    "Compare reflection with tripling the angle. Watch the points and the slope."
+   ],
+   "q": [
+    "Могат ли две изображения да фиксират точно едни и същи точки, а числата им на Лефшец да са противоположни?",
+    "Can two maps fix exactly the same points but have opposite Lefschetz numbers?"
+   ],
+   "a": [
+    "Да. И −t ≡ t, и 3t ≡ t по модул 1 се свеждат до условието 2t да е цяло число. Решенията са 0 и ½ оборот. Но действието върху H₁ е умножение съответно по −1 и по 3, затова L = 1 − d дава 2 и −2.",
+    "Yes. Both −t ≡ t and 3t ≡ t modulo 1 require 2t to be an integer. The solutions are 0 and half a turn. On H₁ the multipliers are −1 and 3, respectively, so L = 1 − d gives 2 and −2."
+   ],
+   "steps": [
+    [
+     {
+      "degree": -1,
+      "a": 0
+     },
+     "При отражение правата слиза надолу. Отбележете двата края на хоризонталния диаметър.",
+     "Reflection gives a descending line. Note the ends of the horizontal diameter."
+    ],
+    [
+     {
+      "degree": 2,
+      "a": 0
+     },
+     "Удвояването оставя само точката t = 0. Десният край t = 1 не се брои повторно.",
+     "Doubling fixes only t = 0. The right endpoint t = 1 does not count again."
+    ],
+    [
+     {
+      "degree": 3,
+      "a": 0
+     },
+     "При утрояване се връщат същите две точки, но правата се изкачва.",
+     "Tripling brings back the same two fixed points, but the line rises."
+    ]
+   ],
+   "sec": 305,
+   "read": [
+    "Теорема на Лефшец за неподвижната точка",
+    "The Lefschetz fixed point theorem"
+   ],
+   "count": 3
+  },
+  {
+   "key": "levels",
+   "name": [
+    "Целите нива",
+    "Integer levels"
+   ],
+   "page": 627,
+   "more": 626,
+   "lead": [
+    "Запазете d = −2. Следете как трите пресичания се движат заедно.",
+    "Keep d = −2. Follow the three crossings as they move together."
+   ],
+   "q": [
+    "Защо отместването не може да премахне последната неподвижна точка?",
+    "Why can a shift never remove the last fixed point?"
+   ],
+   "a": [
+    "Правата g(t) = a − 3t слиза с точно три единици. За 0 ≤ t < 1 тя среща три цели нива, всяко по веднъж. На окръжността точките са през ⅓ оборот. По-общо L = 3 гарантира съществуване, но самата теорема не дава точния брой.",
+    "The line g(t) = a − 3t drops exactly three units. For 0 ≤ t < 1 it hits three integer levels once each. The points are one third of a turn apart. More generally, L = 3 guarantees existence, but the theorem alone does not give an exact count."
+   ],
+   "steps": [
+    [
+     {
+      "degree": -2,
+      "a": 0
+     },
+     "При нулево отместване първата точка съвпада с началото.",
+     "At zero shift the first point is at the start."
+    ],
+    [
+     {
+      "degree": -2,
+      "a": 6
+     },
+     "Половин оборот отместване премества всяка неподвижна точка с ⅙ оборот.",
+     "A half-turn shift moves each fixed point by one sixth of a turn."
+    ],
+    [
+     {
+      "degree": -2,
+      "a": 11
+     },
+     "Точката при 35/36 е близо до края. Пребройте трите точки по окръжността.",
+     "The point at 35/36 is near the end. Count all three on the circle."
+    ]
+   ],
+   "sec": 305,
+   "read": [
+    "Теорема на Лефшец за неподвижната точка",
+    "The Lefschetz fixed point theorem"
+   ],
+   "count": 3
+  }
+ ],
+ "19": [
+  {
+   "key": "circuit",
+   "name": [
+    "Четири етажа",
+    "Four floors"
+   ],
+   "page": 629,
+   "more": 630,
+   "lead": [
+    "След всяка обиколка потърсете вляво номера, до който стигнахте вдясно.",
+    "After each lap find the number on the left that you just reached on the right."
+   ],
+   "q": [
+    "Кога за пръв път пътят горе ще се затвори, ако долу вече сме направили един оборот?",
+    "We have completed one lap downstairs. When will the path upstairs first close?"
+   ],
+   "a": [
+    "Долу всеки оборот завършва в началната точка. Горе една обиколка прилага σ веднъж. Последователността 1 → 2 → 3 → 4 → 1 минава през всички листове, преди да се върне на първия.",
+    "Each lap downstairs ends at its starting point. Upstairs one lap applies σ once. The sequence 1 → 2 → 3 → 4 → 1 visits all sheets before returning to the first."
+   ],
+   "steps": [
+    [
+     {
+      "lap": 0
+     },
+     "Тръгнете от оранжевата точка на лист 1.",
+     "Start at the orange dot on sheet 1."
+    ],
+    [
+     {
+      "lap": 1
+     },
+     "Долу сте отново в началото, но горе сте на лист 2.",
+     "Back at the start downstairs, you are on sheet 2 upstairs."
+    ],
+    [
+     {
+      "lap": 2
+     },
+     "Вторият оборот води до противоположната точка на горната окръжност.",
+     "The second lap takes you to the opposite point on the upper circle."
+    ],
+    [
+     {
+      "lap": 3
+     },
+     "Остава още една стрелка: от 4 към 1.",
+     "One arrow remains: from 4 to 1."
+    ],
+    [
+     {
+      "lap": 4
+     },
+     "Четвъртата обиколка затваря повдигнатия път.",
+     "The fourth lap closes the lifted path."
+    ]
+   ],
+   "sec": 306,
+   "read": [
+    "Монодромия и класификация на покритията",
+    "Monodromy and the classification of coverings"
+   ],
+   "count": 5
+  },
+  {
+   "key": "swap",
+   "name": [
+    "Смяна на краища",
+    "Swap two ends"
+   ],
+   "page": 630,
+   "more": 629,
+   "lead": [
+    "Разменете краищата на два листа и пребройте окръжностите на покритието.",
+    "Swap the destinations of two sheets and count circles in the covering space."
+   ],
+   "q": [
+    "Може ли само една размяна да раздели свързаното покритие на две компоненти?",
+    "Can a single swap split a connected covering into two components?"
+   ],
+   "a": [
+    "Да. Разменете образите на 2 и 4. Сега 2 връща в 1, а 4 отвежда в 3. Цикълът (1234) се разделя на (12) и (34). Никоя следваща обиколка не може да прехвърли пътника между тях.",
+    "Yes. Swap the destinations of 2 and 4. Now 2 returns to 1 and 4 leads to 3. The cycle (1234) splits into (12) and (34). No further laps can take the traveller from one cycle to the other."
+   ],
+   "steps": [
+    [
+     {
+      "perm": 2341,
+      "lap": 2
+     },
+     "Преди размяната за две обиколки стигате от лист 1 до лист 3.",
+     "Before the swap, two laps take you from sheet 1 to sheet 3."
+    ],
+    [
+     {
+      "perm": 2143,
+      "lap": 2
+     },
+     "След размяната същите две обиколки ви връщат на лист 1.",
+     "After the swap, the same two laps bring you back to sheet 1."
+    ],
+    [
+     {
+      "perm": 2143,
+      "first": 3,
+      "lap": 2
+     },
+     "Тръгнете от 3. Движите се само между 3 и 4.",
+     "Start on 3. You move between 3 and 4 only."
+    ]
+   ],
+   "sec": 306,
+   "read": [
+    "Монодромия и класификация на покритията",
+    "Monodromy and the classification of coverings"
+   ],
+   "count": 3
+  },
+  {
+   "key": "stabilizer",
+   "name": [
+    "Кога се връщам?",
+    "Return times"
+   ],
+   "page": 631,
+   "more": 630,
+   "lead": [
+    "Не променяйте покритието. Тръгнете от лист 1, а после от лист 4.",
+    "Keep the covering fixed. Start on sheet 1, then on sheet 4."
+   ],
+   "q": [
+    "Защо получаваме различни подгрупи за едно и също покритие?",
+    "Why do we obtain different subgroups for the same covering?"
+   ],
+   "a": [
+    "Питаме кои обиколки връщат избраната точка. От лист 1 това са кратните на 3, включително при движение назад: 3ℤ. Лист 4 остава на мястото си при всеки оборот и дава цялата ℤ. Двете точки са в различни компоненти.",
+    "We ask which turns return the chosen point. From sheet 1 these are multiples of 3, including reverse turns: 3ℤ. Sheet 4 returns on every lap and gives all of ℤ. The starting points lie in different components."
+   ],
+   "steps": [
+    [
+     {
+      "perm": 2314,
+      "lap": 1
+     },
+     "След един оборот сте на 2, а не на 1.",
+     "After one turn you are on 2, not 1."
+    ],
+    [
+     {
+      "perm": 2314,
+      "lap": 3
+     },
+     "Три оборота затварят пътя от лист 1.",
+     "Three turns close the path starting on sheet 1."
+    ],
+    [
+     {
+      "perm": 2314,
+      "lap": 6
+     },
+     "След шест оборота същият цикъл е изминат два пъти.",
+     "After six turns you have traversed the same cycle twice."
+    ],
+    [
+     {
+      "perm": 2314,
+      "first": 4,
+      "lap": 1
+     },
+     "От лист 4 е достатъчна една обиколка.",
+     "From sheet 4 a single lap suffices."
+    ]
+   ],
+   "sec": 306,
+   "read": [
+    "Монодромия и класификация на покритията",
+    "Monodromy and the classification of coverings"
+   ],
+   "count": 4
+  },
+  {
+   "key": "relabel",
+   "name": [
+    "Нови номера",
+    "New labels"
+   ],
+   "page": 631,
+   "more": 629,
+   "lead": [
+    "Разменете навсякъде етикетите 2 и 4, включително в началната точка.",
+    "Interchange labels 2 and 4 everywhere, including at the starting point."
+   ],
+   "q": [
+    "Как да различим преименуването на листовете от промяна на самото покритие?",
+    "How do we distinguish relabelling sheets from changing the covering itself?"
+   ],
+   "a": [
+    "При преименуване τ заменяме σ с τστ⁻¹: връщаме стария номер, следваме стрелката и записваме новия номер. Дължините на циклите се запазват. В този пример (123)(4) става (143)(2).",
+    "Relabelling by τ changes σ to τστ⁻¹: recover the old number, follow its arrow, then apply the new label. Cycle lengths persist. Here (123)(4) becomes (143)(2)."
+   ],
+   "steps": [
+    [
+     {
+      "perm": 2314,
+      "first": 2,
+      "lap": 3
+     },
+     "По старите номера маршрутът е 2 → 3 → 1 → 2.",
+     "The old route is 2 → 3 → 1 → 2."
+    ],
+    [
+     {
+      "perm": 4213,
+      "first": 4,
+      "lap": 3
+     },
+     "С новите номера същият път е 4 → 3 → 1 → 4.",
+     "With new labels the same path reads 4 → 3 → 1 → 4."
+    ],
+    [
+     {
+      "perm": 4213,
+      "first": 2,
+      "lap": 1
+     },
+     "Самостоятелният лист вече носи номер 2.",
+     "The one-sheet component is now labelled 2."
+    ]
+   ],
+   "sec": 306,
+   "read": [
+    "Монодромия и класификация на покритията",
+    "Monodromy and the classification of coverings"
+   ],
+   "count": 3
+  }
+ ],
+ "20": [
+  {
+   "key": "double",
+   "name": [
+    "Удвояване",
+    "Which are doubles?"
+   ],
+   "page": 632,
+   "more": 634,
+   "lead": [
+    "Над целите числа преместете пръстена от 0 до 2. Търсете число b, за което 2b = a.",
+    "Over the integers move the ring from 0 to 2. Look for a number b with 2b = a."
+   ],
+   "q": [
+    "Защо лицето допуска стойност 1, но по ръба не можем да я получим?",
+    "Why can we assign 1 to the face but not produce it from the edge?"
+   ],
+   "a": [
+    "При залепване границата на лицето обхожда ръба два пъти в една посока. Следователно записът b върху ръба дава b + b върху лицето. Числото 1 не е кограница над ℤ, но 1 + 1 вече е. Така [1] има ред 2.",
+    "The attaching map goes around the edge twice in the same direction. An entry b on the edge therefore gives b + b on the face. The number 1 is not an integral coboundary, but 1 + 1 is. Thus [1] has order 2."
+   ],
+   "steps": [
+    [
+     {
+      "a": 0
+     },
+     "Започнете от 0: достатъчно е b = 0.",
+     "Start at 0: take b = 0."
+    ],
+    [
+     {
+      "a": 1
+     },
+     "Кухата точка при 1 няма целочислен прообраз.",
+     "The hollow dot at 1 has no integer preimage."
+    ],
+    [
+     {
+      "a": 2
+     },
+     "При 2 има решение: поставете 1 върху ръба.",
+     "At 2 there is a solution: put 1 on the edge."
+    ]
+   ],
+   "sec": 307,
+   "read": [
+    "Универсални коефициенти и торзия",
+    "Universal coefficients and torsion"
+   ],
+   "count": 3
+  },
+  {
+   "key": "parity",
+   "name": [
+    "Един и същ клас",
+    "The same class"
+   ],
+   "page": 634,
+   "more": 632,
+   "lead": [
+    "Сравнете −3, −1 и 3. После преместете пръстена на 4.",
+    "Compare −3, −1 and 3. Then move the ring to 4."
+   ],
+   "q": [
+    "Колко класа представят всички кухи точки заедно?",
+    "How many classes do all the hollow dots represent together?"
+   ],
+   "a": [
+    "Само един. Две нечетни числа се различават с четно число, тоест с кограница. Например 3 − (−3) = 2·3. Всяко четно число е в класа на нулата. Така получаваме точно два класа в ℤ/2ℤ.",
+    "Just one. Two odd integers differ by an even number, hence by a coboundary. For instance, 3 − (−3) = 2·3. Every even integer represents zero. This leaves exactly two classes in ℤ/2ℤ."
+   ],
+   "steps": [
+    [
+     {
+      "a": -3
+     },
+     "Отрицателното нечетно число −3 дава ненулев клас.",
+     "The negative odd integer −3 gives a nonzero class."
+    ],
+    [
+     {
+      "a": -1
+     },
+     "Прибавете 2. Класът не се променя.",
+     "Add 2. The class stays the same."
+    ],
+    [
+     {
+      "a": 3
+     },
+     "Прибавете още 4. Пак сте върху куха точка.",
+     "Add 4 more. You are still on a hollow dot."
+    ],
+    [
+     {
+      "a": 4
+     },
+     "Една стъпка надясно стига, за да попаднете в нулевия клас.",
+     "One step right takes you to the zero class."
+    ]
+   ],
+   "sec": 307,
+   "read": [
+    "Универсални коефициенти и торзия",
+    "Universal coefficients and torsion"
+   ],
+   "count": 4
+  },
+  {
+   "key": "coefficients",
+   "name": [
+    "Смяна на числата",
+    "Change the scalars"
+   ],
+   "page": 634,
+   "more": 632,
+   "lead": [
+    "Оставете 1 върху лицето и сменяйте само допустимите числа.",
+    "Leave 1 on the face and change only the allowed scalars."
+   ],
+   "q": [
+    "Над кое от трите множества числото 1 е удвоена стойност?",
+    "Over which of the three coefficient systems is 1 a double?"
+   ],
+   "a": [
+    "Само над ℚ: там ½ е допустимо. Над ℤ половината не е цяло число. В полето 𝔽₂ дори 1 + 1 е 0. Над ℚ удвояването е обратимо, а над 𝔽₂ е нулево, затова H₂ и H² имат различни стойности при двете полета.",
+    "Only over ℚ, where ½ is allowed. A half is not an integer. In the field 𝔽₂ even 1 + 1 is 0. Doubling is invertible over ℚ and zero over 𝔽₂, so H₂ and H² change when we switch fields."
+   ],
+   "steps": [
+    [
+     {
+      "field": 0,
+      "a": 1
+     },
+     "Над ℤ търсеното цяло число не съществува.",
+     "No integer solves the equation over ℤ."
+    ],
+    [
+     {
+      "field": 1,
+      "a": 1
+     },
+     "Над ℚ се появява решението b = ½.",
+     "Over ℚ the solution b = ½ appears."
+    ],
+    [
+     {
+      "field": 2,
+      "a": 1
+     },
+     "В 𝔽₂ и двете възможни стойности на b дават 0.",
+     "In 𝔽₂ both choices of b yield 0."
+    ]
+   ],
+   "sec": 307,
+   "read": [
+    "Универсални коефициенти и торзия",
+    "Universal coefficients and torsion"
+   ],
+   "count": 3
+  },
+  {
+   "key": "kernel",
+   "name": [
+    "Ядро и кограница",
+    "Kernel vs. image"
+   ],
+   "page": 633,
+   "more": 634,
+   "lead": [
+    "Започнете от 2b = 0 и сравнете H₂ с H². Какво се променя при a = 1?",
+    "Start from 2b = 0 and compare H₂ with H². What changes at a = 1?"
+   ],
+   "q": [
+    "Как над ℤ може H₂ да е нула, а H² да съдържа ненулев клас?",
+    "How can H₂ vanish over ℤ while H² contains a nonzero class?"
+   ],
+   "a": [
+    "Ядрото на удвояването над ℤ е нулево: няма ненулев двумерен клетъчен цикъл. Образът обаче е само 2ℤ. Когато отъждествим записите, които се различават с кограница, остава класът на 1. Той дава нула върху всеки двумерен клетъчен цикъл, защото единственият такъв цикъл е нулевият.",
+    "Doubling on ℤ has trivial kernel: there is no nonzero cellular two-cycle. Its image, however, is only 2ℤ. Identifying entries that differ by a coboundary leaves the class of 1. It evaluates to zero on every cellular two-cycle because the only such cycle is zero."
+   ],
+   "steps": [
+    [
+     {
+      "field": 0,
+      "a": 0
+     },
+     "Над ℤ нулата има точно един прообраз.",
+     "Over ℤ zero has exactly one preimage."
+    ],
+    [
+     {
+      "field": 0,
+      "a": 1
+     },
+     "За 1 няма прообраз, въпреки че ядрото е нулево.",
+     "The entry 1 has no preimage despite the trivial kernel."
+    ],
+    [
+     {
+      "field": 2,
+      "a": 0
+     },
+     "Сравнете с 𝔽₂: нулата вече има два прообраза.",
+     "Compare with 𝔽₂: zero now has two preimages."
+    ]
+   ],
+   "sec": 307,
+   "read": [
+    "Универсални коефициенти и торзия",
+    "Universal coefficients and torsion"
+   ],
+   "count": 3
+  }
+ ],
+ "21": [
+  {
+   "key": "torus",
+   "name": [
+    "От ръб до лице",
+    "Edge to face"
+   ],
+   "page": 635,
+   "more": 24,
+   "lead": [
+    "Изберете две окръжности. Премествайте оцветения диагонал от степен 0 до степен 2.",
+    "Choose two circles. Move the highlighted diagonal from degree 0 to degree 2."
+   ],
+   "q": [
+    "Как се появява лице на тора, ако нито една окръжност няма лице?",
+    "How can the torus have a face if neither circle has one?"
+   ],
+   "a": [
+    "Два независими ъгъла задават точка на тора. В клетъчния модел произведението на двата ръба е квадрат. Срещуположните му страни се унищожават по двойки в границата. Така клетката дава двумерен цикъл; няма тримерна клетка, чиято граница да е той.",
+    "Two independent angles locate a point on the torus. In the cell model the product of two edges is a square. Opposite sides cancel in its boundary. The cell therefore gives a two-cycle, and there is no three-cell that could bound it."
+   ],
+   "steps": [
+    [
+     {
+      "n": 0
+     },
+     "Връх по връх дава един връх.",
+     "Vertex times vertex gives one vertex."
+    ],
+    [
+     {
+      "n": 1
+     },
+     "Сменяйте само единия ъгъл. Има два независими начина.",
+     "Vary just one angle. There are two independent choices."
+    ],
+    [
+     {
+      "n": 2
+     },
+     "Ръб по ръб: само средната клетка допринася за b₂.",
+     "Edge times edge: only the central entry contributes to b₂."
+    ]
+   ],
+   "sec": 308,
+   "read": [
+    "Как квадратът става тор",
+    "How a square becomes a torus"
+   ],
+   "count": 3
+  },
+  {
+   "key": "mixed",
+   "name": [
+    "Окръжност и сфера",
+    "Circle and sphere"
+   ],
+   "page": 637,
+   "more": 636,
+   "lead": [
+    "За S¹ × S² проследете как приносът се премества от едната ос във вътрешността на таблицата.",
+    "For S¹ × S² follow the contribution from an axis into the grid."
+   ],
+   "q": [
+    "Кои два класа дават тримерния клас? Изчезва ли той при размяна на множителите?",
+    "Which classes give the three-dimensional class? Does swapping factors remove it?"
+   ],
+   "a": [
+    "Произведението на една обиколка с ориентираната сфера е клас в степен 1 + 2 = 3. Това е единственият ненулев принос по този диагонал. Размяната на множителите разменя индексите, но запазва сумата.",
+    "A loop times the oriented sphere gives a class in degree 1 + 2 = 3. This is the only nonzero contribution on that diagonal. Swapping the factors interchanges the indices but preserves their sum."
+   ],
+   "steps": [
+    [
+     {
+      "x": 0,
+      "y": 1,
+      "n": 2
+     },
+     "В степен 2 идва принос от точка по сфера: (0, 2).",
+     "In degree 2 a point times the sphere contributes at (0, 2)."
+    ],
+    [
+     {
+      "x": 0,
+      "y": 1,
+      "n": 3
+     },
+     "В степен 3 потърсете ненулевата клетка (1, 2).",
+     "In degree 3 find the nonzero entry (1, 2)."
+    ],
+    [
+     {
+      "x": 1,
+      "y": 0,
+      "n": 3
+     },
+     "След размяната клетката е (2, 1), а b₃ пак е 1.",
+     "After the swap the entry is at (2, 1), and b₃ is still 1."
+    ]
+   ],
+   "sec": 308,
+   "read": [
+    "Формула на Кюнет за произведения",
+    "The Künneth formula for products"
+   ],
+   "count": 3
+  },
+  {
+   "key": "six",
+   "name": [
+    "Шест генератора",
+    "Six generators"
+   ],
+   "page": 636,
+   "more": 635,
+   "lead": [
+    "Заменяйте окръжностите с торове една по една. Следете сумата в степен 2.",
+    "Replace the circles with tori one at a time. Track the sum in degree 2."
+   ],
+   "q": [
+    "Откъде идват шестте независими двумерни класа на T² × T²?",
+    "Where do the six independent two-dimensional classes of T² × T² come from?"
+   ],
+   "a": [
+    "Вземаме целия първи тор при фиксирана точка от втория или обратно. Това дава два класа. Във всеки тор има и два независими едномерни класа. Двойките им дават още 2·2 = 4 класа. Общо 1 + 4 + 1 = 6.",
+    "Take one whole torus at a fixed point of the other, in either order. These give two classes. Each torus also has two independent one-dimensional classes. Pairing them gives another 2·2 = 4 classes, for a total of 1 + 4 + 1 = 6."
+   ],
+   "steps": [
+    [
+     {
+      "x": 0,
+      "y": 0,
+      "n": 2
+     },
+     "При две окръжности виждате 0 + 1 + 0.",
+     "Two circles give 0 + 1 + 0."
+    ],
+    [
+     {
+      "x": 2,
+      "y": 0,
+      "n": 2
+     },
+     "При тор и окръжност един собствен клас и два смесени дават 3.",
+     "A torus and a circle give one class from the torus and two mixed classes."
+    ],
+    [
+     {
+      "x": 2,
+      "y": 2,
+      "n": 2
+     },
+     "При два тора и трите клетки допринасят: 1 + 4 + 1.",
+     "For two tori all three entries contribute: 1 + 4 + 1."
+    ]
+   ],
+   "sec": 308,
+   "read": [
+    "Формула на Кюнет за произведения",
+    "The Künneth formula for products"
+   ],
+   "count": 3
+  },
+  {
+   "key": "eight",
+   "name": [
+    "Тор или осморка?",
+    "Torus or eight?"
+   ],
+   "page": 636,
+   "more": 637,
+   "lead": [
+    "Сравнете тор с две окръжности с обща точка. Умножете всеки от тях по окръжност.",
+    "Compare a torus with two circles meeting at one point. Multiply each by a circle."
+   ],
+   "q": [
+    "Двата първи множителя имат b₁ = 2. Защо произведенията имат различни b₂?",
+    "Both first factors have b₁ = 2. Why do the products have different b₂?"
+   ],
+   "a": [
+    "Над ℚ за X × S¹ в степен 2 събираме b₂(X) и b₁(X), защото b₂(S¹) = 0. Осморката няма собствен двумерен клас, а торът има един. Затова получаваме съответно 2 и 3.",
+    "Over ℚ, in degree 2 for X × S¹ we add b₂(X) and b₁(X) because b₂(S¹) = 0. The figure eight has no two-dimensional class of its own; the torus has one. The totals are 2 and 3 respectively."
+   ],
+   "steps": [
+    [
+     {
+      "x": 3,
+      "n": 1
+     },
+     "За осморка по окръжност b₁ = 3.",
+     "A figure eight times a circle gives b₁ = 3."
+    ],
+    [
+     {
+      "x": 2,
+      "n": 1
+     },
+     "При тор по окръжност първото число на Бети остава 3.",
+     "For a torus times a circle the first Betti number stays 3."
+    ],
+    [
+     {
+      "x": 2,
+      "n": 2
+     },
+     "В степен 2 торът допринася и с цялата си повърхност.",
+     "In degree 2 the torus also contributes its whole surface."
+    ],
+    [
+     {
+      "x": 3,
+      "n": 2
+     },
+     "Върнете осморката. Изчезва приносът от (2, 0).",
+     "Restore the figure eight. The contribution at (2, 0) disappears."
+    ]
+   ],
+   "sec": 308,
+   "read": [
+    "Формула на Кюнет за произведения",
+    "The Künneth formula for products"
+   ],
+   "count": 4
+  }
+ ],
+ "22": [
+  {
+   "key": "paths",
+   "name": [
+    "Първият път",
+    "The first path"
+   ],
+   "page": 638,
+   "more": 640,
+   "lead": [
+    "Започнете с една точка. Добавяйте точки и търсете нов път за връщане.",
+    "Start with one point. Add points and look for a new way back."
+   ],
+   "q": [
+    "Защо четири пътя между полюсите дават три независими цикъла?",
+    "Why do four pole-to-pole paths give three independent cycles?"
+   ],
+   "a": [
+    "Първият път само свързва двата полюса. Използвайте го за връщане след всеки от другите три. Получените цикли са независими, защото всеки съдържа по един ръб, който не участва в останалите. Формулата E − V + 1 дава 4 − 2 + 1 = 3.",
+    "The first path just connects the poles. Take any of the other three paths out and the first one back. Each resulting cycle has an edge missing from the others, so the cycles are independent. The formula E − V + 1 gives 4 − 2 + 1 = 3."
+   ],
+   "steps": [
+    [
+     {
+      "x": 0
+     },
+     "Един път дава отсечка. Връщането по него отменя отиването.",
+     "One path gives a segment. Retracing it cancels the outward journey."
+    ],
+    [
+     {
+      "x": 1
+     },
+     "По единия път нагоре, по другия надолу: получава се окръжност.",
+     "Up one path and down the other: a circle appears."
+    ],
+    [
+     {
+      "x": 2
+     },
+     "Третият път добавя втори независим цикъл.",
+     "A third path adds a second independent cycle."
+    ],
+    [
+     {
+      "x": 3
+     },
+     "Четвъртият път добавя точно още един цикъл към базиса.",
+     "A fourth path adds exactly one more cycle to the basis."
+    ]
+   ],
+   "sec": 309,
+   "read": [
+    "Суспензия и отместване на степента",
+    "Suspension and the degree shift"
+   ],
+   "count": 4
+  },
+  {
+   "key": "relation",
+   "name": [
+    "Три маршрута",
+    "Three round trips"
+   ],
+   "page": 640,
+   "more": 638,
+   "lead": [
+    "Означете трите пътя от S към N с e₁, e₂, e₃ отляво надясно.",
+    "Label the three paths from S to N as e₁, e₂, e₃ from left to right."
+   ],
+   "q": [
+    "След като има три двойки пътища, защо третият маршрут не е независим?",
+    "There are three pairs of paths. Why is the third round trip dependent?"
+   ],
+   "a": [
+    "Изберете c₂ = e₂ − e₁ и c₃ = e₃ − e₁. Минус означава връщане по същия ръб в обратна посока. Тогава c₃ − c₂ = e₃ − e₂: общият ръб се съкращава. При слети полюси всеки ръб сам е примка.",
+    "Take c₂ = e₂ − e₁ and c₃ = e₃ − e₁. A minus sign means taking an edge in reverse. Then c₃ − c₂ = e₃ − e₂: the shared edge cancels. Once the poles are identified, each edge is a loop by itself."
+   ],
+   "steps": [
+    [
+     {
+      "x": 1
+     },
+     "Първият маршрут се връща по левия ръб.",
+     "The first round trip returns along the left edge."
+    ],
+    [
+     {
+      "x": 2
+     },
+     "С три пътя изберете два маршрута с общ обратен път.",
+     "With three paths choose two round trips that share a return path."
+    ],
+    [
+     {
+      "x": 2,
+      "merge": 1
+     },
+     "Слейте полюсите. Само след това и трите ръба са независими цикли.",
+     "Identify the poles. Only now are all three edges independent cycles."
+    ]
+   ],
+   "sec": 309,
+   "read": [
+    "Суспензия и отместване на степента",
+    "Suspension and the degree shift"
+   ],
+   "count": 3
+  },
+  {
+   "key": "sphere",
+   "name": [
+    "От окръжност до сфера",
+    "Circle to sphere"
+   ],
+   "page": 639,
+   "more": 638,
+   "lead": [
+    "Сравнете суспензиите на две точки, четири точки и цяла окръжност.",
+    "Compare the suspensions of two points, four points and a whole circle."
+   ],
+   "q": [
+    "Защо непрекъснатото семейство от меридиани не дава безброй независими примки?",
+    "Why does a continuous family of meridians not give infinitely many independent loops?"
+   ],
+   "a": [
+    "Между два меридиана вече има ивица от сферата. Примката по границата ѝ е граница на двумерна верига. Самата сфера е цикъл: по екватора границите на двете ориентирани полусфери се унищожават. Така b₁ = 0, а b₂ = 1.",
+    "Two meridians now enclose a patch of sphere. The loop along its rim bounds a two-chain. The sphere itself is a cycle: the oriented hemispheres have opposite boundaries at the equator. Thus b₁ = 0 and b₂ = 1."
+   ],
+   "steps": [
+    [
+     {
+      "x": 1
+     },
+     "Две точки дават окръжност без запълнена вътрешност.",
+     "Two points give a circle with no filling."
+    ],
+    [
+     {
+      "x": 3
+     },
+     "При четири точки между отделните пътища все още липсва повърхност.",
+     "With four points there is still no surface between the paths."
+    ],
+    [
+     {
+      "x": 4
+     },
+     "При X = S¹ меридианите запълват цялата сфера. Следете b₂.",
+     "For X = S¹ the meridians fill the entire sphere. Watch b₂."
+    ]
+   ],
+   "sec": 309,
+   "read": [
+    "Суспензия и отместване на степента",
+    "Suspension and the degree shift"
+   ],
+   "count": 3
+  },
+  {
+   "key": "poles",
+   "name": [
+    "Слети полюси",
+    "Glued poles"
+   ],
+   "page": 640,
+   "more": 41,
+   "lead": [
+    "Проследете един меридиан на сферата. Слейте полюсите и после отменете слепването.",
+    "Follow one meridian on the sphere. Identify the poles, then undo the identification."
+   ],
+   "q": [
+    "Защо новата затворена примка от полюс до полюс не може да се свие?",
+    "Why can the new closed pole-to-pole loop not contract?"
+   ],
+   "a": [
+    "Запазете само височината. След отъждествяването най-ниската и най-високата стойност са една и съща точка на окръжност. Меридианът я обхожда точно веднъж. Свиването му би свило и тази обиколка, което е невъзможно.",
+    "Keep only the height. After identification the lowest and highest values coincide on a circle. A meridian goes around it exactly once. Contracting that loop would contract a single turn around the circle, which is impossible."
+   ],
+   "steps": [
+    [
+     {
+      "x": 4
+     },
+     "При различни полюси пътят от S до N не е затворен.",
+     "With distinct poles a path from S to N is not closed."
+    ],
+    [
+     {
+      "x": 4,
+      "merge": 1
+     },
+     "Означението N ∼ S затваря меридиана без добавяне на ръб.",
+     "The notation N ∼ S closes the meridian without adding an edge."
+    ],
+    [
+     {
+      "x": 4
+     },
+     "Разделете полюсите отново: b₁ се връща на 0, а b₂ остава 1.",
+     "Separate the poles again: b₁ returns to 0 while b₂ remains 1."
+    ]
+   ],
+   "sec": 309,
+   "read": [
+    "А ако свием само един меридиан?",
+    "What if we collapse just one meridian?"
+   ],
+   "count": 3
+  }
+ ],
+ "23": [
+  {
+   "key": "signs",
+   "name": [
+    "Знаци и брой",
+    "Signs and counts"
+   ],
+   "page": 641,
+   "more": 576,
+   "lead": [
+    "Намерете отрицателното пресичане в увеличението, преди да се появят знаците.",
+    "Find the negative crossing in the close-up before the signs appear."
+   ],
+   "q": [
+    "Защо четири пресичания не означават двойно по-голямо зацепване от две?",
+    "Why do four crossings not imply twice the linking of two?"
+   ],
+   "a": [
+    "Броим само пресичания между различните компоненти, със знак. При първия изглед сборът е 1 + 1. При последния е 1 + 1 − 1 + 1. След деление на две и двата дават 1. Променена е проекцията, а не двойката слоеве.",
+    "Count only crossings between different components, with signs. The first view gives 1 + 1 and the last gives 1 + 1 − 1 + 1. Both yield 1 after division by two. We changed the projection, not the pair of fibres."
+   ],
+   "steps": [
+    [
+     {
+      "x": 54,
+      "y": 22
+     },
+     "Двете нишки се редуват отгоре. И двата знака са положителни.",
+     "The two strands take turns passing over. Both signs are positive."
+    ],
+    [
+     {
+      "x": 89,
+      "y": 0,
+      "signs": 0
+     },
+     "Разгледайте четирите пресичания отблизо. Кое се отличава?",
+     "Inspect the four crossings up close. Which one differs?"
+    ],
+    [
+     {
+      "x": 89,
+      "y": 0,
+      "signs": 1
+     },
+     "Отрицателното пресичане е вдясно. Проверете сбора.",
+     "The negative crossing is on the right. Check the sum."
+    ]
+   ],
+   "sec": 310,
+   "read": [
+    "Две пресичания на хартия",
+    "Two crossings on paper"
+   ],
+   "count": 3
+  },
+  {
+   "key": "tangent",
+   "name": [
+    "Обща допирателна",
+    "Common tangent"
+   ],
+   "page": 575,
+   "more": 577,
+   "lead": [
+    "Променете наклона само с два градуса. Сравнете разположението на дъгите близо до общата допирателна.",
+    "Change the tilt by just two degrees. Compare the arcs near their common tangent."
+   ],
+   "q": [
+    "Кога правилото за знак на пресичането спира да работи и защо?",
+    "When does the crossing sign rule stop working, and why?"
+   ],
+   "a": [
+    "При 45° допирателните в една от срещите са успоредни, затова определителят им е нула. Знак не се присъжда. При 44° и 46° пресичанията са напречни. Видимият брой се мени от две на четири, но сборът със знаци остава 2.",
+    "At 45° the tangents at one meeting are parallel, so their determinant is zero. No sign is assigned there. At 44° and 46° the crossings are transverse. The visible count changes from two to four, but the signed sum stays 2."
+   ],
+   "steps": [
+    [
+     {
+      "x": 44,
+      "y": 0
+     },
+     "При 44° в увеличения участък има едно напречно пресичане.",
+     "At 44° the enlarged patch contains one transverse crossing."
+    ],
+    [
+     {
+      "x": 45,
+      "y": 0
+     },
+     "При 45° дъгите разменят местата си, но имат обща допирателна.",
+     "At 45° the arcs switch sides yet share a tangent."
+    ],
+    [
+     {
+      "x": 46,
+      "y": 0
+     },
+     "При 46° в същия участък вече има три напречни пресичания.",
+     "At 46° the same patch now contains three transverse crossings."
+    ]
+   ],
+   "sec": 284,
+   "read": [
+    "Две пресичания на хартия",
+    "Two crossings on paper"
+   ],
+   "count": 3
+  },
+  {
+   "key": "empty",
+   "name": [
+    "Празни слоеве",
+    "Empty fibres"
+   ],
+   "page": 642,
+   "more": 641,
+   "lead": [
+    "Сравнете изображението на Хопф с постоянно изображение. При второто вземете две стойности извън образа.",
+    "Compare the Hopf map with a constant map. For the latter choose two values outside the image."
+   ],
+   "q": [
+    "Може ли да деформираме изображението на Хопф до постоянно през непрекъснати изображения?",
+    "Can we deform the Hopf map into a constant map through continuous maps?"
+   ],
+   "a": [
+    "Не. За Хопф модулът на инварианта е 1. Това следва и от едно напречно пресичане на слой с диск, чиято граница е друг слой. При постоянното изображение двата избрани прообраза са празни и сборът е 0. Използваме теоремата за хомотопична инвариантност; смяната на картинки не е хомотопия.",
+    "No. The Hopf map has invariant of magnitude 1, also obtained from a single transverse intersection of a fibre with a disk bounded by another fibre. For the constant map both chosen preimages are empty, giving sum 0. We invoke homotopy invariance; switching pictures is not a homotopy."
+   ],
+   "steps": [
+    [
+     {
+      "x": 54,
+      "y": 22
+     },
+     "Двете окръжности са непразни прообрази на различни стойности.",
+     "The two circles are nonempty preimages of distinct values."
+    ],
+    [
+     {
+      "x": 89,
+      "y": 0
+     },
+     "Смяната на гледната точка не премахва зацепването.",
+     "A new viewing angle does not remove the linking."
+    ],
+    [
+     {
+      "constant": 1
+     },
+     "Сега сменяме самото изображение. Само q има непразен прообраз.",
+     "Now change the map itself. Only q has a nonempty preimage."
+    ]
+   ],
+   "sec": 310,
+   "read": [
+    "Инвариантът на Хопф като зацепване",
+    "The Hopf invariant as a linking number"
+   ],
+   "count": 3
+  },
+  {
+   "key": "powers",
+   "name": [
+    "След степенуване",
+    "After a power map"
+   ],
+   "page": 643,
+   "more": 641,
+   "lead": [
+    "След Хопф приложете g(u) = uᵐ. Пребройте двойките компоненти в прообразите на 1 и −1.",
+    "After the Hopf map apply g(u) = uᵐ. Count component pairs in the preimages of 1 and −1."
+   ],
+   "q": [
+    "Защо при повдигане на квадрат модулът на инварианта става 4, а не 2?",
+    "Why does squaring give an invariant of magnitude 4 rather than 2?"
+   ],
+   "a": [
+    "Всяка от двете стойности има m различни корена. Всеки корен задава цял слой на Хопф. Двойките са m·m. При всеки корен комплексната производна е ненулева и запазва ориентацията, така че всички приноси имат един и същ знак. Следователно H(g ∘ h) = m²H(h).",
+    "Each target value has m distinct roots, each giving an entire Hopf fibre. There are m·m pairs. At each root the complex derivative is nonzero and preserves orientation, so the contributions have the same sign. Hence H(g ∘ h) = m²H(h)."
+   ],
+   "steps": [
+    [
+     {
+      "constant": 2
+     },
+     "Корените на 1 са 1 и −1; на −1 са i и −i. Получават се четири двойки.",
+     "The roots of 1 are 1 and −1; those of −1 are i and −i. They give four pairs."
+    ],
+    [
+     {
+      "constant": 3
+     },
+     "Всеки от трите леви слоя участва в три двойки.",
+     "Each of the three left fibres belongs to three pairs."
+    ],
+    [
+     {
+      "constant": 4
+     },
+     "Удвоихме степента спрямо първата стъпка. Двойките вече са шестнадесет.",
+     "The degree is twice that of the first step. There are now sixteen pairs."
+    ]
+   ],
+   "sec": 310,
+   "read": [
+    "Инвариантът на Хопф като зацепване",
+    "The Hopf invariant as a linking number"
+   ],
+   "count": 3
+  }
+ ],
+ "24": [
+  {
+   "key": "bridge",
+   "name": [
+    "Скъсете моста",
+    "Shorten the bridge"
+   ],
+   "page": 646,
+   "more": 645,
+   "lead": [
+    "Скъсете оранжевата отсечка до точка. Пребройте изходите от всеки възел.",
+    "Shorten the orange segment to a point. Count the branches at each junction."
+   ],
+   "q": [
+    "Щом и двете обиколки остават, защо първоначалният граф и осморката не са хомеоморфни?",
+    "Both loops survive. Why are the original graph and the figure eight not homeomorphic?"
+   ],
+   "a": [
+    "В началото има два върха с по три изхода. Накрая има един с четири. Броят на местните разклонения се запазва при хомеоморфизъм. Мостът обаче е свиваем подкомплекс, затова свиването му в точка е хомотопична еквивалентност.",
+    "Initially two vertices have three branches each. At the end one vertex has four. Homeomorphisms preserve the local branch count. The bridge is a contractible subcomplex, however, so collapsing it is a homotopy equivalence."
+   ],
+   "steps": [
+    [
+     {
+      "shrink": 0
+     },
+     "Виждате два отделни възела, свързани с мост.",
+     "Two distinct junctions are joined by a bridge."
+    ],
+    [
+     {
+      "shrink": 60
+     },
+     "Разстоянието намалява, но възлите остават два.",
+     "The distance decreases, but there are still two junctions."
+    ],
+    [
+     {
+      "shrink": 100
+     },
+     "Възлите съвпадат. Двете обиколки вече имат обща точка.",
+     "The junctions coincide. The two loops now share one point."
+    ]
+   ],
+   "smooth": [
+    "shrink"
+   ],
+   "sec": 311,
+   "read": [
+    "Продължаване на хомотопии",
+    "Extending homotopies"
+   ],
+   "count": 3
+  },
+  {
+   "key": "loop",
+   "name": [
+    "Малка окръжност",
+    "Shrinking circle"
+   ],
+   "page": 644,
+   "more": 646,
+   "lead": [
+    "Свивайте лявата окръжност. Сравнете точно 95% и 100%, като следите b₁.",
+    "Shrink the left circle. Compare exactly 95% and 100% while watching b₁."
+   ],
+   "q": [
+    "При каква дължина на окръжността графът губи първия си цикъл?",
+    "At what circumference does the graph first lose a cycle?"
+   ],
+   "a": [
+    "При всяка положителна дължина можем да разтегнем окръжността обратно. Едва когато всичките ѝ точки се отъждествят, тя престава да носи цикъл и b₁ пада от 2 на 1. Самата окръжност не е свиваема в себе си.",
+    "For every positive circumference we can stretch the circle back. Only when all its points are identified does the cycle disappear and b₁ fall from 2 to 1. The circle is not contractible in itself."
+   ],
+   "steps": [
+    [
+     {
+      "loop": 1,
+      "shrink": 0
+     },
+     "Сега в оранжево е цяла окръжност, а не мостът.",
+     "Now the entire circle, not the bridge, is orange."
+    ],
+    [
+     {
+      "loop": 1,
+      "shrink": 60
+     },
+     "Лявата окръжност е по-малка, но все още може да се обиколи.",
+     "The left circle is smaller but can still be traversed."
+    ],
+    [
+     {
+      "loop": 1,
+      "shrink": 95
+     },
+     "Остават 5% от радиуса. Все още има два независими цикъла.",
+     "Only 5% of the radius remains. There are still two independent cycles."
+    ],
+    [
+     {
+      "loop": 1,
+      "shrink": 100
+     },
+     "След последната стъпка остава една окръжност с прикрепена отсечка.",
+     "The last step leaves one circle with a segment attached."
+    ]
+   ],
+   "smooth": [
+    "shrink"
+   ],
+   "sec": 311,
+   "read": [
+    "Продължаване на хомотопии",
+    "Extending homotopies"
+   ],
+   "count": 4
+  },
+  {
+   "key": "remove",
+   "name": [
+    "Без моста",
+    "Remove the bridge"
+   ],
+   "page": 27,
+   "more": 646,
+   "lead": [
+    "Започнете два пъти от горния граф. Веднъж свийте моста, втория път го изтрийте заедно с краищата.",
+    "Start twice from the top graph. First collapse the bridge, then remove it together with its endpoints."
+   ],
+   "q": [
+    "Защо изтриването на моста унищожава и двата цикъла?",
+    "Why does removing the bridge destroy both cycles?"
+   ],
+   "a": [
+    "В този опит изтриваме цялата затворена отсечка. Всеки от нейните краища принадлежи и на окръжност. Във всяка окръжност липсва по една точка и остават две отделни отворени дъги. Ако премахнехме само вътрешността на моста, щяха да останат две цели окръжности.",
+    "Here we delete the entire closed segment. Each endpoint also belongs to a circle. Removing one point from each circle leaves two disjoint open arcs. Removing only the interior of the bridge would leave two intact circles."
+   ],
+   "steps": [
+    [
+     {
+      "loop": 0,
+      "shrink": 0
+     },
+     "Отбележете двата края. Всеки принадлежи и на една от окръжностите.",
+     "Locate both endpoints. Each lies on a circle as well."
+    ],
+    [
+     {
+      "loop": 0,
+      "shrink": 100
+     },
+     "При свиване двата края стават една точка. Получавате (b₀, b₁) = (1, 2).",
+     "Collapse identifies the endpoints. This gives (b₀, b₁) = (1, 2)."
+    ],
+    [
+     {
+      "loop": 0,
+      "del": 1,
+      "shrink": 0
+     },
+     "При изтриване празните кръгчета са изключени. Сега (b₀, b₁) = (2, 0).",
+     "Deletion excludes the hollow dots. Now (b₀, b₁) = (2, 0)."
+    ]
+   ],
+   "sec": 6,
+   "read": [
+    "Продължаване на хомотопии",
+    "Extending homotopies"
+   ],
+   "count": 3
+  },
+  {
+   "key": "ends",
+   "name": [
+    "Липсващ край",
+    "Missing endpoint"
+   ],
+   "page": 646,
+   "more": 27,
+   "lead": [
+    "Сравнете двата начина за премахване на лявата окръжност. Вгледайте се в левия край на отсечката.",
+    "Compare two ways of removing the left circle. Inspect the left endpoint of the segment."
+   ],
+   "q": [
+    "След като числата на Бети са еднакви, как ще различите двата резултата?",
+    "The Betti numbers agree. How can you distinguish the two results?"
+   ],
+   "a": [
+    "След свиване левият край принадлежи на графа и пространството е компактно. След изтриване този край липсва: редица от точки по отсечката може да клони към него без пределна точка в остатъка. И в двата случая отсечката може да се прибере към дясната окръжност.",
+    "After collapse the left endpoint belongs to the graph and the space is compact. After deletion the endpoint is missing: points along the segment can approach it without any limit point in the remaining space. In both cases the segment retracts onto its attachment to the right circle."
+   ],
+   "steps": [
+    [
+     {
+      "loop": 1,
+      "shrink": 0
+     },
+     "Потърсете точката, обща за лявата окръжност и моста.",
+     "Find the point shared by the left circle and the bridge."
+    ],
+    [
+     {
+      "loop": 1,
+      "shrink": 100
+     },
+     "При свиване остава плътен край и един независим цикъл.",
+     "Collapse leaves a solid endpoint and one independent cycle."
+    ],
+    [
+     {
+      "loop": 1,
+      "del": 1,
+      "shrink": 0
+     },
+     "При изтриване левият край липсва, но b₁ остава 1.",
+     "Deletion removes the endpoint, but b₁ stays 1."
+    ]
+   ],
+   "sec": 311,
+   "read": [
+    "Премахване, разрязване, факторпространство",
+    "Removing, cutting, taking a quotient"
+   ],
+   "count": 3
+  }
+ ]
+};
+function hopfDouble(){
+ const m=s.constant, power=['','','²','³','⁴'][m], root=(j,k)=>m===2?[['1','−1'],['i','−i']][k][j]:['a','b'][k]+'₁₂₃₄'[j];
+ const Y=j=>193+(j-(m-1)/2)*Math.min(96,194/(m-1));
+ T(320,29,'g(u) = u'+power+'     ·     f = g ∘ h',ink);
+ T(124,59,'g⁻¹(1)',teal);T(516,59,'g⁻¹(−1)',blue);
+ for(let i=0;i<m;i++)for(let j=0;j<m;j++)L(124,Y(i),516,Y(j),i===0?gold:soft,i===0?3.5:2);
+ for(let i=0;i<m;i++)for(const k of [0,1]){
+  const x=k?516:124,c=k?blue:teal;
+  C(x,Y(i),19,c,'white',3);T(x,Y(i)+6,root(i,k),c);
+ }
+ T(320,350,m+' × '+m+' = '+m*m+'     ·     |H(g ∘ h)| = '+m*m);
+ report('|H(g ∘ h)| = '+m*m,
+  tr('Брой компоненти във всеки прообраз: '+m+'. В оранжево са двойките с първия ляв слой.',
+     'Each preimage has '+m+' components. Orange shows the pairs involving the first fibre on the left.'),
+  tr('Всяко кръгче означава цял слой на Хопф над един корен. Бройте отсечките между колоните, а не пресичанията им. Това е схема на двойките, а не проекция на самите слоеве.',
+     'Each circle stands for a whole Hopf fibre over one root. Count segments between the columns, not their crossings. This is a pairing diagram, not a projection of the fibres.'));
+}
+
+// One transfer problem per experiment. Wrong choices give a hint, not the answer.
+const checks={};
+function checkLesson(n,bg,en,options,correct,why,tip){
+ checks[n]=[[bg,en],options.map(o=>Array.isArray(o)?o:[o,o]),correct,why,tip]
+}
+checkLesson(4,'Две проекции на различни слоеве се пресичат. Какво следва за самите слоеве в S³?','Projections of two distinct fibres cross. What does this tell us about the fibres in S³?',
+ [['Имат обща точка','They intersect'],['Нямат обща точка','They are disjoint'],['Съвпадат','They coincide']],1,
+ ['Всяка точка има само един образ. При проекцията губим дълбочината, а не различието между слоевете.','A point has just one image. Projection loses depth, not the distinction between the fibres.'],
+ ['Може ли една точка да има два различни образа при едно и също изображение?','Can one point have two different images under the same map?']);
+checkLesson(5,'При обща фазова разлика π каква е вероятността P в наблюдавания изход?','For a total phase difference of π, what is the probability P at the observed port?',
+ ['1','½','0'],2,['Двете амплитуди се гасят: P = (1 + cos π)/2 = 0.','The amplitudes cancel: P = (1 + cos π)/2 = 0.'],
+ ['Насочете двете стрелки в противоположни посоки.','Point the two arrows in opposite directions.']);
+checkLesson(6,'Кога z = 1 е корен на z² − az + ½?','When is z = 1 a root of z² − az + ½?',
+ ['a = √2','a = 3/2','a = 17/12'],1,
+ ['P(1) = 3/2 − a. Другият корен е 1/2. Двойният корен при a = √2 е вътре в диска.','P(1) = 3/2 − a. The other root is 1/2. The double root at a = √2 lies inside the disk.'],
+ ['Заместете z с 1. Не е нужно да решавате квадратното уравнение.','Substitute 1 for z. You need not solve the quadratic.']);
+checkLesson(7,'Квадрат с диагонал и едно запълнено триъгълно лице: колко независими едномерни класа остават над 𝔽₂?','A square has a diagonal and one filled triangle. How many independent one-dimensional classes remain over 𝔽₂?',
+ ['1','2','0'],0,['Преди запълването има два независими цикъла. Сега границата на запълненото лице представлява нулевия клас.','There are two independent cycles before filling. The filled face now makes its boundary represent the zero class.'],
+ ['Сравнете границите на двата триъгълника. Коя от тях е граница на лице в комплекса?','Compare the two triangular loops. Which one bounds a face in the complex?']);
+checkLesson(8,'При h = 0 колко гранични окръжности има поднивото на изправения тор?','At h = 0, how many boundary circles does the sublevel set of the upright torus have?',
+ ['0','1','2'],2,['Между двете седла поднивото е цилиндър. Двете окръжности на нивото са неговият ръб.','Between the saddles the sublevel set is a cylinder. Its boundary is the pair of level circles.'],
+ ['Различавайте залятата част от сечението на повърхността с водата.','Distinguish the flooded part from its intersection with the water surface.']);
+checkLesson(9,'За поле V при r = 1 всички взети проби са ненулеви. Определено ли е навиването по цялата окръжност?','For field V at r = 1, all sampled vectors are nonzero. Is the winding defined on the entire circle?',
+ [['Да','Yes'],['Не','No'],['Зависи от броя проби','It depends on the sample count']],1,
+ ['При z = 1 полето се анулира. Изместената мрежа може да пропусне тази точка, но не я премахва.','The field vanishes at z = 1. A shifted mesh may miss this point but cannot remove it.'],
+ ['Поставете първата проба при t = 0°.','Place the first sample at t = 0°.']);
+checkLesson(10,'Думата aa дава тъждествената пермутация при a = (12). Каква е съкратената дума в свободната група?','The word aa gives the identity permutation for a = (12). What is its reduced word in the free group?',
+ ['1','a','aa'],2,['Двете букви не са взаимно обратни. Тази пермутация не различава aa от празната дума.','The letters are not inverses. This permutation representation cannot distinguish aa from the empty word.'],
+ ['Проверете дали в думата има a до A.','Look for an a next to an A.']);
+checkLesson(11,'При h = 1 колко различни точки от сечението лежат над x = 0?','At h = 1, how many distinct points of the slice lie above x = 0?',
+ ['1','0','2'],0,['Възелът на осморката е една точка. Двата клона минават през нея.','The node of the figure eight is a single point shared by both branches.'],
+ ['Сравнете x = 0 и x = 0,01 в увеличението.','Compare x = 0 and x = 0.01 in the magnified view.']);
+checkLesson(12,'Запълваме левия триъгълник и затваряме десния път без лице. Какъв е рангът на индуцираното изображение в H₁?','Fill the left triangle and close the path on the right without a face. What is the rank of the induced map on H₁?',
+ ['2','0','1'],1,['Старият цикъл става граница. Новият цикъл не е образ на стария, въпреки че и двете числа на Бети са 1.','The old cycle becomes a boundary. The new one is not its image, although both Betti numbers are 1.'],
+ ['Проследете точно левия цикъл, вместо да броите отворите.','Track the left cycle itself instead of counting holes.']);
+checkLesson(13,'За [0,1] вземаме V = [0,¼) и Uₙ = (1/n,1]. Кой е най-малкият N, за който V и Uₙ с n ≤ N покриват интервала?','For [0,1] take V = [0,¼) and Uₙ = (1/n,1]. What is the smallest N for which V and the Uₙ with n ≤ N cover the interval?',
+ ['4','5','6'],1,['При N = 4 точката ¼ липсва и от двете множества. При N = 5 вече има застъпване, защото ⅕ < ¼.','At N = 4 both sets miss ¼. With N = 5 they overlap since ⅕ < ¼.'],
+ ['Кой от двата интервала съдържа общия край при N = 4?','Which interval contains the shared endpoint at N = 4?']);
+checkLesson(14,'За f(x,y,z) = (x + z², y + x²) на S² къде f(p) = f(−p)?','For f(x,y,z) = (x + z², y + x²) on S², where is f(p) = f(−p)?',
+ [['На полюсите','At the poles'],['На екватора','On the equator'],['Навсякъде','Everywhere']],0,
+ ['Разликата е (2x,2y). Тя се анулира точно когато x = y = 0, т.е. при z = ±1.','The difference is (2x,2y). It vanishes exactly when x = y = 0, so z = ±1.'],
+ ['При смяна на знака квадратите не се променят.','Squares do not change under a sign reversal.']);
+checkLesson(15,'Премахнете центъра на диска. Върху какво се прибира остатъкът при показаната радиална деформация?','Remove the centre of the disc. What does the remainder retract onto in the radial deformation shown?',
+ [['Една точка','One point'],['Две точки','Two points'],['Окръжност','A circle']],2,
+ ['По всеки лъч точките се събират на едно и също разстояние от центъра. Точките на избраната окръжност остават неподвижни.','On each ray the points move to the same fixed radius. Points on the chosen circle stay put.'],
+ ['Проследете крайните положения във всички посоки.','Trace the endpoints in every direction.']);
+checkLesson(16,'Две различни окръжности се пресичат в две точки. Колко са областите на допълнението, включително външната?','Two distinct circles cross at two points. How many complementary regions are there, including the exterior?',
+ ['3','4','5'],1,['Външната област, общата вътрешна част и двете части, които са само в единия кръг.','The outside, the common interior and the two regions inside just one circle each.'],
+ ['Включете оцветяването и пребройте различните цветове.','Turn on region colours and count them.']);
+checkLesson(17,'За F(x) = a в диска коя точка не определя посока на лъча от F(x) през x?','For F(x) = a in the disc, at which point does the ray from F(x) through x have no direction?',
+ ['x = a','x ∈ S¹',['Няма такава','No such point']],0,
+ ['Точно в неподвижната точка векторът x − F(x) е нулев. По различни посоки получаваме различни граници на изхода.','At the fixed point x − F(x) is zero. Approaching along different directions yields different limiting exits.'],
+ ['Намалете λ до нула и сменете посоката.','Decrease λ to zero and vary the direction.']);
+checkLesson(18,'За f(t) = t + ¼ върху ℝ/ℤ какво показва L = 0?','For f(t) = t + ¼ on ℝ/ℤ, what does L = 0 tell us?',
+ [['Има неподвижна точка','A fixed point exists'],['Няма неподвижни точки по теоремата','The theorem rules out fixed points'],['Само L не решава въпроса','L alone is inconclusive']],2,
+ ['Това завъртане няма неподвижна точка, а тъждественото изображение фиксира всички. И за двете L = 0.','This rotation has no fixed points; the identity fixes every point. Both have L = 0.'],
+ ['Сравнете две отмествания при степен 1.','Compare two shifts at degree 1.']);
+checkLesson(19,'При σ = (123)(4) след колко пълни обиколки за първи път се връщаме на началния лист 4?','For σ = (123)(4), after how many full laps do we first return to starting sheet 4?',
+ ['3','1','4'],1,['Четвъртият лист е самостоятелен цикъл. Периодът зависи от началния лист.','Sheet 4 is a cycle of its own. The period depends on the starting sheet.'],
+ ['Намерете σ(4).','Find σ(4).']);
+checkLesson(20,'За кои коефициенти уравнението 2x = 1 има решение?','Over which coefficients does 2x = 1 have a solution?',
+ ['ℤ','𝔽₂','ℚ'],2,['В ℚ делим на 2. В ℤ числото 1 не е четно, а във 𝔽₂ всяко удвояване дава 0.','In ℚ we can divide by 2. In ℤ, 1 is odd, and over 𝔽₂ doubling always gives zero.'],
+ ['Къде съществува числото ½ като обратен елемент на 2?','Where does 2 have an inverse ½?']);
+checkLesson(21,'Колко е b₂(T² × T²) над ℚ?','What is b₂(T² × T²) over ℚ?',
+ ['6','4','2'],0,['За тора числата са 1, 2, 1. В степен 2 събираме 1·1 + 2·2 + 1·1 = 6.','The torus has Betti numbers 1, 2, 1. In degree 2 we get 1·1 + 2·2 + 1·1 = 6.'],
+ ['Освен клетката (1,1) проверете и двата края на диагонала.','In addition to (1,1), check both ends of the diagonal.']);
+checkLesson(22,'Колко независими цикъла има суспензията на четири точки преди да отъждествим полюсите?','How many independent cycles does the suspension of four points have before we identify the poles?',
+ ['4','3','2'],1,['Първият ръб свързва двата върха. Всеки от останалите три добавя по един цикъл.','The first edge joins the two vertices. Each of the remaining three adds a cycle.'],
+ ['Постройте първо свързващо дърво. Колко ръба остават?','Build a spanning tree first. How many edges remain?']);
+checkLesson(23,'В регулярна проекция знаците на пресичанията между двата компонента са +, +, −, +. Какъв е модулът на числото на зацепване?','In a regular projection the crossings between the two components have signs +, +, −, +. What is the absolute linking number?',
+ ['4','2','1'],2,['Събираме със знаци и делим на две: |1 + 1 − 1 + 1|/2 = 1.','Use the signed sum and halve it: |1 + 1 − 1 + 1|/2 = 1.'],
+ ['Първо съкратете една двойка с противоположни знаци.','First cancel one pair of opposite signs.']);
+checkLesson(24,'Свиваме свързващата отсечка на графа в точка. Какво става с b₁?','Collapse the connecting segment of the graph to one point. What happens to b₁?',
+ [['Остава 2','It stays 2'],['Намалява до 1','It falls to 1'],['Става 0','It becomes 0']],0,
+ ['Двете окръжности вече имат обща точка, но нито една от тях не е свита.','The two circles now share a point, but neither circle was collapsed.'],
+ ['Сравнете моста с лявата окръжност като избор на A.','Compare choosing the bridge and the left circle as A.']);
+
+const journey=(()=>{
+ const codec=makeGuideCodec(guides);
+ let index=0,stage=0,playing=false,timer=0,serial=0,preview=0,pinned=null,trial=-1,animating=false;
+ const active=()=>id>=3,lesson=()=>guides[id+1][index],current=()=>lesson().steps[stage],
+       preset=i=>({...scenes[id].init,...lesson().steps[i][0]}),
+       caption=i=>lesson().steps[i][en?2:1],label=n=>tr('с. ','p. ')+n;
+ const match=i=>{
+  const target=preset(i);
+  return Object.keys(target).every(k=>target[k]===s[k]||k==='warn')
+ };
+ function route(){
+  const item=lesson();
+  return item.key+(stage?'-s'+(stage+1):'')+(match(stage)?'':'-v'+codec.pack(id+1,s))
+ }
+ function restore(key){
+  const cfg=codec.parse(id+1,key);
+  if(!cfg)return false;
+  index=cfg.index;stage=cfg.step;
+  s={...preset(stage),...cfg.edited};
+  trial=-1;pinned=null;
+  return true
+ }
+ const ref=()=>({page:lesson().page,sec:lesson().sec});
+ const task=()=>({question:bi(lesson().q),solution:bi(lesson().a)});
+ function updateLinks(){
+  if(!active()||animating)return;
+  studyLinks();
+  if(!embedded)try{
+   const next='#'+(id+1)+(en?'-en-':'-bg-')+route();
+   if(location.hash!==next)history.replaceState(null,'',next)
+  }catch{}
+ }
+ function setText(){
+  const z=lesson();
+  $('lead').textContent=bi(z.lead);
+  $('task').textContent=bi(z.q);
+  $('solve').textContent=bi(z.a)
+ }
+ function figure(svg,prefix){
+  return svg.replace(/\bid="([^"]+)"/g,'id="'+prefix+'-$1"').replace(/url\(#([^)]+)\)/g,'url(#'+prefix+'-$1)')
+ }
+ function snapshot(state){
+  const old=[s,draw,click,viewH];
+  try{
+   s=state;draw='';viewH=defaultHeight();click=null;
+   previewReport={};scenes[id].art();
+   return {svg:'<svg viewBox="0 0 640 '+viewH+'" aria-hidden="true">'+draw+'</svg>',metric:previewReport.head||''}
+  }finally{previewReport=null;[s,draw,click,viewH]=old}
+ }
+ function cards(){
+  const item=lesson(),film=$('gFilm');
+  film.replaceChildren();film.style.setProperty('--steps',item.count);
+  film.setAttribute('aria-label',tr('Изберете стъпка','Select a step'));
+  item.steps.forEach((v,i)=>{
+   const b=document.createElement('button'),pic=snapshot(preset(i));
+   b.dataset.frame=i;
+   b.title=tr('Стъпка ','Step ')+(i+1)+' · '+caption(i);
+   b.setAttribute('aria-label',b.title);
+   b.innerHTML=figure(pic.svg,'mini'+i)+'<span>'+(i+1)+'</span>';
+   film.append(b)
+  })
+ }
+ function readLinks(){
+  const el=$('gRead'),item=lesson();el.replaceChildren();
+  for(const [p,title] of [[item.page,bi(item.name)],[item.more,bi(item.read)]]){
+   const a=document.createElement('a');a.textContent=title+' · '+label(p);
+   a.target='_blank';a.rel='noopener';a.href='Topology_in_Action_Expanded_'+(en?'EN':'BG')+'.pdf#page='+p;
+   el.append(a)
+  }
+ }
+ function updatePin(){
+  const on=!!pinned;
+  $('gRef').hidden=$('gLiveTop').hidden=$('gLiveMetric').hidden=!on;
+  $('gFrames').classList.toggle('compare',on);
+  $('gPin').setAttribute('aria-pressed',String(on));
+  $('gPin').textContent=on?tr('Край на сравнението','End comparison'):tr('Запази за сравнение','Pin to compare');
+  $('gPin').title=tr('Запазете текущата картина и преминете към друга стъпка.','Keep the current picture while you try a different step.');
+  if(!on){$('gRef').replaceChildren();return}
+  const shot=snapshot(pinned.state);
+  $('gRef').innerHTML='<div class="gFigTop"></div>'+figure(shot.svg,'pinned')+'<div class="gMetric">'+shot.metric+'</div>';
+  $('gRef').firstChild.textContent=tr('Запазено','Pinned')+' · '+bi(pinned.name)+(pinned.no?' · '+pinned.no:'');
+  $('gLiveTop').textContent=tr('Сега','Live')
+ }
+ function mount(){
+  const on=active();
+  document.body.classList.toggle('gOn',on);
+  for(const key of ['gMenu','gBench','gBar','gCheck'])$(key).hidden=!on;
+  $('gFrames').hidden=!on;
+  if(!on){
+    $('gFrames').before($('pic'));$('gFilm').replaceChildren();$('gRef').replaceChildren();pinned=null;return
+  }
+  $('gLiveMetric').before($('pic'));
+  $('gMenu').setAttribute('aria-label',tr('Примери','Examples'));
+  $('gMenu').replaceChildren();
+  guides[id+1].forEach((item,i)=>{
+   const b=document.createElement('button');b.dataset.guide=item.key;b.dataset.index='0'+(i+1);
+   b.setAttribute('aria-pressed',String(i===index));
+   b.innerHTML='<small>'+label(item.page)+'</small><span></span>';
+   b.lastChild.textContent=bi(item.name);$('gMenu').append(b)
+  });
+  $('gBack').setAttribute('aria-label',tr('Предишна стъпка','Previous step'));
+  $('gNext').setAttribute('aria-label',tr('Следваща стъпка','Next step'));
+  $('gZoom').textContent=tr('Увеличи','Enlarge');
+  $('gClose').setAttribute('aria-label',tr('Затвори','Close'));
+
+  const z=scenes[id];
+  $('gOriginal').open=false;
+  $('gWhy').textContent=tr('Как работи моделът?','How does the model work?');
+  $('gIntro').textContent=bi(z.lead);
+  $('gTry').textContent=bi(z.q);
+  $('gExplain').textContent=bi(z.a);
+  cards();readLinks();updatePin();quiz()
+ }
+ function paint(){
+  if(!active())return;
+  const item=lesson(),manual=!match(stage);
+  $('gCount').textContent=(stage+1)+' / '+item.count;
+  $('gBack').disabled=stage===0&&!manual;
+  $('gNext').disabled=stage===item.count-1&&!manual;
+  $('gPlay').textContent=playing?tr('Ⅱ Пауза','Ⅱ Pause'):stage===item.count-1&&!manual?tr('↺ Отново','↺ Replay'):tr('▶ Пусни','▶ Play');
+  for(const [i,b] of Array.from($('gFilm').children).entries())b.setAttribute('aria-pressed',String(i===stage&&!manual));
+  const msg=animating?tr('Към стъпка ','Moving to step ')+(stage+2)+'…':manual?
+    tr('Свободен опит. Изберете номерирана картина, за да се върнете към примера.','Free exploration. Choose a numbered picture to rejoin the example.'):caption(stage);
+  if($('gNote').textContent!==msg)$('gNote').textContent=msg;
+  if(pinned)$('gLiveMetric').textContent=$('meters').querySelector('strong')?.textContent||'';
+  updateLinks()
+ }
+ function pause(redraw=true){
+  ++serial;clearTimeout(timer);
+  if(!playing)return;
+  animating=playing=false;
+  if(active()&&redraw===true)paint()
+ }
+ function jump(i){
+  pause();stage=i;s=preset(stage);refresh()
+ }
+ function start(){
+  if(playing){pause();return}
+  if(!match(stage)||stage===lesson().count-1)jump(0);
+  const mark=++serial;
+  playing=true;paint();
+  const advance=()=>{
+   if(mark!==serial||!playing)return;
+   const dest=stage+1;
+   if(dest>=lesson().count){pause();return}
+   const item=lesson(),from=preset(stage),to=preset(dest);
+   const fields=item.smooth||[];
+   const animate=fields.length&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&
+    Object.keys(from).every(k=>fields.includes(k)||from[k]===to[k]);
+   const finish=()=>{
+    animating=false;stage=dest;s=to;
+    if(dest===item.count-1)playing=false;
+    refresh();
+    if(playing)timer=setTimeout(advance,2450)
+   };
+   if(!animate){finish();return}
+   const t0=performance.now();
+   animating=true;
+   const frame=()=>{
+    if(mark!==serial||!playing)return;
+    const t=(performance.now()-t0)/1350;
+    if(t>=1){finish();return}
+    const u=t*t*(3-2*t);
+    for(const k of fields){
+     s[k]=codec.snap(id+1,k,from[k]*(1-u)+to[k]*u);
+     const el=$('controls').querySelector('[data-key="'+k+'"]');
+     if(el)el.value=s[k]
+    }
+    render();timer=setTimeout(frame,56)
+   };
+   frame()
+  };
+  timer=setTimeout(advance,1700)
+ }
+ function quiz(){
+  const [title,options]=checks[id+1];
+  $('gLabel').textContent=tr('Самопроверка','Quick check');
+  $('gCheckTopic').textContent=bi(scenes[id].title);
+  $('gQuiz').textContent=bi(title);
+  $('gOptions').replaceChildren();
+  options.forEach((v,i)=>{
+   const b=document.createElement('button');b.textContent=bi(v);b.dataset.option=i;
+   $('gOptions').append(b)
+  });
+  feedback()
+ }
+ function feedback(){
+  const [,,correct,explain]=checks[id+1],ok=trial===correct,box=$('gFeedback');
+  for(const [i,b] of Array.from($('gOptions').children).entries()){
+   b.setAttribute('aria-pressed',String(i===trial));b.classList.toggle('right',i===trial&&ok)
+  }
+  box.replaceChildren();box.classList.toggle('ok',ok);
+  if(trial<0)return;
+  const b=document.createElement('strong');
+  b.textContent=ok?tr('Точно така. ','Correct. '):tr('Опитайте пак. ','Try again. ');
+  box.append(b,bi(ok?explain:checks[id+1][4]))
+ }
+ $('gOptions').onclick=e=>{const b=e.target.closest('button');if(b){trial=+b.dataset.option;feedback()}};
+ $('gMenu').onclick=e=>{
+  const b=e.target.closest('button');if(!b)return;
+  pause();index=guides[id+1].findIndex(x=>x.key===b.dataset.guide);
+  stage=0;s=preset(0);show(false);
+  $('gMenu').children[index].focus({preventScroll:true})
+ };
+ $('gBack').onclick=()=>jump(Math.max(0,stage-1));
+ $('gNext').onclick=()=>jump(Math.min(lesson().count-1,stage+1));
+ $('gFilm').onclick=e=>{const b=e.target.closest('button');if(b)jump(+b.dataset.frame)};
+ $('gPin').onclick=()=>{
+  pause();pinned=pinned?null:{state:{...s},name:lesson().name,no:match(stage)?stage+1:0};
+  updatePin();paint()
+ };
+ $('gPlay').onclick=start;
+ $('gZoom').onclick=()=>{
+  pause();$('gBigName').textContent=bi(lesson().name);
+  $('gBigImage').innerHTML=figure($('pic').innerHTML,'magnified');
+  $('gBig').showModal();$('gBigImage').scrollTo(0,0)
+ };
+ $('gClose').onclick=()=>$('gBig').close();
+ $('gBig').onclose=()=>$('gBigImage').replaceChildren();
+ for(const ev of ['click','pointerdown','keydown','input']){
+  for(const el of [$('controls'),$('pic')])el.addEventListener(ev,()=>{if(active())pause()},true)
+ }
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+ window.addEventListener('pagehide',pause);
+ return {active,route,ref,task,mount,paint,pause,setText,restore,reset(){jump(0);$('details').open=false}}
+})();
+
 function refresh(){
  let z=scenes[id];
  // A mode change can alter both the question and its explanation while open.
  $('lead').textContent=bi(z.lead);
  $('task').textContent=bi(z.q);
  $('solve').textContent=bi(z.a);
+ if(journey.active())journey.setText();
  $('controls').innerHTML=z.controls();render()
 }
+function defaultHeight(){return id===5?450:id===8&&s.v?486:385}
 function render(){
- let z=scenes[id];draw='';click=null;viewH=id===5?450:id===8&&s.v?486:385;z.art();
+ let z=scenes[id];draw='';click=null;viewH=defaultHeight();z.art();
  if(id===23)$('controls').querySelector('[data-key=shrink]').disabled=!!s.del;
  if(id===0&&!cutLab.active())$('seamTrace').hidden=!thirdCut()&&s.cut===0;
  $('pic').classList.toggle('tkArt',cutLab.active());
  $('pic').classList.toggle('tap',!!click);
  $('pic').innerHTML='<svg viewBox="0 0 640 '+viewH+'" role="img" aria-label="'+bi(z.heading)+'">'+draw+'</svg>';
- if(id<=2||id===6||id>=14)$('pic').firstElementChild.setAttribute('aria-describedby',id<=2?'meters cap':'meters');
+ $('pic').firstElementChild.setAttribute('aria-describedby',id<=2?'meters cap':'meters');
  for(let e of document.querySelectorAll('output')){
    const k=e.id.slice(3),exact=id===5&&k==='a'&&s.a===Math.SQRT2;
    e.textContent=id===2?fmt(s[k],4):exact?'√2':(id===5&&k==='a'&&s.a===17/12?'17/12':fmt(s[k]));
@@ -2915,21 +8251,22 @@ function render(){
    const yes=set?set.split(',').every(t=>{let [a,b]=t.split(':');return s[a]===+b}):s[k]===+v;
    e.classList.toggle('sel',yes);e.setAttribute('aria-pressed',yes)
  }
+ journey.paint();
 }
 // These point to definitions in the thematic chapters, not the lab appendix.
 const glossarySections=[3,27,22,206,100,249,51,175,27,139,173,192,1,35,302,303,304,305,306,307,308,309,310,311];
 const embedded=new URLSearchParams(location.search||'').get('embed')==='1';
 document.documentElement.classList?.toggle('labEmbed',embedded);
 let lastMessage='';
-function variantRoute(){return id===2?matrixLab.route():id===1?winding.route():cutLab.route()}
-function selectedRef(){return id===2?matrixLab.ref():id===1?winding.ref():cutLab.ref()}
+function variantRoute(){return journey.active()?journey.route():id===2?matrixLab.route():id===1?winding.route():cutLab.route()}
+function selectedRef(){return journey.active()?journey.ref():id===2?matrixLab.ref():id===1?winding.ref():cutLab.ref()}
 function studyLinks(pages){
   const n=id+1, locale=en?'en':'bg', third=thirdCut(), selected=selectedRef(), num=selected?selected.page:parseInt(pages[id],10);
   const door=$('modelDoor'),section=cutLab.active()?(s.obj===1?10:11):[3,27,20,79,79,248,50,10,245,27,7,50,2,35,12,8,35,27,48,50,4,12,79,8][id];
   door.href='index.html#'+locale+'/visual/'+section;
   door.innerHTML=tr('<b>16 нагледни модела →</b><span>Разрязвайте, слепвайте и проследявайте точки върху повърхности.</span>','<b>16 interactive models →</b><span>Cut, glue and trace points on surfaces.</span>');
   $('mapLabel').textContent=tr('Към картата','Study map');
-  $('bookLabel').textContent=tr('Учебник','Textbook')+(id<=2?tr(' · с. ',' · p. ')+num:'');
+  $('bookLabel').textContent=tr('Учебник','Textbook')+tr(' · с. ',' · p. ')+num;
   $('glossaryLabel').textContent=tr('Речник','Dictionary');
   $('toMap').href='index.html#'+locale+'/experiment/'+n+(variantRoute()?'/'+variantRoute():'');
   $('readBook').href='Topology_in_Action_Expanded_'+locale.toUpperCase()+'.pdf#page='+num;
@@ -2949,12 +8286,12 @@ function studyLinks(pages){
      (location.protocol==='file:'&&window.parent===window.top?'*':null);
   if(!target||target==='null')return;
   lastMessage=key;
-  const task=(id===1||id===2||cutLab.active())?{question:bi(scenes[id].q),solution:bi(scenes[id].a)}:{};
+  const task=journey.active()?journey.task():(id===1||id===2||cutLab.active())?{question:bi(scenes[id].q),solution:bi(scenes[id].a)}:{};
   window.parent.postMessage({type:'topology-lab',id:n,lang:locale,third,variant,...task},target);
 }
 function show(reset=true){
- cutLab.pause();winding.pause();matrixLab.stop();
- document.documentElement.lang=en?'en':'bg';let z=scenes[id];if(reset)s={...z.init};
+ journey.pause(false);cutLab.pause();winding.pause();matrixLab.stop();
+ document.documentElement.lang=en?'en':'bg';let z=scenes[id];if(reset){if(journey.active())journey.restore('');else s={...z.init}}
  const pages=["563–565", "566–569", "570–572", "573–577", "578–582", "583–587", "588–589", "590–591", "244–245", "301", "375", "409", "11", "85", "619–621", "622–623", "625", "626–628", "629–631", "632–634", "635–637", "638–640", "641–643", "644–646"];
  const selected=selectedRef();
  const refs=selected?'§'+selected.sec+'  ·  '+tr('с. ','p. ')+selected.page:(id<8?'§'+(281+id)+'   ·   §§'+z.refs:'§'+z.refs)+(pages[id]?'  ·  '+tr('с. ',pages[id].includes('–')?'pp. ':'p. ')+pages[id]:'');
@@ -2966,7 +8303,7 @@ function show(reset=true){
  $('pick').setAttribute('aria-label',tr('Изберете опит','Choose an experiment'));
  $('next').setAttribute('aria-label',tr('Следващ опит','Next experiment'));
  $('prev').setAttribute('aria-label',tr('Предишен опит','Previous experiment'));
- $('details').open=false;winding.mount();matrixLab.mount();refresh();
+ $('details').open=false;winding.mount();matrixLab.mount();journey.mount();refresh();
  try{history.replaceState(null,'','#'+(id+1)+(en?'-en':'-bg')+(!embedded&&variantRoute()?'-'+variantRoute():''))}catch{}
 }
 $('nav').onclick=e=>{let b=e.target.closest('button');if(b){id=+b.dataset.id;show();$('nav').querySelector('.sel').focus({preventScroll:true})}};
@@ -3036,8 +8373,16 @@ $('controls').onclick=e=>{
 window.addEventListener('hashchange',()=>{
  const m=location.hash.match(/^#(\d{1,2})(?:-(en|bg))?(?:-([a-z0-9-]+))?$/);
  if(!m||+m[1]<1||+m[1]>scenes.length)return;
+ journey.pause(false);
  const changed=+m[1]-1!==id, nextLang=m[2]?m[2]==='en':en;
  const key=m[3]||'';
+ if(+m[1]>=4){
+  const keep=!changed&&(key===journey.route()||(!key&&embedded));
+  if(keep&&nextLang===en)return;
+  id=+m[1]-1;en=nextLang;
+  if(!keep&&!journey.restore(key))journey.restore('');
+  show(false);return
+ }
  if(+m[1]===3){
   const cfg=matrixLab.decode(key||'square');
   if(!cfg)return;
@@ -3060,12 +8405,17 @@ window.addEventListener('hashchange',()=>{
  if(modeChange){s={...scenes[0].init,...choice};show(false)}else show(changed);
 });
 $('lang').onclick=()=>{en=!en;show(false)};$('reset').onclick=()=>{
+ if(journey.active()){journey.reset();return}
  if(id===2){s=matrixLab.init(s.mode);show(false)}else if(id===1){s=winding.init(s.mode);show(false)}else show()
 };
 const initialCut=id===0&&cutLab.decode(location.hash.replace(/^#1-(en|bg)-/,''));
 const initialLoop=id===1&&winding.decode(location.hash.replace(/^#2-(en|bg)-/,''));
 const initialSquare=id===2&&matrixLab.decode(location.hash.replace(/^#3-(en|bg)-/,''));
-if(initialSquare){s=initialSquare;show(false)}
+if(journey.active()){
+ const key=location.hash.match(/^#\d+-(?:bg|en)-([a-z0-9-]+)$/)?.[1]||'';
+ if(!journey.restore(key))journey.restore('');
+ show(false)
+}else if(initialSquare){s=initialSquare;show(false)}
 else if(initialLoop){s=initialLoop;show(false)}
 else if(initialCut){s={...scenes[0].init,...initialCut};show(false)}
 else show();
