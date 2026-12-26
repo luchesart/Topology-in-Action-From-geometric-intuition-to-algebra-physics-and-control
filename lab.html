@@ -10290,7 +10290,7 @@ checkLesson(24,'Свиваме свързващата отсечка на гра
   const sum=(arr,fn)=>Array.from(arr).reduce((a,t)=>a+fn(t),0);
   const R=sum(edges,u=>term(v,u,f)),D=sum('ABCD',u=>term(u,e,f)),H=sum(faces,u=>term(v,e,u));
   const m=incidence(v,e)*(s.rev?-1:1),n=orientation(e,f)*(s.rev?-1:1),z=m*n,t=term(v,e,f);
-  T(320,30,tr('Стена ','Face ')+faceName(f)+'   ·   T('+v+', '+e+', '+f+') = '+sign(t));
+  T(320,30,tr('Стена ','Face ')+faceName(f)+'   ·   T('+v+', '+e+', '+faceName(f)+') = '+sign(t));
   let hits=[];
   for(let j=0;j<6;j++){
    let x=118+77*j;
@@ -10308,11 +10308,19 @@ checkLesson(24,'Свиваме свързващата отсечка на гра
   T(320,371,tr('През страниците','Through the pages')+'  ·  '+v+', '+e,vio);
   faces.forEach((h,i)=>T(128+128*i,409,faceName(h)+': '+sign(term(v,e,h)),h===f?vio:ink));
   T(320,445,'Σ = '+sign(H),hue(H));
+  const pair=faces.filter(h=>orientation(e,h)!==0);
+  const contributions=fn=>'('+pair.map(h=>sign(fn(v,e,h))).join(', ')+')';
+  const at='('+v+', '+e+')', names=pair.map(faceName).join(', ');
+  const before=contributions((u,a,h)=>incidence(u,a)*orientation(a,h));
+  const after=contributions(term);
   report('Σₑ = '+sign(R)+' · Σᵥ = '+sign(D)+' · Σᶠ = '+sign(H),
    s.omit?tr('Промяна на всяка от трите суми: ','Change in each of the three sums: ')+sign(-z)+'.':!z?tr('Тази тройка не е флаг.','This triple is not a flag.'):tr('Записът е произведение на два знака.','The entry is a product of two signs.'),
    tr('Вдясно са сумите по редове, отдолу — по колони. Докоснете клетка, за да сравните същото място на четирите страници. Обратната стрелка на ръб сменя и двата знака, но запазва произведението.','Row sums are on the right, column sums below. Tap a cell to compare its position across four pages. Reversing an edge arrow flips both factors but preserves their product.')+'<br>'+
-   (s.flip?tr('ADB → ABD сменя всички знаци на втората страница. Редовете и колоните ѝ още дават нула, но приносите през страниците при (A, AB) стават −1 и −1.','ADB → ABD flips all signs on page two. Its rows and columns still sum to zero, but the contributions across pages at (A, AB) become −1 and −1.'):tr('При съгласувана ориентация на стените всеки флаг има противоположен принос и в трите посоки.','With coherent face orientations each flag has an opposite contribution along every axis.'))+
-   (s.omit?tr('<br>След това зануляваме единствено избраната клетка. Изваждаме предишната ѝ стойност от трите суми през нея.','<br>Then we erase just the selected entry. Subtract its previous value from each of the three sums through it.'):'')); 
+   (s.flip?tr('При ADB → ABD ненулевите записи на втората страница сменят знак. Самото обръщане запазва нулевите суми по редове и колони.','Reorienting ADB → ABD flips the signs of all nonzero entries on the second page. This alone leaves all row and column sums at zero.'):tr('При съгласувана ориентация на стените всеки флаг има противоположен принос и в трите посоки.','With coherent face orientations each flag has an opposite contribution along every axis.'))+
+   '<br>'+tr('Приносите за ','Contributions at ')+at+tr(' от стените ',' from faces ')+names+': '+
+   (s.omit?tr('преди зануляването ','before setting the cell to zero ')+before+', Σᶠ = '+sign(H+z)+'.<br>'+
+    tr('След зануляването на ','After setting ')+`T(${v}, ${e}, ${faceName(f)})`+tr(': ', ' to zero: ')+
+    '<strong>'+after+', Σᶠ = '+sign(H)+'</strong>. '+(z?tr('От всяка от трите суми изваждаме предишната стойност на клетката.','Subtract the previous entry from each of the three sums.'):tr('Клетката вече съдържаше нула.','The entry was already zero.')):after+', Σᶠ = '+sign(H)+'.'));
   click=(x,y)=>{const z=hits.find(([u,v])=>abs(x-u)<37&&abs(y-v)<21);if(z){s.row=z[2];s.edge=z[3];refresh()}}
  }
  scene(['Какъв е родът на нулата?','What is the genus of zero?'],'315–318',
