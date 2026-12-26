@@ -2299,6 +2299,11 @@ function labTarget(n,key){
  if(n>=4){
   const match=guideCodec.parse(n,key);
   if(n===14&&match?.edited?.third===2)return [35,85];
+  if(n===29&&match?.item.key==='powers'){
+   // An explicit choice takes precedence over the second step's preset.
+   const eight=match.edited?match.edited.topic===3&&match.edited.witness===1:match.step===1;
+   if(eight)return [331,666];
+  }
   return match?[match.item.sec,match.item.page]:null
  }
  if(typeof key!=='string')return null;
@@ -2326,7 +2331,7 @@ function labVariant(n){
 function player(n){
  const variant=labVariant(n);
  const suffix=variant?'-'+variant:'';
- return `<div class="labtop"><span>${icon('lab')}${t('Опит','Experiment')} ${num(n)} · ${loc(exp(n))}</span>${open('lab.html#'+n+'-'+lang+suffix,t('Отделен прозорец','Open lab')+icon('out',16))}</div><iframe title="${loc(exp(n))}" id="lab" src="lab.html?embed=1&v=29atg1#${n}-${lang}${suffix}"></iframe>`
+ return `<div class="labtop"><span>${icon('lab')}${t('Опит','Experiment')} ${num(n)} · ${loc(exp(n))}</span>${open('lab.html#'+n+'-'+lang+suffix,t('Отделен прозорец','Open lab')+icon('out',16))}</div><iframe title="${loc(exp(n))}" id="lab" src="lab.html?embed=1&v=29atg2#${n}-${lang}${suffix}"></iframe>`
 }
 function connect(){
  if(!root.isConnected)return;const f=$('#lab');if(!f)return;
@@ -2487,6 +2492,7 @@ function labReference(data){
   if(!step&&other)other.href=back;
  }
  topbar.querySelector('nav [data-view="experiment"]').href=hash('experiment',id)+suffix;
+ if(id>=25)topbar.querySelector('nav [data-view="section"]').href=hash('section',chapter);
  const link=root.querySelector('.booklink'),launch=root.querySelector('.labtop a');
  if(!link||!launch)return;
  launch.href='lab.html#'+id+'-'+lang+(variant?'-'+variant:'');

@@ -9288,7 +9288,7 @@ const guides={
   {
    "key": "post",
    "sec": 325,
-   "more": 661,
+   "more": 660,
    "name": [
     "Двата плика",
     "Two envelopes"
@@ -9347,7 +9347,7 @@ const guides={
   {
    "key": "flag",
    "sec": 325,
-   "more": 661,
+   "more": 660,
    "name": [
     "От двете страни на 04",
     "Either side of 04"
@@ -9406,7 +9406,7 @@ const guides={
   {
    "key": "erase",
    "sec": 326,
-   "more": 660,
+   "more": 661,
    "name": [
     "Без ръб 04",
     "Erase edge 04"
@@ -9465,7 +9465,7 @@ const guides={
   {
    "key": "forest",
    "sec": 326,
-   "more": 655,
+   "more": 661,
    "name": [
     "Кои ръбове да изтрием?",
     "Which edges should we erase?"
@@ -9532,7 +9532,7 @@ const guides={
   {
    "key": "pages",
    "sec": 319,
-   "more": 655,
+   "more": 654,
    "name": [
     "Три прозрачни страници",
     "Three transparent pages"
@@ -9593,7 +9593,7 @@ const guides={
   {
    "key": "ants",
    "sec": 320,
-   "more": 661,
+   "more": 655,
    "name": [
     "Двете мравки",
     "The two ants"
@@ -9658,7 +9658,7 @@ const guides={
   {
    "key": "recover",
    "sec": 321,
-   "more": 665,
+   "more": 656,
    "name": [
     "Коя е повърхнината?",
     "Which surface is it?"
@@ -9727,7 +9727,7 @@ const guides={
   {
    "key": "scale",
    "sec": 330,
-   "more": 656,
+   "more": 665,
    "name": [
     "Две единици сред милиони",
     "Two units among millions"
@@ -9799,10 +9799,10 @@ const guides={
    ],
    "page": 662,
    "sec": 327,
-   "more": 663,
+   "more": 662,
    "read": [
-    "Усукване и коефициенти",
-    "Torsion and coefficients"
+    "Къде се крие двойката?",
+    "Where is the factor of two hiding?"
    ],
    "lead": [
     "В проективната равнина ℝP² срещуположните точки на окръжността съвпадат. Следете двете половини на ръба на диска z.",
@@ -9863,7 +9863,7 @@ const guides={
    ],
    "page": 663,
    "sec": 328,
-   "more": 662,
+   "more": 663,
    "read": [
     "Кога умножението е обратимо?",
     "When is multiplication invertible?"
@@ -9927,9 +9927,9 @@ const guides={
    ],
    "page": 663,
    "sec": 328,
-   "more": 655,
+   "more": 663,
    "read": [
-    "Местен и общ избор",
+    "Локален и глобален избор",
     "Local and global choices"
    ],
    "lead": [
@@ -9996,8 +9996,8 @@ const guides={
    "sec": 329,
    "more": 666,
    "read": [
-    "Тензорни степени и множители",
-    "Tensor powers and multipliers"
+    "Да забравим само една посока",
+    "Forgetting just one direction"
    ],
    "lead": [
     "Две копия на W предлагат девет места. Изследвайте какво се променя, ако искаме осем единици или девет равни числа a.",
@@ -10052,7 +10052,8 @@ const guides={
     "Можем ли да слезем под 36, ако използваме и простия множител 5?",
     "Can we go below 36 by including the prime factor 5?"
    ],
-   "count": 4
+   "count": 4,
+   "moreSec": 331
   }
  ]
 };
@@ -10806,7 +10807,9 @@ const journey=(()=>{
   trial=-1;pinned=null;
   return true
  }
- const ref=()=>({page:id===13&&s.third===2?85:lesson().page,sec:lesson().sec});
+ const eightOnes=()=>id===28&&lesson().key==='powers'&&s.topic===3&&s.witness===1;
+ const ref=()=>eightOnes()?{page:lesson().more,sec:lesson().moreSec}:
+  {page:id===13&&s.third===2?85:lesson().page,sec:lesson().sec};
  const altH=()=>id===13&&s.third===2;
  const liveQuestion=()=>altH()||id===11&&!match(stage);
  function task(){
@@ -10893,10 +10896,17 @@ const journey=(()=>{
   })
  }
  function readLinks(){
-  const el=$('gRead'),item=lesson(),stamp=[id,index,en,altH()].join('/');
+  const el=$('gRead'),item=lesson(),{page,sec}=ref(),stamp=[id,index,en,page,altH()].join('/');
   if(el.dataset.stamp===stamp)return;
   el.dataset.stamp=stamp;el.replaceChildren();
-  for(const [p,title] of (altH()?[[85,tr('Съвпадение извън полюсите','Coincidence away from the poles')],[80,tr('Теорема на Борсук–Улам','Borsuk–Ulam theorem')]]:[[item.page,bi(item.name)],[item.more,bi(item.read)]] )){
+  const links=altH()?[[85,tr('Съвпадение извън полюсите','Coincidence away from the poles')],[80,tr('Теорема на Борсук–Улам','Borsuk–Ulam theorem')]]:[[item.page,bi(item.name)],[item.more,bi(item.read)]];
+  if(id===28&&item.key==='powers'){
+   $('tag').textContent=tr('Опит ','Experiment ')+(id+1)+'   /   §'+sec+'  ·  '+label(page);
+   $('gMenu').querySelector('[data-guide="powers"] small').textContent=label(page);
+   links[0][1]=tr('Осем единици или девет равни числа?','Eight ones or nine equal entries?');
+   if(eightOnes())links.reverse();
+  }
+  for(const [p,title] of links){
    const a=document.createElement('a');a.textContent=title+' · '+label(p);
    a.target='_blank';a.rel='noopener';a.href='Topology_in_Action_Expanded_'+(en?'EN':'BG')+'.pdf#page='+p;
    el.append(a)
@@ -10936,6 +10946,7 @@ const journey=(()=>{
   $('gLiveMetric').before($('pic'));
   $('gMenu').setAttribute('aria-label',tr('Примери','Examples'));
   $('gMenu').replaceChildren();
+  $('gRead').dataset.stamp='';
   guides[id+1].forEach((item,i)=>{
    const b=document.createElement('button');b.dataset.guide=item.key;b.dataset.index='0'+(i+1);
    b.setAttribute('aria-pressed',String(i===index));
@@ -11176,17 +11187,18 @@ function variantRoute(){return journey.active()?journey.route():id===2?matrixLab
 function selectedRef(){return journey.active()?journey.ref():id===2?matrixLab.ref():id===1?winding.ref():cutLab.ref()}
 function studyLinks(pages){
   const n=id+1, locale=en?'en':'bg', third=thirdCut(), selected=selectedRef(), num=selected?selected.page:parseInt(pages[id],10);
+  const variant=variantRoute(),suffix=variant?'/'+variant:'';
   const door=$('modelDoor'),section=cutLab.active()?(s.obj===1?10:11):[3,27,20,79,79,248,50,10,245,27,7,50,2,35,12,8,35,27,48,50,4,12,79,8][id];
   door.href='index.html#'+locale+'/visual/'+(section??50);
   door.innerHTML=tr('<b>16 нагледни модела →</b><span>Разрязвайте, слепвайте и проследявайте точки върху повърхности.</span>','<b>16 interactive models →</b><span>Cut, glue and trace points on surfaces.</span>');
   if(n>=25){
-    door.href='index.html#'+locale+'/path/9/'+(n-24);
+    door.href='index.html#'+locale+'/path/9/'+(n-24)+suffix;
     door.innerHTML=tr('<b>Аритметична тензорна геометрия →</b><span>От двамата геометри до тетраедъра с тегла · маршрут 9</span>','<b>Arithmetic tensor geometry →</b><span>From two geometers to a weighted tetrahedron · path 9</span>');
   }
   $('mapLabel').textContent=tr('Към картата','Study map');
   $('bookLabel').textContent=tr('Учебник','Textbook')+tr(' · с. ',' · p. ')+num;
   $('glossaryLabel').textContent=tr('Речник','Dictionary');
-  $('toMap').href='index.html#'+locale+'/experiment/'+n+(variantRoute()?'/'+variantRoute():'');
+  $('toMap').href='index.html#'+locale+'/experiment/'+n+suffix;
   $('readBook').href='Topology_in_Action_Expanded_'+locale.toUpperCase()+'.pdf#page='+num;
   $('openGlossary').href=n>=25?'Topology_in_Action_Expanded_'+locale.toUpperCase()+'.pdf#page=667':'dictionary.html#'+glossarySections[id]+'-'+locale;
   $('readBook').title=tr('Учебник · с. ','Textbook · p. ')+num+' ↗';
@@ -11196,7 +11208,7 @@ function studyLinks(pages){
   $('links').setAttribute('aria-label',tr('Учебни материали','Study resources'));
   $('nav').setAttribute('aria-label',tr('Опити','Experiments'));
   $('lang').setAttribute('lang',en?'bg':'en');
-  const variant=variantRoute(),key=n+'-'+locale+(variant?'-'+variant:'');
+  const key=n+'-'+locale+(variant?'-'+variant:'');
   if(!embedded||!window.parent||window.parent===window||key===lastMessage)return;
   // HTTP(S): only notify a parent at our own origin. Local copies have opaque
   // origins, so only a direct top-level parent receives the public route.
