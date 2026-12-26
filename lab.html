@@ -3608,7 +3608,65 @@ function makeGuideCodec(manifest){
   const r=rules[n][k],scale=r[2]||1;
   return +(r[0]+Math.round((value-r[0])*scale)/scale).toFixed(8)
  };
- return {pack,parse,snap}
+ // Authored steps keep their own reading, even when two lessons use the
+ // same picture. Resolve a manual change from its state, not the URL prefix.
+ function reading(n,base,u){
+  if(!u)return base;
+  let key;
+  switch(n){
+   case 4:
+    if(u.n===2&&u.y%360===0&&Math.abs(u.x-45)<=1)key='tangent';
+    break;
+   case 5:
+    if(u.t>=179&&u.u===180)key='pole';
+    break;
+   case 6:
+    if(u.a===Math.SQRT2||u.a===17/12||u.a===1.41)key='merge';
+    else if(u.a>=1.49&&u.a<=1.51)key='threshold';
+    break;
+   case 7:
+    if(u.e===31&&u.f===1)key='classes';
+    break;
+   case 9:
+    if(u.v&&u.r===.99&&(u.half||u.N>=360))key=u.half?'shift':'samples';
+    break;
+   case 10:{
+    const word=u.past.split(',')[0]||u.word;
+    if(word==='abAB')key='commutator';
+    else if(word==='abBA')key='backtrack';
+    else if(word==='aAbB')key='order';
+    break;
+   }
+   case 12:
+    if(u.rips)key='rips';
+    break;
+   case 14:
+    if(u.third===1)key='height';
+    break;
+   case 15:
+    key=u.disk?(u.end?'half-disc':'puncture'):(u.end?'endpoint':'split');
+    break;
+   case 21:
+    if(u.x===0&&u.y===0)key='torus';
+    else if((u.x===0&&u.y===1)||(u.x===1&&u.y===0))key='mixed';
+    else if(u.x===3||u.y===3)key='eight';
+    else if(u.x===2||u.y===2)key='six';
+    break;
+   case 22:
+    if(u.merge)key=u.x===4?'poles':'relation';
+    else if(u.x===4)key='sphere';
+    break;
+   case 23:
+    key=u.constant>1?'powers':u.constant===1?'empty':
+        u.y===0&&Math.abs(u.x-45)<=1?'tangent':'signs';
+    break;
+   case 24:
+    key=u.loop?(u.del?'ends':'loop'):(u.del?'remove':'bridge');
+    break;
+  }
+  return key?manifest[n].find(item=>item.key===key)||base:base
+ }
+ return {pack,parse,snap,reading}
 }
 
 const guides={
@@ -11254,8 +11312,9 @@ const journey=(()=>{
   return true
  }
  const eightOnes=()=>id===28&&lesson().key==='powers'&&s.topic===3&&s.witness===1;
- const ref=()=>eightOnes()?{page:lesson().more,sec:lesson().moreSec}:
-  {page:id===13&&s.third===2?85:lesson().page,sec:lesson().sec};
+ const reading=()=>codec.reading(id+1,lesson(),match(stage)?null:s);
+ const ref=(item=reading())=>eightOnes()?{page:item.more,sec:item.moreSec}:
+  altH()?{page:85,sec:35}:{page:item.page,sec:item.sec};
  const altH=()=>id===13&&s.third===2;
  const liveQuestion=()=>altH()||id===11&&!match(stage);
  function task(){
@@ -11350,13 +11409,13 @@ const journey=(()=>{
   })
  }
  function readLinks(){
-  const el=$('gRead'),item=lesson(),{page,sec}=ref(),stamp=[id,index,en,page,altH()].join('/');
+  const el=$('gRead'),item=reading(),{page,sec}=ref(item),stamp=[id,index,en,item.key,sec,page,altH()].join('/');
   if(el.dataset.stamp===stamp)return;
   el.dataset.stamp=stamp;el.replaceChildren();
   const links=altH()?[[85,tr('Съвпадение извън полюсите','Coincidence away from the poles')],[80,tr('Теорема на Борсук–Улам','Borsuk–Ulam theorem')]]:[[item.page,bi(item.name)],[item.more,bi(item.read)]];
+  $('tag').textContent=tr('Опит ','Experiment ')+(id+1)+'   /   §'+sec+'  ·  '+label(page);
+  $('gMenu').querySelector('[aria-pressed="true"] small').textContent=label(page);
   if(id===28&&item.key==='powers'){
-   $('tag').textContent=tr('Опит ','Experiment ')+(id+1)+'   /   §'+sec+'  ·  '+label(page);
-   $('gMenu').querySelector('[data-guide="powers"] small').textContent=label(page);
    links[0][1]=tr('Осем единици или девет равни числа?','Eight ones or nine equal entries?');
    if(eightOnes())links.reverse();
   }
