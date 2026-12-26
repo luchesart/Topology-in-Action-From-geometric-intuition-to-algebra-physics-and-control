@@ -3426,7 +3426,8 @@ scene(['Монодромия','Monodromy'],'306',
  const path=[s.first];for(let i=0;i<abs(s.lap);i++)path.push(step(path.at(-1)));
  const cur=path.at(-1),K=parts.find(v=>v.includes(cur)).length;
  const remaining=K-abs(s.lap)%K;
- const asking=s.perm===2341&&s.first===1&&s.lap===3;
+ const waiting=journey.pending();
+ const asking=(waiting||previewReport)&&s.perm===2341&&s.first===1&&s.lap===3;
  viewH=504;
  T(158,36,reverse?'j  →  σ⁻¹(j)':'j  →  σ(j)');T(470,36,tr('Компоненти','Components'));
  for(let j=1;j<=4;j++){
@@ -3452,9 +3453,10 @@ scene(['Монодромия','Monodromy'],'306',
  L(48,406,592,406,soft,1.3);
  T(320,442,path.join(' → '),ink);
  report('σ = '+parts.map(v=>'('+v.join('')+')').join(''),
- tr('Компоненти: ','Components: ')+parts.length+'<br>'+tr('Сега: лист ','Now on sheet ')+cur+'<br>'+tr('Период: ','Period: ')+K+'.<br>'+tr('Подгрупа: ','Subgroup: ')+(K===1?'ℤ':K+'ℤ')+
+ tr('Компоненти: ','Components: ')+parts.length+'<br>'+tr('Сега: лист ','Now on sheet ')+cur+
+ (waiting?'':('<br>'+tr('Период: ','Period: ')+K+'.<br>'+tr('Подгрупа: ','Subgroup: ')+(K===1?'ℤ':K+'ℤ')+
  '<br>'+tr('До следващото връщане на лист ','Until the next return to sheet ')+s.first+': '+remaining+'.'+
- '<br>'+fmt(s.lap)+(cur===s.first?' ∈ ':' ∉ ')+(K===1?'ℤ':K+'ℤ'),
+ '<br>'+fmt(s.lap)+(cur===s.first?' ∈ ':' ∉ ')+(K===1?'ℤ':K+'ℤ'))),
  tr('Удебелената стрелка показва следващия ход. Оранжевата точка долу вдясно е началото върху базата. След цял оборот се връщате там, а горе се движите по цикъла на σ в избраната посока. Всеки цикъл дава една компонента. Подгрупата се отнася до избрания начален лист в неговата компонента.',
     'The thick arrow shows the next move. The orange point at lower right is the base point. Each full lap returns there while the lift follows the cycle of σ in the chosen direction. Each cycle gives one component. The subgroup refers to the starting sheet in its component.')+'<br>'+
  (reverse?tr('Вървим обратно на часовниковата стрелка и прилагаме σ⁻¹ на всяка обиколка.','Read counterclockwise, applying σ⁻¹ once per lap.'):tr('Вървим по часовниковата стрелка и прилагаме σ на всяка обиколка.','Read clockwise, applying σ once per lap.')))
@@ -11625,19 +11627,21 @@ checkLesson(28,'При Q = 8, R = 26 и rF = 18 над ℚ коя повърхн
    note(327,tr('Неизпълнено условие: ','Failed test: ')+['x + y','x + z','y + z'][t]+' = '+tests[t]+' &lt; '+n,bad);viewH=366
   }else viewH=313;
   if(n===2){
-   const y=viewH+17;
+   const y=viewH+17,ask32=a!==32&&(previewReport||journey.pending());
    [[30,true],[32,false],[36,true]].forEach(([v,ok1],i)=>{
-    const x=120+200*i;
+    const x=120+200*i,unknown=ask32&&v===32;
     box(x-88,y-15,176,43,a===v?(ok1?pale:tint):'white',a===v?(ok1?ok:bad):soft);
-    T(x,y+12,'a = '+v+'  '+(ok1?'✓':'×'),ok1?ok:bad)
+    T(x,y+12,'a = '+v+'  '+(unknown?'?':ok1?'✓':'×'),unknown?ink:ok1?ok:bad)
    });
-   T(320,y+62,tr('Минимумът не е праг: 32 = 2⁵, затова y + z = 0.','The minimum is not a threshold: 32 = 2⁵, so y + z = 0.'),ink);
+   T(320,y+62,ask32?tr('При a = 32 кои са показателите x, y и z?','For a = 32, what are the exponents x, y and z?'):
+    tr('Минимумът не е праг: 32 = 2⁵, затова y + z = 0.','The minimum is not a threshold: 32 = 2⁵, so y + z = 0.'),ink);
    viewH=y+87
   }
   briefing('a = '+a+' · '+(hit?'✓':'×')+' · μ'+sub(n)+' = '+tax(n),
    tr('Всяка сума трябва да е поне n. Чертата е прагът n.','Each sum must reach n. The dashed line marks n.')+'<br>μ₂ₖ = 30ᵏ, μ₂ₖ₊₁ = 6 · 30ᵏ.',
-   tr('Тук търсим пълен диагонал с равни записи a. Числата x, y и z са степенните показатели на 2, 3 и 5 в a. По теорема 7.4 другите прости множители не влияят. μₙ е най-малкият положителен множител. По-голямо число може да не е допустимо.',
-   'Here the goal is a full diagonal of equal entries a. The numbers x, y and z are the exponents of 2, 3 and 5 in a. By Theorem 7.4 other primes do not affect the test. μₙ is the least positive multiplier. A larger value may still fail.')+extra,
+   tr('Тук търсим пълен диагонал с равни записи a. Числата x, y и z са степенните показатели на 2, 3 и 5 в a. По теорема 7.4 другите прости множители не влияят. μₙ е най-малкият положителен множител. ',
+   'Here the goal is a full diagonal of equal entries a. The numbers x, y and z are the exponents of 2, 3 and 5 in a. By Theorem 7.4 other primes do not affect the test. μₙ is the least positive multiplier. ')+
+   (journey.pending()?tr('За всяко a сравнете трите суми с n.','For each a, compare all three sums with n.'):tr('По-голямо число може да не е допустимо.','A larger value may still fail.'))+extra,
    ()=>details('Add',tr('Защо не съберем преобразуванията?','Why not add the maps?'),
    '<p>'+tr('Две еднакви тройки тъждествени преобразувания дават W + W = 2W. Ако първо съберем преобразуванията по всяка ос, получаваме 2 · 2 · 2 W = 8W. При три тройки има 27 члена вместо желаните три. Броят им не изключва взаимно унищожаване. Невъзможността за три единици от едно копие над ℤ се доказва отделно в следствие 7.3.',
    'Two identical triples of identity maps have outputs W + W = 2W. Adding the maps separately on each axis gives 2 · 2 · 2 W = 8W. Three triples yield 27 terms instead of the desired three. Counting them does not rule out cancellation. The obstruction to three ones from one copy over ℤ is proved separately in Corollary 7.3.')+'</p>')+limit29());
@@ -11676,6 +11680,11 @@ const journey=(()=>{
   trial=-1;pinned=null;
   return true
  }
+ // Keep the solution out of the guided steps, but let manual trials show their own results.
+ const guarded=()=>id===18&&lesson().key==='circuit'||id===28&&lesson().key==='powers';
+ const beforeAnswer=()=>guarded()&&stage<lesson().count-1;
+ const pending=()=>beforeAnswer()&&match(stage);
+ const checkLabel=()=>tr('Проверете прогнозата','Check your prediction');
  const eightOnes=()=>id===28&&lesson().key==='powers'&&s.topic===3&&s.witness===1;
  const reading=()=>codec.reading(id+1,lesson(),match(stage)?null:s);
  const ref=(item=reading())=>eightOnes()?{page:item.more,sec:item.moreSec}:
@@ -11688,6 +11697,9 @@ const journey=(()=>{
    solution:tr('Понеже h(−p) = −h(p), трябва h(p) = 0. Следователно x = y = z и 3z² = 1. Получаваме точно ±(1,1,1)/√3. За положителния знак θ = arccos(1/√3) е между 54° и 55°. Другият ъгъл е 180° − θ. Нито един не е цяло число градуси.','Since h(−p) = −h(p), we need h(p) = 0. Thus x = y = z and 3z² = 1. The solutions are exactly ±(1,1,1)/√3. For the positive sign, θ = arccos(1/√3) lies between 54° and 55°. The other angle is 180° − θ. Neither is a whole number of degrees.')
   };
   const src=liveQuestion()?scenes[id]:lesson();
+  if(pending())return {question:bi(src.q),solution:id===18?
+   tr('При всяка обиколка приложете σ към номера на текущия лист. Кога за пръв път ще получите началния номер?','Apply σ to the current sheet number after each lap. When do you first get the starting number again?'):
+   tr('Разгледайте два случая: и трите показателя са положителни или един от тях е нула. Какво следва за останалите два от неравенствата?','Consider two cases: all three exponents are positive, or one is zero. What do the inequalities imply for the other two?')};
   return {question:bi(src.q),solution:bi(src.a)}
  }
  function describe(u){
@@ -11760,16 +11772,23 @@ const journey=(()=>{
    return {svg:'<svg viewBox="0 0 640 '+viewH+'" aria-hidden="true">'+draw+'</svg>',metric:previewReport.head||''}
   }finally{previewReport=null;[s,draw,click,viewH]=old}
  }
+ function drawCard(b,i,hidden){
+  const picture=hidden?
+   '<svg viewBox="0 0 100 80" aria-hidden="true"><text x="50" y="58" text-anchor="middle" font-size="54" fill="#08746d">?</text></svg>':
+   figure(snapshot(preset(i)).svg,'mini'+i);
+  b.title=tr('Стъпка ','Step ')+(i+1)+' · '+(hidden?checkLabel():caption(i));
+  b.setAttribute('aria-label',b.title);
+  b.innerHTML=picture+'<span>'+(i+1)+'</span>';
+  b.toggleAttribute('data-prediction',hidden)
+ }
  function cards(){
   const item=lesson(),film=$('gFilm');
   film.replaceChildren();film.style.setProperty('--steps',item.count);
   film.setAttribute('aria-label',tr('Изберете стъпка','Select a step'));
   item.steps.forEach((v,i)=>{
-   const b=document.createElement('button'),pic=snapshot(preset(i));
+   const b=document.createElement('button');
    b.dataset.frame=i;
-   b.title=tr('Стъпка ','Step ')+(i+1)+' · '+caption(i);
-   b.setAttribute('aria-label',b.title);
-   b.innerHTML=figure(pic.svg,'mini'+i)+'<span>'+(i+1)+'</span>';
+   drawCard(b,i,i===item.count-1&&beforeAnswer());
    film.append(b)
   })
  }
@@ -11889,7 +11908,9 @@ const journey=(()=>{
    $('myOptions').textContent=liveQuestion()?describe(s):tr('Стъпка ','Step ')+(stage+1)+' · '+describe(preset(stage));
    $('guidedInputs').hidden=liveQuestion();
    $('guidedSteps').textContent=tr('Настройки на всички стъпки','Settings for every step');
-   $('guidedData').textContent=item.steps.map((_,i)=>(i+1)+'. '+describe(preset(i))).join('\n');
+   const hideLast=beforeAnswer(),last=$('gFilm').lastElementChild;
+   if(last&&last.hasAttribute('data-prediction')!==hideLast)drawCard(last,item.count-1,hideLast);
+   $('guidedData').textContent=item.steps.map((_,i)=>(i+1)+'. '+(hideLast&&i===item.count-1?checkLabel():describe(preset(i)))).join('\n');
    for(const k of ['restorePreset','restoreGuide']){
     $(k).hidden=!free;$(k).textContent=tr('Към стъпка ','Return to step ')+(stage+1)+' · '+describe(preset(stage))
    }
@@ -12026,7 +12047,7 @@ const journey=(()=>{
  }
  document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
  window.addEventListener('pagehide',pause);
- return {active,route,ref,task,mount,paint,pause,setText,restore,reset(){jump(0);$('details').open=false}}
+ return {active,route,ref,task,mount,paint,pause,setText,restore,pending,reset(){jump(0);$('details').open=false}}
 })();
 
 function refresh(){
