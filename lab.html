@@ -11815,8 +11815,14 @@ const journey=(()=>{
    }[item.key];
    if(extra)links.push([extra[0],tr(extra[1],extra[2])]);
   }
+  // Keep the first (active example) label when two readings share a PDF page.
+  const seenPages=new Set();
   for(const [p,title] of links){
+   if(seenPages.has(p))continue;
+   seenPages.add(p);
    const a=document.createElement('a');a.textContent=title+' · '+label(p);
+   const alias=links.find(([q,name])=>q===p&&name!==title);
+   if(alias)a.title=alias[1]+' · '+label(p);
    a.target='_blank';a.rel='noopener';a.href='Topology_in_Action_Expanded_'+(en?'EN':'BG')+'.pdf#page='+p;
    el.append(a)
   }

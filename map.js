@@ -37,6 +37,8 @@ let lang='bg',bg=true,view='path',a=1,b=1,sectionPage=0,detach;
 const t=(b,e)=>bg?b:e,loc=item=>safe(item[lang]),page=n=>t('с. ','p. ')+n;
 const hash=(v=view,n=a,j=b,l=lang)=>`#${l}/${v}/${n}${v==='path'?'/'+j:''}`;
 const pdf=(n=1,l=lang)=>`Topology_in_Action_Expanded_${l.toUpperCase()}.pdf#page=${n}`;
+// Both editions include six pages of supplementary material after §332.
+const pdfPageCount=673;
 const open=(url,body,cls='')=>`<a class="${cls}" href="${url}" target="_blank" rel="noopener">${body}</a>`;
 const sec=n=>S[n-1],exp=n=>E[n-1],gloss=id=>atgIds.has(id)?hash("section",332):`dictionary.html#term-${id}-${lang}`;
 const pgSpan=o=>page(o.start)+(o.end!==o.start?'–'+o.end:'');
@@ -843,7 +845,10 @@ const visualStates=new Map(), answers=new Map();
 // Model IDs are section IDs. Keep the PDF link and the in-map section
 // reference together in both the gallery and the learning paths.
 function bindModelReading(box,id){
- if(id!==3 && id!==8 && id!==7)return;
+ if(id!==3 && id!==8 && id!==7){
+  topbar.querySelector('nav [data-view="section"]').href=sectionLink(id,sec(id).start);
+  return;
+ }
  const ref=box.closest('.workspace').querySelector('.ref');
  const book=ref.querySelector('.booklink'),chapter=ref.querySelector('.xref');
  function show(section,n=sec(section).start,topic=sec(section)[lang]){
@@ -851,7 +856,9 @@ function bindModelReading(box,id){
   book.setAttribute('href',pdf(n));
   book.innerHTML=icon('book')+'<span>'+t('Учебник','Textbook')+' · '+page(n)+'</span>'+icon('out',16);
   book.title=topic;
-  chapter.setAttribute('href',hash('section',section));
+  const destination=sectionLink(section,n);
+  chapter.setAttribute('href',destination);
+  topbar.querySelector('nav [data-view="section"]').href=destination;
   chapter.textContent='§'+num(section)+' · '+topic;
  }
  if(id===7){
@@ -1279,6 +1286,13 @@ function makeGuideCodec(manifest){
 
 const guideLinks={"4":[{"key":"pairs","page":573,"sec":284,"name":["Двойки слоеве","Pairs of fibres"],"count":4},{"key":"over","page":574,"sec":284,"name":["Коя е отгоре?","Which is on top?"],"count":3},{"key":"tangent","page":575,"sec":284,"name":["Обща допирателна","Common tangent"],"count":3},{"key":"zoom","page":576,"sec":284,"name":["Скритият минус","Hidden minus sign"],"count":4}],"5":[{"key":"latitude","page":578,"sec":285,"name":["Една обиколка","One circuit"],"count":3},{"key":"fringes","page":579,"sec":285,"name":["Светло и тъмно","Bright and dark"],"count":4},{"key":"reference","page":581,"sec":285,"name":["Опорното рамо","Reference arm"],"count":3},{"key":"pole","page":582,"sec":285,"name":["Последният градус","The last degree"],"count":4}],"6":[{"key":"merge","page":583,"sec":286,"name":["Двоен корен","Double root"],"count":3},{"key":"ellipse","page":585,"sec":286,"name":["Обход на елипсата","Around the ellipse"],"count":5},{"key":"threshold","page":586,"sec":286,"name":["Прагът 1,5","Threshold at 1.5"],"count":3},{"key":"tail","page":584,"sec":286,"name":["След 26 стъпки","Beyond step 26"],"count":3}],"7":[{"key":"diagonal","page":588,"sec":287,"name":["Диагоналът","The diagonal"],"count":4},{"key":"classes","page":589,"sec":287,"name":["Четири цикъла","Four cycles"],"count":4},{"key":"corner","page":115,"sec":50,"name":["Краища на път","Ends of a path"],"count":4},{"key":"island","page":116,"sec":51,"name":["Изолиран връх","Isolated vertex"],"count":3}],"8":[{"key":"shore","page":590,"sec":288,"name":["Два еднакви бряга","Matching shores"],"count":3},{"key":"split","page":371,"sec":178,"name":["Разделяне","Splitting"],"count":3},{"key":"node","page":591,"sec":288,"name":["Седло отблизо","Saddle close-up"],"count":3},{"key":"cap","page":372,"sec":178,"name":["Последната шапка","The final cap"],"count":4}],"9":[{"key":"indices","page":243,"sec":108,"name":["Три нули","Three zeros"],"count":3},{"key":"rim","page":244,"sec":108,"name":["Нула на ръба","Zero on the rim"],"count":3},{"key":"samples","page":245,"sec":108,"name":["360 снимки","360 snapshots"],"count":3},{"key":"shift","page":245,"sec":108,"name":["Половин стъпка","Half a step"],"count":4}],"10":[{"key":"backtrack","page":298,"sec":138,"name":["По същия път","Backtracking"],"count":3},{"key":"order","page":300,"sec":139,"name":["Ред на стъпките","Order of deletion"],"count":5},{"key":"cards","page":301,"sec":139,"name":["Три карти","Three cards"],"count":4},{"key":"commutator","page":302,"sec":140,"name":["Два брояча","Two counters"],"count":5}],"11":[{"key":"saddle","page":375,"sec":178,"name":["През седлото","Across the saddle"],"count":3},{"key":"near-node","page":374,"sec":178,"name":["Под лупа","Under a lens"],"count":4},{"key":"scan","page":373,"sec":178,"name":["От край до край","Scan one loop"],"count":4},{"key":"summit","page":591,"sec":288,"name":["Към върха","To the summit"],"count":3}],"12":[{"key":"survival","page":409,"sec":192,"name":["Същият отвор?","The same hole?"],"count":3},{"key":"barcode","page":407,"sec":192,"name":["Прочети баркода","Read the barcode"],"count":3},{"key":"euler","page":409,"sec":192,"name":["Ръб или лице?","Edge or face?"],"count":3},{"key":"rips","page":401,"sec":190,"name":["Правило на Рипс","Rips rule"],"count":3}],"13":[{"key":"escape","page":11,"sec":1,"name":["Все остава нещо","A gap remains"],"count":3},{"key":"threshold","page":11,"sec":1,"name":["Точно на границата","At the threshold"],"count":3},{"key":"sensor","page":10,"sec":1,"name":["Обхват на датчик","Sensor range"],"count":3},{"key":"finite","page":12,"sec":1,"name":["Колко множества?","How many sets?"],"count":3}],"14":[{"key":"poles","page":84,"sec":35,"name":["До полюса","To the pole"],"count":3},{"key":"equator","page":82,"sec":35,"name":["По екватора","On the equator"],"count":5},{"key":"latitude","page":85,"sec":35,"name":["По паралела","Along a parallel"],"count":3},{"key":"height","page":85,"sec":35,"name":["Трето показание","A third reading"],"count":4}],"15":[{"key":"split","page":619,"sec":302,"name":["Две посоки","Two directions"],"count":3},{"key":"endpoint","page":619,"sec":302,"name":["Краят на отсечка","An endpoint"],"count":3},{"key":"puncture","page":621,"sec":302,"name":["Пробит диск","Punctured disc"],"count":3},{"key":"half-disc","page":65,"sec":27,"name":["На ръба на диска","On the rim"],"count":3}],"16":[{"key":"coincidence","page":623,"sec":303,"name":["Една или две?","One or two?"],"count":3},{"key":"lens","page":622,"sec":303,"name":["Общата леща","The lens"],"count":3},{"key":"tangent","page":623,"sec":303,"name":["При допир","At tangency"],"count":3},{"key":"components","page":622,"sec":303,"name":["Какво пропускаме?","What is missing?"],"count":3}],"17":[{"key":"ray","page":625,"sec":304,"name":["Колко стъпки?","How many steps?"],"count":3},{"key":"offset","page":89,"sec":36,"name":["Изместено начало","Off centre"],"count":3},{"key":"no-direction","page":625,"sec":304,"name":["Без посока","No direction"],"count":4},{"key":"retract","page":624,"sec":304,"name":["От диск към кълбо","Disc to ball"],"count":3}],"18":[{"key":"order","page":626,"sec":305,"name":["Ред на действията","Order matters"],"count":3},{"key":"zero","page":626,"sec":305,"name":["Когато L = 0","When L = 0"],"count":3},{"key":"sign","page":628,"sec":305,"name":["Знакът на L","The sign of L"],"count":3},{"key":"levels","page":627,"sec":305,"name":["Целите нива","Integer levels"],"count":3}],"19":[{"key":"circuit","page":629,"sec":306,"name":["Четири етажа","Four floors"],"count":5},{"key":"swap","page":630,"sec":306,"name":["Смяна на краища","Swap two ends"],"count":3},{"key":"stabilizer","page":631,"sec":306,"name":["Кога се връщам?","Return times"],"count":4},{"key":"relabel","page":631,"sec":306,"name":["Нови номера","New labels"],"count":3}],"20":[{"key":"double","page":632,"sec":307,"name":["Удвояване","Which are doubles?"],"count":3},{"key":"parity","page":634,"sec":307,"name":["Един и същ клас","The same class"],"count":4},{"key":"coefficients","page":634,"sec":307,"name":["Смяна на числата","Change the scalars"],"count":3},{"key":"kernel","page":633,"sec":307,"name":["Ядро и образ","Kernel and image"],"count":3}],"21":[{"key":"torus","page":635,"sec":308,"name":["От ръб до лице","Edge to face"],"count":3},{"key":"mixed","page":637,"sec":308,"name":["Окръжност и сфера","Circle and sphere"],"count":3},{"key":"six","page":636,"sec":308,"name":["Шест генератора","Six generators"],"count":3},{"key":"eight","page":636,"sec":308,"name":["Тор или осморка?","Torus or eight?"],"count":4}],"22":[{"key":"paths","page":638,"sec":309,"name":["Първият път","The first path"],"count":4},{"key":"relation","page":640,"sec":309,"name":["Три маршрута","Three round trips"],"count":3},{"key":"sphere","page":639,"sec":309,"name":["От окръжност до сфера","Circle to sphere"],"count":3},{"key":"poles","page":640,"sec":309,"name":["Слети полюси","Glued poles"],"count":3}],"23":[{"key":"signs","page":641,"sec":310,"name":["Знаци и брой","Signs and counts"],"count":3},{"key":"tangent","page":575,"sec":284,"name":["Обща допирателна","Common tangent"],"count":3},{"key":"empty","page":642,"sec":310,"name":["Празни слоеве","Empty fibres"],"count":3},{"key":"powers","page":643,"sec":310,"name":["След степенуване","After a power map"],"count":3}],"24":[{"key":"bridge","page":646,"sec":311,"name":["Скъсете моста","Shorten the bridge"],"count":3},{"key":"loop","page":644,"sec":311,"name":["Малка окръжност","Shrinking circle"],"count":4},{"key":"remove","page":27,"sec":6,"name":["Без моста","Remove the bridge"],"count":4},{"key":"ends","page":646,"sec":311,"name":["Липсващ край","Missing endpoint"],"count":3}],"25":[{"key":"geometers","page":650,"sec":315,"name":["Двамата геометри","The two geometers"],"count":3},{"key":"seams","page":651,"sec":316,"name":["Пребройте шевовете","Count the seams"],"count":4},{"key":"arrivals","page":652,"sec":317,"name":["Пристигане и тръгване","Arrival and departure"],"count":3},{"key":"flags","page":653,"sec":318,"name":["Прелистете тензора","Leaf through the tensor"],"count":4}],"26":[{"key":"messages","page":657,"sec":322,"name":["Скритата буква","The hidden letter"],"count":3},{"key":"shadows","page":657,"sec":322,"name":["Премахнете една дума","Remove one word"],"count":4},{"key":"octahedron","page":658,"sec":323,"name":["Обвивка или тяло?","Shell or solid?"],"count":3},{"key":"labels","page":659,"sec":324,"name":["Етикети от прости числа","Prime labels"],"count":6}],"27":[{"key":"post","page":660,"sec":325,"name":["Двата плика","Two envelopes"],"count":4},{"key":"flag","page":660,"sec":325,"name":["От двете страни на 04","Either side of 04"],"count":3},{"key":"erase","page":661,"sec":326,"name":["Без ръб 04","Erase edge 04"],"count":3},{"key":"forest","page":661,"sec":326,"name":["Кои ръбове да изтрием?","Which edges should we erase?"],"count":4}],"28":[{"key":"pages","page":654,"sec":319,"name":["Три прозрачни страници","Three transparent pages"],"count":4},{"key":"ants","page":655,"sec":320,"name":["Двете мравки","The two ants"],"count":4},{"key":"recover","page":656,"sec":321,"name":["Коя е повърхнината?","Which surface is it?"],"count":4},{"key":"scale","page":665,"sec":330,"name":["Две единици сред милиони","Two units among millions"],"count":4}],"29":[{"key":"double","page":662,"sec":327,"name":["Две обиколки","Two laps"],"count":4},{"key":"clocks","page":663,"sec":328,"name":["Три часовника","Three clocks"],"count":4},{"key":"paths","page":663,"sec":328,"name":["Избор на път","Choosing a path"],"count":4},{"key":"powers","page":664,"sec":329,"name":["Осем или девет?","Eight or nine?"],"count":5}]};
 const guideCodec=makeGuideCodec(guideLinks);
+// The cards and the chapter catalogue share the same two-way links.
+for(const e of E){
+ for(const {sec:k} of guideLinks[e.id]||[]){
+  if(!e.sections.includes(k))e.sections.push(k);
+ }
+}
+let lastLab=null;
 function labTarget(n,key){
  if(n>=4){
   const match=guideCodec.parse(n,key);
@@ -1317,7 +1331,7 @@ function labVariant(n){
 function player(n){
  const variant=labVariant(n);
  const suffix=variant?'-'+variant:'';
- return `<div class="labtop"><span>${icon('lab')}${t('Опит','Experiment')} ${num(n)} · ${loc(exp(n))}</span>${open('lab.html#'+n+'-'+lang+suffix,t('Отделен прозорец','Open lab')+icon('out',16))}</div><iframe title="${loc(exp(n))}" id="lab" src="lab.html?embed=1&v=29refs3#${n}-${lang}${suffix}"></iframe>`
+ return `<div class="labtop"><span>${icon('lab')}${t('Опит','Experiment')} ${num(n)} · ${loc(exp(n))}</span>${open('lab.html#'+n+'-'+lang+suffix,t('Отделен прозорец','Open lab')+icon('out',16))}</div><iframe title="${loc(exp(n))}" id="lab" src="lab.html?embed=1&v=29refs4#${n}-${lang}${suffix}"></iframe>`
 }
 function connect(){
  if(!root.isConnected)return;const f=$('#lab');if(!f)return;
@@ -1369,17 +1383,34 @@ function laboratory(){
  <h1>${loc(item)}</h1>
  ${pathFor(s=>s.exp===a)}
  <div class="inlab">${player(a)}</div>
- <div class="linksline">${item.sections.map(n=>`<a href="${hash('section',n)}">§${num(n)}</a>`).join('')}</div></section>`;
+ <div class="linksline">${item.sections.map(n=>`<a data-sec="${n}" href="${hash('section',n)}">§${num(n)}</a>`).join('')}</div></section>`;
  connect()
 }
 function experimentForSection(n,k){
- const list=guideLinks[n]||[];
- const card=list.find(x=>x.sec===k) || (n===29&&k===331?list.find(x=>x.key==='powers'):null);
- return hash('experiment',n)+(card?'/'+card.key+(k===331?'-s2':''):'')
+ const start=hash('experiment',n);
+ if(lastLab?.id===n&&lastLab.chapter===k&&lastLab.page===sectionPage)return start+lastLab.suffix;
+ const cards=(guideLinks[n]||[]).filter(x=>x.sec===k);
+ let variant=(cards.find(x=>x.page===sectionPage)||cards[0])?.key;
+ if(n===1){
+  if(k===9&&sectionPage===35)variant='third';
+  if(k===10)variant='torus';
+  if(k===11)variant='klein-c';
+  if(k===281&&sectionPage===565)variant='klein-blue';
+ }
+ if(n===2&&k===282)variant=['crossing','shrink','snapshots','laps'][sectionPage-566];
+ if(n===3&&k===283)variant=({570:'square',571:'fibres',572:'thin'})[sectionPage];
+ if(n===29&&k===331)variant='powers-s2';
+ return start+(variant?'/'+variant:'')
 }
 function textbook(){
  const selected=sec(a),current=C.find(c=>c.first<=a&&c.last>=a);
  const study=E.filter(e=>e.sections.includes(a)||(a===331&&e.id===29));
+ if(lastLab?.chapter===a&&lastLab.page===sectionPage){
+  topbar.querySelector('nav [data-view="experiment"]').href=experimentForSection(lastLab.id,a);
+ }else{
+  lastLab=null;
+  if(study.length)topbar.querySelector('nav [data-view="experiment"]').href=experimentForSection(study[0].id,a);
+ }
  const related=GLOSSARY.filter(e=>e.sec===a||e.g===a||(a===332&&atgIds.has(e.id)));
  root.innerHTML=`<aside class="paths catalog"><div class="asidetitle">${t('Глави','Chapters')}<span>${num(C.length)}</span></div><div class="listing">
  ${C.map(c=>`<a href="${hash('section',c.first)}" ${current===c?'aria-current="true"':''}><span>${c.roman}</span>${loc(c)}</a>`).join('')}</div></aside>
@@ -1403,7 +1434,7 @@ function search(){
   if(rank<9)rows.push({rank:rank+boost,h:`<a href="${url}"><strong>${loc(o)}</strong><small>${tip}</small>${icon('right',16)}</a>`})
  }
  const pg=q.match(/^(?:с|стр|p|page)?\.?\s*(\d+)$/);
- if(pg&&+pg[1]>=1&&+pg[1]<=S[S.length-1].end)rows.push({rank:-1,h:open(pdf(+pg[1]),`<strong>${t('Учебник','Textbook')} · ${page(+pg[1])}</strong><small>PDF</small>`+icon('out',16))});
+ if(pg&&+pg[1]>=1&&+pg[1]<=pdfPageCount)rows.push({rank:-1,h:open(pdf(+pg[1]),`<strong>${t('Учебник','Textbook')} · ${page(+pg[1])}</strong><small>PDF</small>`+icon('out',16))});
  PATHS.forEach((p,k)=>push(p,hash('path',k+1,1),t('Маршрут','Path')+' '+(k+1),p.steps.flatMap(s=>[s.bg,s.en]),.15));
  visuals.forEach(id=>{const s=visualQuestion(id);push(models.get(id),hash('visual',id),t('Модел','Model')+' · §'+id,[s.bg,s.en,sec(id).bg,sec(id).en,'§'+id,...(id===3?['Мьобиус','Мебиус','Möbius','Moebius','Mobius','разрязване','лента','strip']:[])])});
  E.forEach(e=>push(e,hash('experiment',e.id),t('Опит','Experiment')+' '+e.id,[e.questionBg,e.questionEn,'опит '+e.id,'lab '+e.id,'experiment '+e.id]));
@@ -1428,6 +1459,7 @@ function render(){
  let old=view+'/'+a+'/'+b,oldLang=lang;
  const oldFrame=$('#lab'),oldOpen=$('#answer')?.open;
  parse();top();
+ if(view!=='section')lastLab=null;
  const same=old===view+'/'+a+'/'+b&&oldLang!==lang;
 
  const preserve=same&&oldFrame;
@@ -1466,6 +1498,7 @@ function labReference(data){
  const item=exp(id),[chapter,n]=target;
  const suffix=variant?'/'+variant:'';
  const current=hash()+suffix;
+ lastLab={id,chapter,page:n,suffix};
  if(location.hash!==current){try{history.replaceState(null,'',current)}catch{}}
  for(const el of document.querySelectorAll('.switch a[lang]'))el.href=hash(view,a,b,el.lang)+suffix;
  // Both the top tabs and the lesson's own return link carry the selection.
@@ -1486,6 +1519,10 @@ function labReference(data){
  const label=t('Учебник','Textbook')+' · ' + page(n);
  link.innerHTML=icon('book')+(step?'<span>'+label+'</span>':label)+icon('out',step?17:16);
  if(!step){
+  for(const entry of root.querySelectorAll('.linksline a[data-sec]')){
+   const k=Number(entry.dataset.sec);
+   entry.href=sectionLink(k,k===chapter?n:0);
+  }
   root.querySelector('.pathhead .kicker').innerHTML=t('Опит','Experiment')+' '+num(id)+'<i></i>§'+num(chapter);
   return;
  }
