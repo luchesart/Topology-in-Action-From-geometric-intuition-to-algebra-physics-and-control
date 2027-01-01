@@ -9,6 +9,42 @@ if(!C.some(c=>c.first===315))C.push({"roman":"XL","first":315,"last":332,"bg":"�
 if(!S.some(s=>s.id===315))S.push(...[{"id":315,"start":650,"end":650,"bg":"Какъв е родът на нулата?","en":"What is the genus of zero?"},{"id":316,"start":651,"end":651,"bg":"Къде са шевовете?","en":"Where are the seams?"},{"id":317,"start":652,"end":652,"bg":"Преди да съберем знаците","en":"Before the signs cancel"},{"id":318,"start":653,"end":653,"bg":"Тензор, който можем да разлистваме","en":"A tensor we can leaf through"},{"id":319,"start":654,"end":654,"bg":"Колко струва една таблица?","en":"How much does a table cost?"},{"id":320,"start":655,"end":655,"bg":"Две мравки върху един тетраедър","en":"Two ants on a tetrahedron"},{"id":321,"start":656,"end":656,"bg":"Повърхнина в три числа","en":"A surface in three numbers"},{"id":322,"start":657,"end":657,"bg":"Две съобщения с еднакви сенки","en":"Two messages with the same shadows"},{"id":323,"start":658,"end":658,"bg":"Къде се крие октаедърът?","en":"Where is the octahedron hiding?"},{"id":324,"start":659,"end":659,"bg":"Можем ли да изпратим само числа?","en":"Can we send just numbers?"},{"id":325,"start":660,"end":660,"bg":"Как да изпратим тор по пощата","en":"How to send a torus by post"},{"id":326,"start":661,"end":661,"bg":"Заличаваме един ръб","en":"Erasing an edge"},{"id":327,"start":662,"end":662,"bg":"Къде се крие двойката?","en":"Where is the factor of two hiding?"},{"id":328,"start":663,"end":663,"bg":"Два часовника и един тетраедър","en":"Two clocks and a tetrahedron"},{"id":329,"start":664,"end":664,"bg":"Осем единици или девет равни числа?","en":"Eight ones or nine equal entries?"},{"id":330,"start":665,"end":665,"bg":"Къде изчезна дръжката?","en":"Where did the handle go?"},{"id":331,"start":666,"end":666,"bg":"Да забравим само една посока","en":"Forgetting just one direction"},{"id":332,"start":667,"end":667,"bg":"Речник и три задачи за проверка","en":"Glossary and three checks"}]);
 if(!E.some(e=>e.id===25))E.push(...[{"id":25,"sections":[315,316,317,318],"start":650,"end":653,"bg":"Какъв е родът на нулата?","en":"What is the genus of zero?","questionBg":"Какво заличава сумирането по ръбовете?","questionEn":"What does summing over edges erase?"},{"id":26,"sections":[322,323,324],"start":657,"end":659,"bg":"Еднакви сенки","en":"Matching shadows","questionBg":"Как се получават еднакви сенки от две различни съобщения?","questionEn":"How can different messages have identical shadows?"},{"id":27,"sections":[325,326],"start":660,"end":661,"bg":"Тор по пощата","en":"A torus by post","questionBg":"Кой делител разграничава двата плика?","questionEn":"Which divisor distinguishes the envelopes?"},{"id":28,"sections":[319,320,321,330],"start":654,"end":665,"bg":"Три ранга","en":"Three ranks","questionBg":"Как се разпознава повърхнина?","questionEn":"How do we identify a surface?"},{"id":29,"sections":[327,328,329,331],"start":662,"end":666,"bg":"Кога можем да делим?","en":"When may we divide?","questionBg":"Кога не стигат локалните проверки?","questionEn":"When do local checks fall short?"}]);
 if(!PATHS.some(p=>p.steps.some(s=>s.exp===25)))PATHS.push({"bg":"От една нула до тор","en":"From zero to a torus","infoBG":"Двама геометри ви изпращат сметките си. И в двата случая сборът е нула. Какво трябва да запазите, за да различите сфера от тор?","infoEN":"Two geometers send you their calculations. Each sum is zero. What must you keep to tell a sphere from a torus?","steps":[{"sec":315,"exp":25,"guide":"geometers","bg":"Вземете границата на един триъгълник два пъти. Какво трябва да запишете, за да различите двете събираеми при върха A?","en":"Take the boundary of a triangle twice. What should you record to distinguish the two contributions at vertex A?","ansBG":"Запишете ръба. При обход A → B → C → A приносът при A е −1 по AB и +1 по CA. Ако съберем по ръбовете, оставяме само нулата. Тройката (връх, ръб, стена) запазва всяко събираемо на собствено място.","ansEN":"Record the edge. On the walk A → B → C → A the contribution at A is −1 along AB and +1 along CA. Summing over edges leaves only zero. The triple (vertex, edge, face) gives each contribution its own address."},{"sec":322,"exp":26,"guide":"messages","bg":"При закрита последна цифра получавате 01. Коя цифра липсва при четен брой единици? А при нечетен? Можете ли да решите само по броевете?","en":"Hiding the last bit leaves 01. Which bit is missing under even parity? Under odd parity? Can the counts alone decide?","ansBG":"При четен брой единици думата е 011, а при нечетен е 010. Всяка двойка има по едно допълване от всеки вид. Дори да преброим двойките и в трите проекции, пълните думи не са определени.","ansEN":"With an even number of ones the word was 011; with an odd number it was 010. Every pair has one completion of each kind. Even counting pairs in all three projections does not determine the full words."},{"sec":325,"exp":27,"guide":"post","bg":"Оставете ръба 04. Сравнете делителите 53 · 107 и 53 · 107 · 239. Кое ново сведение разкрива множителят 239?","en":"Keep edge 04. Compare the divisors 53 · 107 and 53 · 107 · 239. What new information does 239 reveal?","ansBG":"Числата 53 и 107 избират върха 0 и ръба 04. Двете съседни стени дават противоположни знаци и броевете са (1,1). Умножете делителя 53 · 107 по 239. При d = 1 355 369 остава само флагът със стена 239: (1,0).","ansEN":"The labels 53 and 107 select vertex 0 and edge 04. The adjacent faces give opposite signs, so the counts are (1,1). Multiply the divisor 53 · 107 by 239. At d = 1,355,369 only the flag with face 239 remains: (1,0)."},{"sec":321,"exp":28,"guide":"recover","bg":"Торът и бутилката на Клайн имат χ = 0. При Q = 8 и R = 26 как да ги различим по стените над ℚ?","en":"A torus and a Klein bottle both have χ = 0. Given Q = 8 and R = 26, how can the faces over ℚ distinguish them?","ansBG":"При тази триангулация имаме 27 ръба и 18 стени. За тора има точно една линейна зависимост с точност до множител между стените: rF = 17. За бутилката на Клайн такава зависимост над ℚ липсва: rF = 18. Разликата е в ориентируемостта.","ansEN":"This triangulation has 27 edges and 18 faces. The torus has one independent relation among face slices, so rF = 17. For the Klein bottle there is no such relation over ℚ, so rF = 18. The distinction is orientability."},{"sec":328,"exp":29,"guide":"paths","bg":"Намерете по един подходящ път по модули 2, 3 и 5. Можете ли да приложите едни и същи деления и в трите случая?","en":"Find a working path modulo each of 2, 3 and 5. Can you use the same divisions in all three cases?","ansBG":"По модул 2 използвайте 0 → 2 → 1 → 3, по модул 3 изберете 0 → 1 → 2 → 3, а по модул 5 опитайте 0 → 1 → 3 → 2. Съответните най-малки общи кратни са 15, 10 и 6. Всяко от тях се дели на две от трите прости числа. Нито един от тези пътища не работи навсякъде. По модул 6 различни пътища могат да се съчетаят по трите оси с коефициенти 3 и 4. Вижте с. 672.","ansEN":"Modulo 2 use 0 → 2 → 1 → 3, modulo 3 use 0 → 1 → 2 → 3, and modulo 5 try 0 → 1 → 3 → 2. Their least common multiples are 15, 10 and 6 respectively. Each is divisible by two of the three primes. None of these paths works everywhere. Modulo 6 one can combine different paths on each axis with coefficients 3 and 4. See p. 672."}]});
+// Chapter XLI · attaching a disc and comparing three loops on the Klein bottle.
+const kleinTitle = {bg:'От думата abba до Клайновата бутилка',en:'From abba to the Klein bottle'};
+const kleinReadings=[
+ {page:676,bg:'Как се получава бутилката на Клайн?',en:'How do we get the Klein bottle?'},
+ {page:677,bg:'Две отражения на правата',en:'Two reflections on the line'},
+ {page:678,bg:'Как се четат формулите?',en:'How do we read the formulas?'},
+ {page:679,bg:'Цялата илюстрация',en:'Full illustration'}
+];
+const kleinSteps = [
+ {sec:333,exp:30,guide:'abba',page:674,name:['abba · една дъга, цяла обиколка','abba · one arc, one full turn'],
+  bg:'Пуснете анимацията. Докато едната точка обикаля ръба на диска от p₀ до p₀, колко пъти другата се връща във v? Коя дума ще прочетете, ако тръгнете от p₃?',
+  en:'Play the animation. As one dot goes around the rim of the disk from p₀ back to p₀, how many times does the other return to v? What word do you read if you start at p₃?',
+  ansBG:'Четири пъти. На всяка четвърт от ръба съответства една цяла обиколка по халка. От p₃ четем aabb. Преместихме само началото на четенето. Представете си еластична нишка по ръба на диска. След залепването можем да я свием по диска до точката v.',
+  ansEN:'Four times. Each quarter of the rim gives one full turn around a ring. From p₃ we read aabb. All we changed was where we began reading. Picture an elastic thread around the rim of the disk. Once we attach the disk, we can shrink the thread across it to the point v.'},
+ {sec:333,exp:30,guide:'abab',page:675,name:['abab · какво пропускат двата брояча?','abab · what do the two counters miss?'],
+  bg:'Сравнете abab и abba. И в двата случая броячите показват по 2. Можем ли да свием и двете примки до точка, без да късаме нишката или да я вдигаме от повърхнината?',
+  en:'Compare abab with abba. Both counters read 2 in each case. Can we shrink both loops to a point without cutting the thread or lifting it off the surface?',
+  ansBG:'Само abba се свива. Броячите пропускат реда на обиколките. Двете примки дават една и съща двойка (2, 2), затова са хомоложни. Представете си две огледала на числовата ос, A при 0 и B при 1. Прилагайте отраженията отдясно наляво. ABBA връща всяка точка на мястото ѝ, както изисква залепването. ABAB я измества с четири единици наляво. Примка, която се свива, не може да даде такова изместване.',
+  ansEN:'Only abba shrinks. The counters miss the order of the turns. Both loops give the same pair (2, 2), so they are homologous. Picture two mirrors on the number line, A at 0 and B at 1. Apply the reflections from right to left. ABBA brings every point back to its starting place, as the gluing requires. ABAB moves it four units to the left. A loop that shrinks cannot produce such a shift.'},
+ {sec:333,exp:30,guide:'ab',page:675,name:['ab · колко повторения са нужни?','ab · how many copies do we need?'],
+  bg:'Примката ab минава по веднъж по всяка халка. Колко копия са нужни, за да покажат двата брояча същото като при abba? Ще се свие ли нишката тогава?',
+  en:'The loop ab goes around each ring once. How many copies will give the same counts as abba? Will the thread shrink to a point then?',
+  ansBG:'Две копия дават (2, 2), колкото ръбът на диска. В хомологията можем да извадим тези обиколки и да получим (0, 0). Едно копие дава (1, 1), а можем да изваждаме само цели граници. Затова класът на ab има ред 2. При огледалата всяко ab мести точката с още две единици наляво. Тя никога не се връща. Колкото и пъти да повторим ab, получената примка не може да се свие. Това означава безкраен ред във фундаменталната група.',
+  ansEN:'Two copies give (2, 2), just like the rim of the disk. In homology we can subtract those turns and get (0, 0). One copy gives (1, 1), and we can only subtract whole copies of the boundary. So the homology class of ab has order two. With the mirrors, each ab moves the point two more units to the left. It never returns. No positive number of repeats gives a loop that shrinks. This is what infinite order in the fundamental group means.'}
+];
+if(!C.some(c=>c.first===333))C.push({roman:'XLI',first:333,last:333,bg:'Хомотопия и хомология на примки',en:'Homotopy and homology of loops'});
+if(!S.some(s=>s.id===333))S.push({id:333,start:674,end:679,...kleinTitle});
+if(!E.some(e=>e.id===30))E.push({id:30,sections:[333,5,53,138,139,140,307],start:674,end:679,...kleinTitle,
+ questionBg:kleinSteps[1].bg,questionEn:kleinSteps[1].en});
+if(!PATHS.some(p=>p.steps.some(s=>s.exp===30)))PATHS.push({
+ bg:'Три примки на Клайновата бутилка',en:'Three loops on the Klein bottle',
+ infoBG:'Представете си две халки с обща точка v и по един брояч на всяка. Буквата a означава цяла обиколка по лявата халка, а b — по дясната. Броячът прибавя 1 по стрелката и изважда 1 в обратната посока.',
+ infoEN:'Picture two rings meeting at a point v, each with a counter. The letter a means one full turn around the left ring and b means one around the right. Each counter adds 1 for a turn with the arrow and subtracts 1 for a turn against it.',
+ steps:kleinSteps
+});
+const kleinPathNo=PATHS.findIndex(p=>p.steps[0]?.exp===30)+1;
 const circles16=E.find(item=>item.id===16);
 if(circles16){
  circles16.questionBg='На колко области делят равнината две окръжности?';
@@ -37,8 +73,8 @@ let lang='bg',bg=true,view='path',a=1,b=1,sectionPage=0,detach;
 const t=(b,e)=>bg?b:e,loc=item=>safe(item[lang]),page=n=>t('с. ','p. ')+n;
 const hash=(v=view,n=a,j=b,l=lang)=>`#${l}/${v}/${n}${v==='path'?'/'+j:''}`;
 const pdf=(n=1,l=lang)=>`Topology_in_Action_Expanded_${l.toUpperCase()}.pdf#page=${n}`;
-// Both editions include six pages of supplementary material after §332.
-const pdfPageCount=673;
+// The extra plates on pp. 668–673 precede §333.
+const pdfPageCount=679;
 const open=(url,body,cls='')=>`<a class="${cls}" href="${url}" target="_blank" rel="noopener">${body}</a>`;
 const sec=n=>S[n-1],exp=n=>E[n-1],gloss=id=>atgIds.has(id)?hash("section",332):`dictionary.html#term-${id}-${lang}`;
 const pgSpan=o=>page(o.start)+(o.end!==o.start?'–'+o.end:'');
@@ -1083,7 +1119,7 @@ function top(){
   catch{prompt(t('Копирайте адреса','Copy this address'),link)}
  };
  $('#skip').textContent=t('Към задачата','Skip to lesson');$('#skip').onclick=e=>{e.preventDefault();$('#content')?.focus()};
- $('#footer').innerHTML=`<span>${t('Лъчезар Томов · Разширено издание','Latchezar Tomov · Expanded edition')} · 2026</span><span>${t('Учебници','Textbooks')} · ${open(pdf(1,'bg'),'Български')} / ${open(pdf(1,'en'),'English')}</span>`;
+ $('#footer').innerHTML=`<span>${t('Лъчезар Томов · Разширено издание','Latchezar Tomov · Expanded edition')} · 2026–2027</span><span>${t('Учебници','Textbooks')} · ${open(pdf(1,'bg'),'Български')} / ${open(pdf(1,'en'),'English')}</span>`;
 }
 
 function side(){
@@ -1285,6 +1321,7 @@ function makeGuideCodec(manifest){
 }
 
 const guideLinks={"4":[{"key":"pairs","page":573,"sec":284,"name":["Двойки слоеве","Pairs of fibres"],"count":4},{"key":"over","page":574,"sec":284,"name":["Коя е отгоре?","Which is on top?"],"count":3},{"key":"tangent","page":575,"sec":284,"name":["Обща допирателна","Common tangent"],"count":3},{"key":"zoom","page":576,"sec":284,"name":["Скритият минус","Hidden minus sign"],"count":4}],"5":[{"key":"latitude","page":578,"sec":285,"name":["Една обиколка","One circuit"],"count":3},{"key":"fringes","page":579,"sec":285,"name":["Светло и тъмно","Bright and dark"],"count":4},{"key":"reference","page":581,"sec":285,"name":["Опорното рамо","Reference arm"],"count":3},{"key":"pole","page":582,"sec":285,"name":["Последният градус","The last degree"],"count":4}],"6":[{"key":"merge","page":583,"sec":286,"name":["Двоен корен","Double root"],"count":3},{"key":"ellipse","page":585,"sec":286,"name":["Обход на елипсата","Around the ellipse"],"count":5},{"key":"threshold","page":586,"sec":286,"name":["Прагът 1,5","Threshold at 1.5"],"count":3},{"key":"tail","page":584,"sec":286,"name":["След 26 стъпки","Beyond step 26"],"count":3}],"7":[{"key":"diagonal","page":588,"sec":287,"name":["Диагоналът","The diagonal"],"count":4},{"key":"classes","page":589,"sec":287,"name":["Четири цикъла","Four cycles"],"count":4},{"key":"corner","page":115,"sec":50,"name":["Краища на път","Ends of a path"],"count":4},{"key":"island","page":116,"sec":51,"name":["Изолиран връх","Isolated vertex"],"count":3}],"8":[{"key":"shore","page":590,"sec":288,"name":["Два еднакви бряга","Matching shores"],"count":3},{"key":"split","page":371,"sec":178,"name":["Разделяне","Splitting"],"count":3},{"key":"node","page":591,"sec":288,"name":["Седло отблизо","Saddle close-up"],"count":3},{"key":"cap","page":372,"sec":178,"name":["Последната шапка","The final cap"],"count":4}],"9":[{"key":"indices","page":243,"sec":108,"name":["Три нули","Three zeros"],"count":3},{"key":"rim","page":244,"sec":108,"name":["Нула на ръба","Zero on the rim"],"count":3},{"key":"samples","page":245,"sec":108,"name":["360 снимки","360 snapshots"],"count":3},{"key":"shift","page":245,"sec":108,"name":["Половин стъпка","Half a step"],"count":4}],"10":[{"key":"backtrack","page":298,"sec":138,"name":["По същия път","Backtracking"],"count":3},{"key":"order","page":300,"sec":139,"name":["Ред на стъпките","Order of deletion"],"count":5},{"key":"cards","page":301,"sec":139,"name":["Три карти","Three cards"],"count":4},{"key":"commutator","page":302,"sec":140,"name":["Два брояча","Two counters"],"count":5}],"11":[{"key":"saddle","page":375,"sec":178,"name":["През седлото","Across the saddle"],"count":3},{"key":"near-node","page":374,"sec":178,"name":["Под лупа","Under a lens"],"count":4},{"key":"scan","page":373,"sec":178,"name":["От край до край","Scan one loop"],"count":4},{"key":"summit","page":591,"sec":288,"name":["Към върха","To the summit"],"count":3}],"12":[{"key":"survival","page":409,"sec":192,"name":["Същият отвор?","The same hole?"],"count":3},{"key":"barcode","page":407,"sec":192,"name":["Прочети баркода","Read the barcode"],"count":3},{"key":"euler","page":409,"sec":192,"name":["Ръб или лице?","Edge or face?"],"count":3},{"key":"rips","page":401,"sec":190,"name":["Правило на Рипс","Rips rule"],"count":3}],"13":[{"key":"escape","page":11,"sec":1,"name":["Все остава нещо","A gap remains"],"count":3},{"key":"threshold","page":11,"sec":1,"name":["Точно на границата","At the threshold"],"count":3},{"key":"sensor","page":10,"sec":1,"name":["Обхват на датчик","Sensor range"],"count":3},{"key":"finite","page":12,"sec":1,"name":["Колко множества?","How many sets?"],"count":3}],"14":[{"key":"poles","page":84,"sec":35,"name":["До полюса","To the pole"],"count":3},{"key":"equator","page":82,"sec":35,"name":["По екватора","On the equator"],"count":5},{"key":"latitude","page":85,"sec":35,"name":["По паралела","Along a parallel"],"count":3},{"key":"height","page":85,"sec":35,"name":["Трето показание","A third reading"],"count":4}],"15":[{"key":"split","page":619,"sec":302,"name":["Две посоки","Two directions"],"count":3},{"key":"endpoint","page":619,"sec":302,"name":["Краят на отсечка","An endpoint"],"count":3},{"key":"puncture","page":621,"sec":302,"name":["Пробит диск","Punctured disc"],"count":3},{"key":"half-disc","page":65,"sec":27,"name":["На ръба на диска","On the rim"],"count":3}],"16":[{"key":"coincidence","page":623,"sec":303,"name":["Една или две?","One or two?"],"count":3},{"key":"lens","page":622,"sec":303,"name":["Общата леща","The lens"],"count":3},{"key":"tangent","page":623,"sec":303,"name":["При допир","At tangency"],"count":3},{"key":"components","page":622,"sec":303,"name":["Какво пропускаме?","What is missing?"],"count":3}],"17":[{"key":"ray","page":625,"sec":304,"name":["Колко стъпки?","How many steps?"],"count":3},{"key":"offset","page":89,"sec":36,"name":["Изместено начало","Off centre"],"count":3},{"key":"no-direction","page":625,"sec":304,"name":["Без посока","No direction"],"count":4},{"key":"retract","page":624,"sec":304,"name":["От диск към кълбо","Disc to ball"],"count":3}],"18":[{"key":"order","page":626,"sec":305,"name":["Ред на действията","Order matters"],"count":3},{"key":"zero","page":626,"sec":305,"name":["Когато L = 0","When L = 0"],"count":3},{"key":"sign","page":628,"sec":305,"name":["Знакът на L","The sign of L"],"count":3},{"key":"levels","page":627,"sec":305,"name":["Целите нива","Integer levels"],"count":3}],"19":[{"key":"circuit","page":629,"sec":306,"name":["Четири етажа","Four floors"],"count":5},{"key":"swap","page":630,"sec":306,"name":["Смяна на краища","Swap two ends"],"count":3},{"key":"stabilizer","page":631,"sec":306,"name":["Кога се връщам?","Return times"],"count":4},{"key":"relabel","page":631,"sec":306,"name":["Нови номера","New labels"],"count":3}],"20":[{"key":"double","page":632,"sec":307,"name":["Удвояване","Which are doubles?"],"count":3},{"key":"parity","page":634,"sec":307,"name":["Един и същ клас","The same class"],"count":4},{"key":"coefficients","page":634,"sec":307,"name":["Смяна на числата","Change the scalars"],"count":3},{"key":"kernel","page":633,"sec":307,"name":["Ядро и образ","Kernel and image"],"count":3}],"21":[{"key":"torus","page":635,"sec":308,"name":["От ръб до лице","Edge to face"],"count":3},{"key":"mixed","page":637,"sec":308,"name":["Окръжност и сфера","Circle and sphere"],"count":3},{"key":"six","page":636,"sec":308,"name":["Шест генератора","Six generators"],"count":3},{"key":"eight","page":636,"sec":308,"name":["Тор или осморка?","Torus or eight?"],"count":4}],"22":[{"key":"paths","page":638,"sec":309,"name":["Първият път","The first path"],"count":4},{"key":"relation","page":640,"sec":309,"name":["Три маршрута","Three round trips"],"count":3},{"key":"sphere","page":639,"sec":309,"name":["От окръжност до сфера","Circle to sphere"],"count":3},{"key":"poles","page":640,"sec":309,"name":["Слети полюси","Glued poles"],"count":3}],"23":[{"key":"signs","page":641,"sec":310,"name":["Знаци и брой","Signs and counts"],"count":3},{"key":"tangent","page":575,"sec":284,"name":["Обща допирателна","Common tangent"],"count":3},{"key":"empty","page":642,"sec":310,"name":["Празни слоеве","Empty fibres"],"count":3},{"key":"powers","page":643,"sec":310,"name":["След степенуване","After a power map"],"count":3}],"24":[{"key":"bridge","page":646,"sec":311,"name":["Скъсете моста","Shorten the bridge"],"count":3},{"key":"loop","page":644,"sec":311,"name":["Малка окръжност","Shrinking circle"],"count":4},{"key":"remove","page":27,"sec":6,"name":["Без моста","Remove the bridge"],"count":4},{"key":"ends","page":646,"sec":311,"name":["Липсващ край","Missing endpoint"],"count":3}],"25":[{"key":"geometers","page":650,"sec":315,"name":["Двамата геометри","The two geometers"],"count":3},{"key":"seams","page":651,"sec":316,"name":["Пребройте шевовете","Count the seams"],"count":4},{"key":"arrivals","page":652,"sec":317,"name":["Пристигане и тръгване","Arrival and departure"],"count":3},{"key":"flags","page":653,"sec":318,"name":["Прелистете тензора","Leaf through the tensor"],"count":4}],"26":[{"key":"messages","page":657,"sec":322,"name":["Скритата буква","The hidden letter"],"count":3},{"key":"shadows","page":657,"sec":322,"name":["Премахнете една дума","Remove one word"],"count":4},{"key":"octahedron","page":658,"sec":323,"name":["Обвивка или тяло?","Shell or solid?"],"count":3},{"key":"labels","page":659,"sec":324,"name":["Етикети от прости числа","Prime labels"],"count":6}],"27":[{"key":"post","page":660,"sec":325,"name":["Двата плика","Two envelopes"],"count":4},{"key":"flag","page":660,"sec":325,"name":["От двете страни на 04","Either side of 04"],"count":3},{"key":"erase","page":661,"sec":326,"name":["Без ръб 04","Erase edge 04"],"count":3},{"key":"forest","page":661,"sec":326,"name":["Кои ръбове да изтрием?","Which edges should we erase?"],"count":4}],"28":[{"key":"pages","page":654,"sec":319,"name":["Три прозрачни страници","Three transparent pages"],"count":4},{"key":"ants","page":655,"sec":320,"name":["Двете мравки","The two ants"],"count":4},{"key":"recover","page":656,"sec":321,"name":["Коя е повърхнината?","Which surface is it?"],"count":4},{"key":"scale","page":665,"sec":330,"name":["Две единици сред милиони","Two units among millions"],"count":4}],"29":[{"key":"double","page":662,"sec":327,"name":["Две обиколки","Two laps"],"count":4},{"key":"clocks","page":663,"sec":328,"name":["Три часовника","Three clocks"],"count":4},{"key":"paths","page":663,"sec":328,"name":["Избор на път","Choosing a path"],"count":4},{"key":"powers","page":664,"sec":329,"name":["Осем или девет?","Eight or nine?"],"count":5}]};
+guideLinks[30]=kleinSteps.map(({guide:key,page,sec,name})=>({key,page,sec,name,count:1}));
 const guideCodec=makeGuideCodec(guideLinks);
 // The cards and the chapter catalogue share the same two-way links.
 for(const e of E){
@@ -1294,6 +1331,10 @@ for(const e of E){
 }
 let lastLab=null;
 function labTarget(n,key){
+ if(n===30){
+  const item=kleinSteps.find(s=>s.guide===(key===''?'abba':key));
+  return item?[item.sec,item.page]:null
+ }
  if(n>=4){
   const match=guideCodec.parse(n,key);
   if(n===14&&match?.edited?.third===2)return [35,85];
@@ -1331,7 +1372,7 @@ function labVariant(n){
 function player(n){
  const variant=labVariant(n);
  const suffix=variant?'-'+variant:'';
- return `<div class="labtop"><span>${icon('lab')}${t('Опит','Experiment')} ${num(n)} · ${loc(exp(n))}</span>${open('lab.html#'+n+'-'+lang+suffix,t('Отделен прозорец','Open lab')+icon('out',16))}</div><iframe title="${loc(exp(n))}" id="lab" src="lab.html?embed=1&v=29refs4#${n}-${lang}${suffix}"></iframe>`
+ return `<div class="labtop"><span>${icon('lab')}${t('Опит','Experiment')} ${num(n)} · ${loc(exp(n))}</span>${open('lab.html#'+n+'-'+lang+suffix,t('Отделен прозорец','Open lab')+icon('out',16))}</div><iframe title="${loc(exp(n))}" id="lab" src="lab.html?embed=1&v=30klein1#${n}-${lang}${suffix}"></iframe>`
 }
 function connect(){
  if(!root.isConnected)return;const f=$('#lab');if(!f)return;
@@ -1374,6 +1415,9 @@ function pathFor(predicate){
  const b=PATHS[i].steps.findIndex(predicate);
  return `<a class="return" href="${hash('path',i+1,b+1)}">${icon('map')}${loc(PATHS[i])} · ${t('стъпка','step')} ${b+1} ${icon('right',15)}</a>`
 }
+function kleinPlate(){
+ return open(pdf(679),icon('book',16)+t('Илюстрация · с. 679','Illustration · p. 679')+icon('out',15),'klein-plate')
+}
 function laboratory(){
  const item=exp(a),variant=labVariant(a),pp=labTarget(a,variant)?.[1]??item.start;
  root.innerHTML=`<aside class="paths catalog"><div class="asidetitle">${t('Числена лаборатория','Numerical lab')}<span>${num(E.length)}</span></div>
@@ -1383,7 +1427,7 @@ function laboratory(){
  <h1>${loc(item)}</h1>
  ${pathFor(s=>s.exp===a)}
  <div class="inlab">${player(a)}</div>
- <div class="linksline">${item.sections.map(n=>`<a data-sec="${n}" href="${hash('section',n)}">§${num(n)}</a>`).join('')}</div></section>`;
+ <div class="linksline">${a===30?kleinPlate():''}${item.sections.map(n=>`<a data-sec="${n}" href="${hash('section',n)}">§${num(n)}</a>`).join('')}</div></section>`;
  connect()
 }
 function experimentForSection(n,k){
@@ -1399,6 +1443,8 @@ function experimentForSection(n,k){
  }
  if(n===2&&k===282)variant=['crossing','shrink','snapshots','laps'][sectionPage-566];
  if(n===3&&k===283)variant=({570:'square',571:'fibres',572:'thin'})[sectionPage];
+ if(n===30&&k===307)variant='ab';
+ if(n===30&&k===140)variant='abab';
  if(n===29&&k===331)variant='powers-s2';
  return start+(variant?'/'+variant:'')
 }
@@ -1411,7 +1457,7 @@ function textbook(){
   lastLab=null;
   if(study.length)topbar.querySelector('nav [data-view="experiment"]').href=experimentForSection(study[0].id,a);
  }
- const related=GLOSSARY.filter(e=>e.sec===a||e.g===a||(a===332&&atgIds.has(e.id)));
+ const related=GLOSSARY.filter(e=>e.sec===a||e.g===a||(a===332&&atgIds.has(e.id))||(a===333&&[52,55,73,196].includes(e.id)));
  root.innerHTML=`<aside class="paths catalog"><div class="asidetitle">${t('Глави','Chapters')}<span>${num(C.length)}</span></div><div class="listing">
  ${C.map(c=>`<a href="${hash('section',c.first)}" ${current===c?'aria-current="true"':''}><span>${c.roman}</span>${loc(c)}</a>`).join('')}</div></aside>
  <section class="lesson book" tabindex="-1" id="content"><div class="pathhead"><div class="kicker">${t('Глава','Chapter')} ${current.roman}<i></i>${t('Раздел','Section')} ${num(a)}</div>
@@ -1419,7 +1465,9 @@ function textbook(){
  <h1>${loc(selected)}</h1>
  <div class="booktools">${open(pdf(sectionPage||selected.start),icon('book')+t('Отвори учебника','Open textbook')+' · '+(sectionPage?page(sectionPage):pgSpan(selected))+icon('out',16),'booklink')}
  ${pathFor(s=>s.sec===a)}</div>
- <div class="linksline">${models.has(a)?visualLink(a):''}${study.map(e=>`<a href="${experimentForSection(e.id,a)}">${icon('lab',16)}${t('Опит','Lab')} ${e.id} · ${loc(e)}</a>`).join('')}${related.map(e=>`<a href="${a===332&&atgIds.has(e.id)?hash('section',e.sec):gloss(e.id)}">${icon('dict',16)}${loc(e)}</a>`).join('')}</div>
+ <div class="linksline">${a===333?kleinPlate():''}${models.has(a)?visualLink(a):''}${study.map(e=>`<a href="${experimentForSection(e.id,a)}">${icon('lab',16)}${t('Опит','Lab')} ${e.id} · ${loc(e)}</a>`).join('')}${related.map(e=>`<a href="${a===332&&atgIds.has(e.id)?hash('section',e.sec):gloss(e.id)}">${icon('dict',16)}${loc(e)}</a>`).join('')}</div>
+ ${a===333?`<p class="intro">${t('Можем ли да свием нишката до точка, без да я късаме? Това е въпрос за хомотопия. За да сравним примките по хомология, броим обиколките по всяка халка със знак според посоката. Можем да добавяме или да изваждаме цели обиколки по ръба на диска.','Can we shrink the thread to a point without cutting it? That is a question about homotopy. To compare loops by homology, we count the turns around each ring, giving opposite directions opposite signs. We may add or subtract complete trips around the rim of the disk.')}</p><h2 class="chapter">${t('Маршрут 10 · Три примки','Path 10 · Three loops')}</h2><div class="toc">${kleinSteps.map((s,i)=>`<div class="row"><a href="${hash('path',kleinPathNo,i+1)}"><b>${num(i+1)}</b>${s.name[bg?0:1]}</a>${open(pdf(s.page),page(s.page)+icon('out',16))}</div>`).join('')}</div>`:''}
+ ${a===333?`<h2 class="chapter">${t('Към примера','Further reading')}</h2><div class="toc">${kleinReadings.map(r=>`<div class="row"><a href="${sectionLink(333,r.page)}">${loc(r)}</a>${open(pdf(r.page),page(r.page)+icon('out',16))}</div>`).join('')}</div>`:''}
  <h2 class="chapter">${current.roman}. ${loc(current)}</h2>
  <div class="toc">${S.slice(current.first-1,current.last).map(s=>`<div class="row ${s.id===a?'selected':''}"><a href="${hash('section',s.id)}"><b>§${num(s.id)}</b> ${loc(s)}</a>${open(pdf(s.start),pgSpan(s)+icon('out',16))}</div>`).join('')}</div></section>`
 }
@@ -1437,13 +1485,14 @@ function search(){
  if(pg&&+pg[1]>=1&&+pg[1]<=pdfPageCount)rows.push({rank:-1,h:open(pdf(+pg[1]),`<strong>${t('Учебник','Textbook')} · ${page(+pg[1])}</strong><small>PDF</small>`+icon('out',16))});
  PATHS.forEach((p,k)=>push(p,hash('path',k+1,1),t('Маршрут','Path')+' '+(k+1),p.steps.flatMap(s=>[s.bg,s.en]),.15));
  visuals.forEach(id=>{const s=visualQuestion(id);push(models.get(id),hash('visual',id),t('Модел','Model')+' · §'+id,[s.bg,s.en,sec(id).bg,sec(id).en,'§'+id,...(id===3?['Мьобиус','Мебиус','Möbius','Moebius','Mobius','разрязване','лента','strip']:[])])});
- E.forEach(e=>push(e,hash('experiment',e.id),t('Опит','Experiment')+' '+e.id,[e.questionBg,e.questionEn,'опит '+e.id,'lab '+e.id,'experiment '+e.id]));
+ E.forEach(e=>push(e,hash('experiment',e.id),t('Опит','Experiment')+' '+e.id,[e.questionBg,e.questionEn,'опит '+e.id,'lab '+e.id,'experiment '+e.id,...(e.id===30?['абелизация','abelianisation','abelianization','2-торзия','2-torsion','бутилка на Клайн','бутилката на Клайн','абелизиране','залепване на клетка','attaching map','Клайнова бутилка','aabb','фундаментална група','fundamental group','торзия','torsion']:[])]));
  if(q){
  for(const [number,items] of Object.entries(guideLinks))for(const item of items){
   const e=exp(+number);
-  push({bg:item.name[0],en:item.name[1]},hash('experiment',+number)+'/'+item.key,t('Опит ','Experiment ')+number+' · '+page(item.page),[e.bg,e.en,'§'+item.sec],.12)
+  push({bg:item.name[0],en:item.name[1]},hash('experiment',+number)+'/'+item.key,t('Опит ','Experiment ')+number+' · '+page(item.page),[e.bg,e.en,'§'+item.sec,...(+number===30?[item.key]:[])],.12)
  }
  GLOSSARY.forEach(g=>push(g,gloss(g.id),t('Речник','Glossary'),g.aliases||[]));
+ kleinReadings.forEach(r=>push(r,sectionLink(333,r.page),'§333 · '+page(r.page),['§333'],.18));
  S.forEach(s=>push(s,hash('section',s.id),'§'+num(s.id)+' · '+pgSpan(s),['§'+s.id,'§'+num(s.id),'§ '+s.id],.1));
  C.forEach(c=>push(c,hash('section',c.first),t('Глава','Chapter')+' '+c.roman))
  }
@@ -1504,11 +1553,14 @@ function labReference(data){
  // Both the top tabs and the lesson's own return link carry the selection.
  const i=PATHS.findIndex(p=>p.steps.some(s=>s.exp===id));
  if(i>=0){
-  const j=PATHS[i].steps.findIndex(s=>s.exp===id);
+  const j=PATHS[i].steps.findIndex(s=>s.exp===id&&(id!==30||s.guide===(variant||'abba')));
   const back=hash('path',i+1,j+1)+suffix;
   topbar.querySelector('nav [data-view="path"]').href=back;
   const other=root.querySelector('.return');
-  if(!step&&other)other.href=back;
+  if(!step&&other){
+   other.href=back;
+   if(id===30)other.innerHTML=icon('map')+loc(PATHS[i])+' · '+t('стъпка','step')+' '+(j+1)+' '+icon('right',15)
+  }
  }
  topbar.querySelector('nav [data-view="experiment"]').href=hash('experiment',id)+suffix;
  topbar.querySelector('nav [data-view="section"]').href=sectionLink(chapter,n);
@@ -1530,6 +1582,15 @@ function labReference(data){
  ref.href=sectionLink(chapter,n);
  ref.textContent='§'+num(chapter)+' · '+sec(chapter)[lang];
  const title=root.querySelector('.prompt h2');
+ if(id===30){
+  const currentWord=kleinSteps.find(s=>s.guide===(variant||'abba'));
+  if(currentWord){
+   if(title.textContent!==currentWord[lang])root.querySelector('#answer').open=false;
+   title.textContent=currentWord[lang];
+   root.querySelector('#answer p').textContent=currentWord['ans'+lang.toUpperCase()];
+   return
+  }
+ }
  const guided=step.guide&&guideCodec.parse(id,variant)?.item.key===step.guide;
  const question=!guided&&typeof data.question==='string'?data.question:step[lang];
  const solution=!guided&&typeof data.solution==='string'?data.solution:step['ans'+lang.toUpperCase()];
